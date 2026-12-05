@@ -101,7 +101,6 @@ func csetLinter(cset byte) func(string) *lintErr {
 	return lintCset82
 }
 
-// gs1CheckDigit is the GS1 mod 10 check digit of the digits before the last.
 func gs1CheckDigit(s string) byte { return gs1CheckOf(s[:len(s)-1]) }
 
 // gs1CheckOf is the GS1 mod 10 check digit that follows the digits (GS1 General Specifications 7.9.1).
