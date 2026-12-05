@@ -41,3 +41,11 @@ func (s *ParseGs1Request) setDefaults() {
 		s.DigitalLinkStem.SetTo(val)
 	}
 }
+
+// setDefaults set default value of fields.
+func (s *ParseNdefRequest) setDefaults() {
+	{
+		val := ParseNdefRequestContainer("message")
+		s.Container.SetTo(val)
+	}
+}

@@ -2801,6 +2801,12 @@ func (s *NdefResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Message.Set {
+			e.FieldStart("message")
+			s.Message.Encode(e)
+		}
+	}
+	{
 		e.FieldStart("records")
 		e.ArrStart()
 		for _, elem := range s.Records {
@@ -2810,12 +2816,13 @@ func (s *NdefResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfNdefResult = [5]string{
+var jsonFieldsNameOfNdefResult = [6]string{
 	0: "value",
 	1: "valid",
 	2: "problems",
 	3: "record",
-	4: "records",
+	4: "message",
+	5: "records",
 }
 
 // Decode decodes NdefResult from json.
@@ -2879,8 +2886,18 @@ func (s *NdefResult) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"record\"")
 			}
+		case "message":
+			if err := func() error {
+				s.Message.Reset()
+				if err := s.Message.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"message\"")
+			}
 		case "records":
-			requiredBitSet[0] |= 1 << 4
+			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
 				s.Records = make([]NdefRecord, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -2907,7 +2924,7 @@ func (s *NdefResult) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00010111,
+		0b00100111,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -3863,6 +3880,46 @@ func (s *OptNdefTnf) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes ParseNdefRequestContainer as json.
+func (o OptParseNdefRequestContainer) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes ParseNdefRequestContainer from json.
+func (o *OptParseNdefRequestContainer) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptParseNdefRequestContainer to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptParseNdefRequestContainer) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptParseNdefRequestContainer) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptParseNdefRequestContainer{}
+		return nil
+	}
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes string as json.
 func (o OptString) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -4532,10 +4589,17 @@ func (s *ParseNdefRequest) encodeFields(e *jx.Encoder) {
 		}
 		e.ArrEnd()
 	}
+	{
+		if s.Container.Set {
+			e.FieldStart("container")
+			s.Container.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfParseNdefRequest = [1]string{
+var jsonFieldsNameOfParseNdefRequest = [2]string{
 	0: "values",
+	1: "container",
 }
 
 // Decode decodes ParseNdefRequest from json.
@@ -4544,6 +4608,7 @@ func (s *ParseNdefRequest) Decode(d *jx.Decoder) error {
 		return errors.New("invalid: unable to decode ParseNdefRequest to nil")
 	}
 	var requiredBitSet [1]uint8
+	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -4566,6 +4631,16 @@ func (s *ParseNdefRequest) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"values\"")
+			}
+		case "container":
+			if err := func() error {
+				s.Container.Reset()
+				if err := s.Container.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"container\"")
 			}
 		default:
 			return d.Skip()
@@ -4619,6 +4694,50 @@ func (s *ParseNdefRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *ParseNdefRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes ParseNdefRequestContainer as json.
+func (s ParseNdefRequestContainer) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes ParseNdefRequestContainer from json.
+func (s *ParseNdefRequestContainer) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode ParseNdefRequestContainer to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch ParseNdefRequestContainer(v) {
+	case ParseNdefRequestContainerMessage:
+		*s = ParseNdefRequestContainerMessage
+	case ParseNdefRequestContainerTlv:
+		*s = ParseNdefRequestContainerTlv
+	case ParseNdefRequestContainerNlen:
+		*s = ParseNdefRequestContainerNlen
+	case ParseNdefRequestContainerEnlen:
+		*s = ParseNdefRequestContainerEnlen
+	default:
+		*s = ParseNdefRequestContainer(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s ParseNdefRequestContainer) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *ParseNdefRequestContainer) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

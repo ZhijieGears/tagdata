@@ -285,12 +285,12 @@ func gosstrakEPC(v string) string {
 }
 
 func ownNDEFMessage(v string) string {
-	r := ops.ParseNDEF(v)
+	r := ops.ParseNDEF(v, gen.ParseNdefRequestContainerMessage)
 	return ifValid(r.Valid, ndefFields(r.Records))
 }
 
 func ownNDEFContent(v string) string {
-	r := ops.ParseNDEF(v)
+	r := ops.ParseNDEF(v, gen.ParseNdefRequestContainerMessage)
 	return ifValid(r.Valid, ndefContent(r.Records))
 }
 

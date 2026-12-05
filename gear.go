@@ -119,9 +119,10 @@ func (g *Gear) EncodeEpc(_ context.Context, req *gen.EncodeEpcRequest) (*gen.Enc
 }
 
 func (g *Gear) ParseNdef(_ context.Context, req *gen.ParseNdefRequest) (*gen.ParseNdefOK, error) {
+	container := req.Container.Or(gen.ParseNdefRequestContainerMessage)
 	out := make([]gen.NdefResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.ParseNDEF(v)
+		out[i] = ops.ParseNDEF(v, container)
 	}
 	return &gen.ParseNdefOK{Results: out}, nil
 }

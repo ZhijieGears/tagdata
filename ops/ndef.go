@@ -49,7 +49,7 @@ type ndefProblem struct {
 	record  int
 }
 
-func ParseNDEF(value string) gen.NdefResult {
+func ParseNDEF(value string, container gen.ParseNdefRequestContainer) gen.NdefResult {
 	r := gen.NdefResult{Value: value, Problems: []gen.ValueProblem{}, Records: []gen.NdefRecord{}}
 	var p ndefProblem
 	switch {
@@ -63,12 +63,97 @@ func ParseNDEF(value string) gen.NdefResult {
 			p = ndefProblem{ProblemCharset, -1}
 			break
 		}
+		ok := true
+		switch container {
+		case gen.ParseNdefRequestContainerMessage:
+		case gen.ParseNdefRequestContainerTlv:
+			b, ok = ndefFromTLV(b)
+		case gen.ParseNdefRequestContainerNlen:
+			b, ok = ndefFromFile(b, 2)
+		case gen.ParseNdefRequestContainerEnlen:
+			b, ok = ndefFromFile(b, 4)
+		}
+		if container != gen.ParseNdefRequestContainerMessage {
+			if !ok {
+				p = ndefProblem{ProblemContainer, -1}
+				break
+			}
+			r.Message = gen.NewOptString(upperHex(b))
+			if len(b) == 0 {
+				break
+			}
+		}
 		var recs []ndefRecord
 		recs, p = readNDEF(b)
 		r.Records = ndefRecords(recs)
 	}
 	setNDEFProblem(&r.Valid, &r.Problems, &r.Record, p)
 	return r
+}
+
+// The TLV types of a Type 1, 2 and 5 tag's data area (NFC Forum Type 2 Tag 1.0, as tags_defs.h of the Android 14
+// NFC stack defines them); Lock and Memory Control TLVs have 3 value bytes.
+const (
+	tlvNull        = 0x00
+	tlvLockControl = 0x01
+	tlvMemControl  = 0x02
+	tlvNDEF        = 0x03
+	tlvProprietary = 0xFD
+	tlvTerminator  = 0xFE
+)
+
+// ndefFromTLV gives the value of the first NDEF Message TLV (NFC Forum Type 2 Tag 1.0), reading the TLVs before it
+// as rw_t2t_ndef.cc of the Android 14 NFC stack does: a length is one byte, or FF and two bytes.
+func ndefFromTLV(b []byte) ([]byte, bool) {
+	for i := 0; i < len(b); {
+		t := b[i]
+		i++
+		switch t {
+		case tlvNull:
+			continue
+		case tlvTerminator:
+			return nil, false
+		case tlvLockControl, tlvMemControl, tlvNDEF, tlvProprietary:
+		default:
+			return nil, false
+		}
+		if i >= len(b) {
+			return nil, false
+		}
+		n := int(b[i])
+		i++
+		if n == 0xFF {
+			if i+2 > len(b) {
+				return nil, false
+			}
+			n = int(b[i])<<8 | int(b[i+1])
+			i += 2
+		}
+		if n > len(b)-i || (t == tlvLockControl || t == tlvMemControl) && n != 3 {
+			return nil, false
+		}
+		if t == tlvNDEF {
+			return b[i : i+n], true
+		}
+		i += n
+	}
+	return nil, false
+}
+
+// ndefFromFile gives the message of a Type 4 tag's NDEF file: a big-endian length of size bytes (2, NLEN, or 4,
+// ENLEN) and the message (NFC Forum Type 4 Tag 3.0, as rw_t4t.cc of the Android 14 NFC stack reads it).
+func ndefFromFile(b []byte, size int) ([]byte, bool) {
+	if len(b) < size {
+		return nil, false
+	}
+	n := 0
+	for _, c := range b[:size] {
+		n = n<<8 | int(c)
+	}
+	if n > len(b)-size {
+		return nil, false
+	}
+	return b[size : size+n], true
 }
 
 func setNDEFProblem(valid *bool, problems *[]gen.ValueProblem, record *gen.OptInt, p ndefProblem) {

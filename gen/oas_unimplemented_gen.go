@@ -92,15 +92,23 @@ func (UnimplementedHandler) ParseGs1(ctx context.Context, req *ParseGs1Request) 
 
 // ParseNdef implements parseNdef operation.
 //
-// A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from
-// the first record's header to the end of the last record, without the TLV of a tag's memory. The
-// records are checked as NDEF requires: MB on the first record only, ME on the last, nothing after it;
-// TNF 7 is reserved; an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has
-// no type; the other TNFs have a type of their form. A chunked payload (CF) is joined into one record:
-// the chunks after the first have TNF 6 (unchanged), no type and no ID, and the last chunk comes
-// before the message ends. The payloads of the NFC Forum well-known types Text (T), URI (U) and Smart
-// Poster (Sp) are read as their record type definitions say. The first problem found is reported, with
-// the index of the record it concerns.
+// A value is in hexadecimal digits; container says what it holds. message (the default): an NDEF
+// message (NFC Forum NDEF 1.0), from the first record's header to the end of the last record. tlv: the
+// data area of a Type 1, 2 or 5 tag (on a Type 2 tag from block 4, after the capability container), a
+// sequence of TLVs: NULL (00, no length), Lock Control (01) and Memory Control (02) with 3 value
+// bytes, NDEF Message (03), Proprietary (FD) and Terminator (FE, no length); a length is one byte, or
+// FF and two bytes. The message is the value of the first NDEF Message TLV; an empty one holds no
+// message. Bytes after it are not read. nlen: the NDEF file of a Type 4 tag, a two-byte length (NLEN;
+// 0 for no message) and the message; enlen: the same with a four-byte length (ENLEN, the extended NDEF
+// file of mapping version 3.0, which the capability container's file control TLV tells). Bytes after
+// the message are not read. Areas that Lock and Memory Control TLVs reserve inside the message are not
+// removed. The records are checked as NDEF requires: MB on the first record only, ME on the last,
+// nothing after it; TNF 7 is reserved; an empty record (TNF 0) has no type, ID or payload; an unknown
+// record (TNF 5) has no type; the other TNFs have a type of their form. A chunked payload (CF) is
+// joined into one record: the chunks after the first have TNF 6 (unchanged), no type and no ID, and
+// the last chunk comes before the message ends. The payloads of the NFC Forum well-known types Text
+// (T), URI (U) and Smart Poster (Sp) are read as their record type definitions say. The first problem
+// found is reported, with the index of the record it concerns.
 //
 // POST /ndef/parse
 func (UnimplementedHandler) ParseNdef(ctx context.Context, req *ParseNdefRequest) (r *ParseNdefOK, _ error) {

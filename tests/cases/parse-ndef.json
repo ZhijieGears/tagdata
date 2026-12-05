@@ -1,6 +1,6 @@
 {
  "operation": "parseNdef",
- "note": "NFC Forum NDEF 1.0, Text RTD 1.0, URI RTD 1.0 and Smart Poster RTD 1.0: the URI and Text examples of the RTDs; valid messages written by ndeflib 0.3.3 and read as it reads them, chunked records joined as android.nfc.NdefRecord.parse (Android 14) joins them, UTF-16 text without a byte order mark read big-endian as the Text RTD says (ndeflib reads it in the machine's order). Invalid messages each break one rule; ndeflib rejects them too except the hexadecimal form, the type forms, the ID characters, the reserved Text bit, the language characters, an empty Smart Poster, duplicate Smart Poster records, the bytes after ME, the chunk rules it does not check (it does not join chunks) and TNF 6 outside a chunk (which Android rejects).",
+ "note": "NFC Forum NDEF 1.0, Text RTD 1.0, URI RTD 1.0 and Smart Poster RTD 1.0: the URI and Text examples of the RTDs; valid messages written by ndeflib 0.3.3 and read as it reads them, chunked records joined as android.nfc.NdefRecord.parse (Android 14) joins them, UTF-16 text without a byte order mark read big-endian as the Text RTD says (ndeflib reads it in the machine's order). Invalid messages each break one rule; ndeflib rejects them too except the hexadecimal form, the type forms, the ID characters, the reserved Text bit, the language characters, an empty Smart Poster, duplicate Smart Poster records, the bytes after ME, the chunk rules it does not check (it does not join chunks) and TNF 6 outside a chunk (which Android rejects). Tag containers (params container): the memory of NTAG213, NTAG215 and NTAG216 at delivery (NXP NTAG213/215/216 data sheet rev. 3.2, tables 5 to 7); TLVs and NDEF file lengths as the Android 14 NFC stack reads them (rw_t2t_ndef.cc, rw_t4t.cc), each invalid value breaking one of its rules.",
  "cases": [
   {
    "value": "D1010855016E66632E636F6D",
@@ -1016,6 +1016,291 @@
     "chunk"
    ],
    "record": 0,
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0103A00C340300FE",
+   "valid": true,
+   "problems": [],
+   "message": "",
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0300FE0000000000",
+   "valid": true,
+   "problems": [],
+   "message": "",
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "030CD1010855016E66632E636F6DFE0000",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0103A00C340000030CD1010855016E66632E636F6DFE",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0203100C02FD02ABCD030CD1010855016E66632E636F6DFE",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "03FF014AC2180000012C6170706C69636174696F6E2F6F637465742D73747265616D000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FE",
+   "valid": true,
+   "problems": [],
+   "message": "C2180000012C6170706C69636174696F6E2F6F637465742D73747265616D000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "records": [
+    {
+     "tnf": "media",
+     "type": "application/octet-stream",
+     "id": "",
+     "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "030CD1010855016E66632E636F6D0303D00000FE",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "FE",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "000000",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "050100030CD1010855016E66632E636F6D",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0102A00C030CD1010855016E66632E636F6D",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "030DD1010855016E66632E636F6D",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "03FF01",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "tlv"
+   },
+   "value": "0303500000FE",
+   "valid": false,
+   "problems": [
+    "flags"
+   ],
+   "record": 0,
+   "message": "500000",
+   "records": []
+  },
+  {
+   "params": {
+    "container": "nlen"
+   },
+   "value": "000CD1010855016E66632E636F6D",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "nlen"
+   },
+   "value": "0000",
+   "valid": true,
+   "problems": [],
+   "message": "",
+   "records": []
+  },
+  {
+   "params": {
+    "container": "nlen"
+   },
+   "value": "000CD1010855016E66632E636F6D0000",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "nlen"
+   },
+   "value": "000DD1010855016E66632E636F6D",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "nlen"
+   },
+   "value": "00",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
+   "records": []
+  },
+  {
+   "params": {
+    "container": "enlen"
+   },
+   "value": "0000000CD1010855016E66632E636F6D",
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "params": {
+    "container": "enlen"
+   },
+   "value": "000CD1010855016E66632E636F6D",
+   "valid": false,
+   "problems": [
+    "container"
+   ],
    "records": []
   }
  ]

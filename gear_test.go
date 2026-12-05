@@ -204,6 +204,7 @@ func TestRejectedRequests(t *testing.T) {
 		{"filter too large", "/epc/encode", map[string]any{"values": []string{"x"}, "filter": 64}},
 		{"company prefix too short", "/epc/encode", map[string]any{"values": []string{"x"}, "company_prefix_length": 5}},
 		{"ndef too long", "/ndef/parse", map[string]any{"values": []string{strings.Repeat("D", 16385)}}},
+		{"unknown container", "/ndef/parse", map[string]any{"values": []string{"D00000"}, "container": "t3t"}},
 		{"message without records", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{}}}}},
 		{"unknown tnf", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"tnf": "reserved"}}}}}},
 		{"language too long", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"text": map[string]any{"text": "a", "language": strings.Repeat("a", 64)}}}}}}},

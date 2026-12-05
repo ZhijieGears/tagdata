@@ -1346,6 +1346,8 @@ type NdefResult struct {
 	Problems []ValueProblem `json:"problems"`
 	// The index of the record the problem concerns.
 	Record OptInt `json:"record"`
+	// The NDEF message found in a TLV or NDEF file, in uppercase hexadecimal digits.
+	Message OptString `json:"message"`
 	// The records read, up to the one with the problem.
 	Records []NdefRecord `json:"records"`
 }
@@ -1368,6 +1370,11 @@ func (s *NdefResult) GetProblems() []ValueProblem {
 // GetRecord returns the value of Record.
 func (s *NdefResult) GetRecord() OptInt {
 	return s.Record
+}
+
+// GetMessage returns the value of Message.
+func (s *NdefResult) GetMessage() OptString {
+	return s.Message
 }
 
 // GetRecords returns the value of Records.
@@ -1393,6 +1400,11 @@ func (s *NdefResult) SetProblems(val []ValueProblem) {
 // SetRecord sets the value of Record.
 func (s *NdefResult) SetRecord(val OptInt) {
 	s.Record = val
+}
+
+// SetMessage sets the value of Message.
+func (s *NdefResult) SetMessage(val OptString) {
+	s.Message = val
 }
 
 // SetRecords sets the value of Records.
@@ -2180,6 +2192,52 @@ func (o OptNdefTnf) Or(d NdefTnf) NdefTnf {
 	return d
 }
 
+// NewOptParseNdefRequestContainer returns new OptParseNdefRequestContainer with value set to v.
+func NewOptParseNdefRequestContainer(v ParseNdefRequestContainer) OptParseNdefRequestContainer {
+	return OptParseNdefRequestContainer{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptParseNdefRequestContainer is optional ParseNdefRequestContainer.
+type OptParseNdefRequestContainer struct {
+	Value ParseNdefRequestContainer
+	Set   bool
+}
+
+// IsSet returns true if OptParseNdefRequestContainer was set.
+func (o OptParseNdefRequestContainer) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptParseNdefRequestContainer) Reset() {
+	var v ParseNdefRequestContainer
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptParseNdefRequestContainer) SetTo(v ParseNdefRequestContainer) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptParseNdefRequestContainer) Get() (v ParseNdefRequestContainer, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptParseNdefRequestContainer) Or(d ParseNdefRequestContainer) ParseNdefRequestContainer {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -2371,6 +2429,8 @@ func (s *ParseNdefOK) SetResults(val []NdefResult) {
 // Ref: #/components/schemas/ParseNdefRequest
 type ParseNdefRequest struct {
 	Values []string `json:"values"`
+	// What a value holds: an NDEF message, a tag's data area of TLVs, or a Type 4 tag's NDEF file.
+	Container OptParseNdefRequestContainer `json:"container"`
 }
 
 // GetValues returns the value of Values.
@@ -2378,9 +2438,75 @@ func (s *ParseNdefRequest) GetValues() []string {
 	return s.Values
 }
 
+// GetContainer returns the value of Container.
+func (s *ParseNdefRequest) GetContainer() OptParseNdefRequestContainer {
+	return s.Container
+}
+
 // SetValues sets the value of Values.
 func (s *ParseNdefRequest) SetValues(val []string) {
 	s.Values = val
+}
+
+// SetContainer sets the value of Container.
+func (s *ParseNdefRequest) SetContainer(val OptParseNdefRequestContainer) {
+	s.Container = val
+}
+
+// What a value holds: an NDEF message, a tag's data area of TLVs, or a Type 4 tag's NDEF file.
+type ParseNdefRequestContainer string
+
+const (
+	ParseNdefRequestContainerMessage ParseNdefRequestContainer = "message"
+	ParseNdefRequestContainerTlv     ParseNdefRequestContainer = "tlv"
+	ParseNdefRequestContainerNlen    ParseNdefRequestContainer = "nlen"
+	ParseNdefRequestContainerEnlen   ParseNdefRequestContainer = "enlen"
+)
+
+// AllValues returns all ParseNdefRequestContainer values.
+func (ParseNdefRequestContainer) AllValues() []ParseNdefRequestContainer {
+	return []ParseNdefRequestContainer{
+		ParseNdefRequestContainerMessage,
+		ParseNdefRequestContainerTlv,
+		ParseNdefRequestContainerNlen,
+		ParseNdefRequestContainerEnlen,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s ParseNdefRequestContainer) MarshalText() ([]byte, error) {
+	switch s {
+	case ParseNdefRequestContainerMessage:
+		return []byte(s), nil
+	case ParseNdefRequestContainerTlv:
+		return []byte(s), nil
+	case ParseNdefRequestContainerNlen:
+		return []byte(s), nil
+	case ParseNdefRequestContainerEnlen:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ParseNdefRequestContainer) UnmarshalText(data []byte) error {
+	switch ParseNdefRequestContainer(data) {
+	case ParseNdefRequestContainerMessage:
+		*s = ParseNdefRequestContainerMessage
+		return nil
+	case ParseNdefRequestContainerTlv:
+		*s = ParseNdefRequestContainerTlv
+		return nil
+	case ParseNdefRequestContainerNlen:
+		*s = ParseNdefRequestContainerNlen
+		return nil
+	case ParseNdefRequestContainerEnlen:
+		*s = ParseNdefRequestContainerEnlen
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type ParseUdiOK struct {

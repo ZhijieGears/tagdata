@@ -57,7 +57,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 
 ## NDEF
 
-`parseNdef` 读十六进制写的 NDEF 消息（NFC Forum NDEF 1.0），从第一个记录的头到最后一个记录的末尾，不带标签存储区里的 TLV。结果给出每个记录的 TNF、类型、ID 与负载，分块的记录（CF）把负载接成一个、给出块数；NFC Forum 的 Text（`T`）、URI（`U`）、Smart Poster（`Sp`）三种记录另给读出的内容。`encodeNdef` 按给的记录写出消息，再照 `parseNdef` 读一遍，结果里有消息、记录与第一个问题。
+`parseNdef` 读十六进制写的 NDEF 消息（NFC Forum NDEF 1.0），从第一个记录的头到最后一个记录的末尾。结果给出每个记录的 TNF、类型、ID 与负载，分块的记录（CF）把负载接成一个、给出块数；NFC Forum 的 Text（`T`）、URI（`U`）、Smart Poster（`Sp`）三种记录另给读出的内容。`encodeNdef` 按给的记录写出消息，再照 `parseNdef` 读一遍，结果里有消息、记录与第一个问题。
 
 NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndeflib 0.3.3（Python，ISC）与 Android 14 的 `android.nfc.NdefRecord` 两个实现读规范的方式，两者不同时取查出问题的一方，用例文件的 `note` 写明哪些用例是从哪一方来的：
 
@@ -67,6 +67,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 - 类型的写法：well-known 与外部类型的名字用 RFC 2141 的字符，外部类型是“域名:名字”；媒体类型是 RFC 2045 的 `type/subtype`，可带参数；绝对 URI 要有 RFC 3986 的 scheme。ID 只能用 URI 的字符。两个实现都不查这些。
 - Text：状态字节的第 6 位是保留位，必须为 0；语言代码 1 至 63 个字符，只用字母、数字与 `-`。UTF-16 的文本没有字节顺序标记时按大端读（Text RTD 的规定；ndeflib 按本机的顺序读），写出时用大端、不加标记。
 - URI：缩写代码 0x24 以上是保留值，报 `code`；其余部分是 UTF-8，不能有控制字符（ndeflib）。写出时取开头能匹配的最长缩写。
+- 读写器常给出标签的原始内容，用 `container` 指明：`tlv` 是 Type 1、2、5 标签的数据区（Type 2 从第 4 块起，能力容器之后），由 TLV 组成，取第一个 NDEF Message TLV 里的消息；`nlen`、`enlen` 是 Type 4 标签的 NDEF 文件，前面是 2 或 4 字节的长度（哪一种由能力容器的文件控制 TLV 决定）。结果另给取出的 `message`；TLV 或长度不对报 `container`。读法照 Android 14 的 NFC 协议栈（`rw_t2t_ndef.cc`、`rw_t4t.cc`）：Lock、Memory Control TLV 的值必须是 3 字节，Terminator 出现在 NDEF Message TLV 之前就是没有消息，未定义的 TLV 类型报错，NDEF Message TLV 之后的内容不读。Lock、Memory Control TLV 在消息中间划出的保留区不剔除：要按绝对地址算，值里没有块号；NTAG21x 等常见标签的保留区都在用户区之外。
 - Smart Poster：里面是一条完整的 NDEF 消息，必须恰好一个 URI 记录；标题同一种语言只能一个，动作、大小、类型记录各至多一个（ndeflib 只查 URI 记录的个数）；图标是 `image/`、`video/` 的媒体记录，别的记录不读。写出时的顺序照 ndeflib：URI、标题、动作、图标、大小、类型。
 
 ## 性能目标
@@ -83,7 +84,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 - AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
 - EPC 二进制比自己的代码与两个只读几种 96 位方案的 Go 库（`intel/rsp-sw-toolkit-im-suite-tagcode` 只读 SGTIN，`iomz/gosstrak` 的 tdt 包读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96），比读出的 Pure Identity URI；EPC 与 GS1 数据没有可比的 Go 库。
-- NDEF 消息与记录类型比自己的代码与 `ZaparooProject/go-pn532` 的 ndef 包（另几个 Go 库与这里差得太远，`candidates.yaml` 写了原因），比读出的记录与 Text、URI、Smart Poster 的内容。
+- NDEF 消息与记录类型比自己的代码与 `ZaparooProject/go-pn532` 的 ndef 包（另几个 Go 库与这里差得太远，`candidates.yaml` 写了原因），比读出的记录与 Text、URI、Smart Poster 的内容；标签容器（TLV、NLEN）不比，go-pn532 的 ndef 包不读它们。
 - UDI 没有可比的 Go 库：Go 没有解析 HIBCC、ISBT 128 或 IFA 的库；AccessGUDID 的 parse_udi 是网络服务，只用来核对用例。
 - Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
 - AI 元素串：自己写（照 Syntax Engine 1.4.1 的 C 代码移植），约 0.47 µs、295 B。Syntax Engine 约 0.51 µs，但 113 个用例里有 3 个不同（不把 `]E0`、`]E4` 的主数据读成 AI 01，`]J0` 等不带 GS1 数据的符号标识符照普通数据收下），还要 cgo；三个 Go 库都错得多：`galenzo17/gs1-go` 错 17 个，`SolaTyolo/go-gs1` 错 49 个，`adippel/gs1engine-go` 错 73 个。
@@ -96,6 +97,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 - UDI：自己写，约 0.51 µs、283 B。没有解析 HIBCC、ISBT 128 或 IFA 的 Go 库；AccessGUDID 的 Parse UDI API 是网络服务，只作核对的参照（它不读 IFA 与 ICCBBA 的复合消息头，HIBCC 把校验字符留在批号与序列号里）。量了两次（原始输出在 [`bench/results/2026-12-05-1ee5316/`](bench/results/2026-12-05-1ee5316/) 与 [`bench/results/2026-12-05-37a38a7/`](bench/results/2026-12-05-37a38a7/)；第二次另一个会话的程序约占 1.1–1.3 个核）：提交 1ee5316 约 0.75 µs、350 B；提交 37a38a7 把 HIBCC、ISBT 128、IFA 的字符集检查改为按字节查表、IFA 的数据标识符不再用正则表达式读，并用上 AI 元素串的优化，降到 0.51 µs，用例结果不变。
 - EPC 二进制：自己写，约 1.6 µs、902 B，是唯一读全 22 种二进制编码方案、28 个用例全对的；两个 Go 库更快（`intel/rsp-sw-toolkit-im-suite-tagcode` 约 0.91 µs，`iomz/gosstrak` 约 0.13 µs），但只读一种或四种方案，28 个用例分别错 23 个与 20 个，`tagcode` 还把过滤值 3 当作不合法、SGTIN-198 只收正好 25 字节。量了两次（原始输出在 [`bench/results/2026-12-05-036734a/`](bench/results/2026-12-05-036734a/) 与 [`bench/results/2026-12-05-532a76d/`](bench/results/2026-12-05-532a76d/)；两次另一个会话的程序约占 1.1–1.2 个核）：提交 036734a 约 2.0 µs、984 B，剖析显示十六进制先写成小写再整串转大写、每次转义都现场处理字符集合、按位逐个读二进制；提交 532a76d 一次写出大写十六进制、转义按字节查表、按字节成段读位，降到 1.6 µs，用例结果不变。
 - EPC 与 GS1 数据：自己写，约 2.0 µs、1154 B（两次相同）；没有从 GS1 数据写 EPC 的 Go 库。约一半时间是两次 `parseGs1` 的检查：一次读请求里的 GS1 数据，一次检查 EPC 换成的 GS1 数据并给出它的括号、元素串与数字链接写法（请求里 EPC 装不下的 AI，如有效期，不在其中）；第二次省掉就要另写一套生成这些写法的代码，同一件事两份实现，所以保留。
+- NDEF 消息：自己写，约 0.41 µs、597 B，70 个用例全对；`ZaparooProject/go-pn532` 约 0.37 µs，快约 10%，但 70 个用例错 31 个（不接分块的记录，不查 MB、ME 与 TNF 对类型的要求）。NDEF 记录类型：自己写，约 0.49 µs，40 个用例全对；go-pn532 约 0.26 µs，但没有 Smart Poster，UTF-16 的文本不转换，40 个用例错 23 个。它快出的部分正是没做的检查与转换。量了两次，原始输出在 [`bench/results/2026-12-05-e8e11c2/`](bench/results/2026-12-05-e8e11c2/)（另一个会话的程序约占 1.3–1.7 个核）；之后加的标签容器只在 `container` 不是 `message` 时才走，量过的路径没有变。
 
 ## 版本
 

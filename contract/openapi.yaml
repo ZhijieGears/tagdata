@@ -169,8 +169,15 @@ paths:
       operationId: parseNdef
       summary: NFC NDEF messages read into their records, with the content of Text, URI and Smart Poster records
       description: |
-        A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from the
-        first record's header to the end of the last record, without the TLV of a tag's memory. The records are
+        A value is in hexadecimal digits; container says what it holds. message (the default): an NDEF message
+        (NFC Forum NDEF 1.0), from the first record's header to the end of the last record. tlv: the data area of a
+        Type 1, 2 or 5 tag (on a Type 2 tag from block 4, after the capability container), a sequence of TLVs: NULL
+        (00, no length), Lock Control (01) and Memory Control (02) with 3 value bytes, NDEF Message (03),
+        Proprietary (FD) and Terminator (FE, no length); a length is one byte, or FF and two bytes. The message is
+        the value of the first NDEF Message TLV; an empty one holds no message. Bytes after it are not read. nlen:
+        the NDEF file of a Type 4 tag, a two-byte length (NLEN; 0 for no message) and the message; enlen: the same
+        with a four-byte length (ENLEN, the extended NDEF file of mapping version 3.0, which the capability
+        container's file control TLV tells). Bytes after the message are not read. Areas that Lock and Memory Control TLVs reserve inside the message are not removed. The records are
         checked as NDEF requires: MB on the first record only, ME on the last, nothing after it; TNF 7 is reserved;
         an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has no type; the other TNFs
         have a type of their form. A chunked payload (CF) is joined into one record: the chunks after the first have
@@ -336,6 +343,11 @@ components:
           minItems: 1
           maxItems: 1000
           items: {type: string, maxLength: 16384}
+        container:
+          type: string
+          enum: [message, tlv, nlen, enlen]
+          default: message
+          description: "What a value holds: an NDEF message, a tag's data area of TLVs, or a Type 4 tag's NDEF file"
     EncodeNdefRequest:
       type: object
       required: [values]
@@ -391,7 +403,9 @@ components:
         prefix length is given or the key is too short for it, or a GS1 prefix TDS 7.3 excludes from SGTINs.
         NDEF: flags (MB or ME missing or misplaced), chunk (a chunked record broken), tnf (TNF 7, TNF 6 outside a
         chunked record, or a type, ID or payload the TNF does not allow), record_type (a type not of the form its TNF
-        requires); length also for a message that ends inside a record or goes on after the record with ME; code
+        requires), container (no NDEF Message TLV before the Terminator or the end, a TLV of an undefined type, a
+        Lock or Memory Control TLV without 3 value bytes, a TLV or NDEF file length beyond the end of the value);
+        length also for a message that ends inside a record or goes on after the record with ME; code
         for a URI abbreviation or Smart Poster action not defined; format for a Smart Poster without exactly one URI
         record, a reserved bit set in a Text record, or an encoded record given by none or several of text, uri,
         smart_poster and tnf; duplicate_identifier for a Smart Poster with two titles in one language or two
@@ -400,7 +414,7 @@ components:
         company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
         serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path, not_udi,
         missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable, flags, chunk, tnf,
-        record_type]
+        record_type, container]
     Gs1Element:
       type: object
       required: [ai, title, value]
@@ -578,6 +592,9 @@ components:
           type: array
           items: {$ref: '#/components/schemas/ValueProblem'}
         record: {type: integer, description: The index of the record the problem concerns, from 0}
+        message:
+          type: string
+          description: The NDEF message found in a TLV or NDEF file, in uppercase hexadecimal digits
         records:
           type: array
           description: The records read, up to the one with the problem

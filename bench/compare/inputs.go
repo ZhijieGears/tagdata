@@ -176,13 +176,22 @@ func ndefCases() []ndefCase {
 	if err := json.Unmarshal(b, &f); err != nil {
 		panic(err)
 	}
-	out := make([]ndefCase, len(f.Cases))
-	for i, raw := range f.Cases {
+	var out []ndefCase
+	for _, raw := range f.Cases {
+		var p struct {
+			Params map[string]any `json:"params"`
+		}
+		if err := json.Unmarshal(raw, &p); err != nil {
+			panic(err)
+		}
+		if p.Params != nil {
+			continue
+		}
 		var r gen.NdefResult
 		if err := r.UnmarshalJSON(raw); err != nil {
 			panic(err)
 		}
-		out[i] = ndefCase{Value: r.Value, Valid: r.Valid, Records: r.Records}
+		out = append(out, ndefCase{Value: r.Value, Valid: r.Valid, Records: r.Records})
 	}
 	return out
 }
