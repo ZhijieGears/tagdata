@@ -16,5 +16,6 @@ func main() {
 	measure.Run(func(v string) {
 		ops.ParseGS1(d, v, ops.CanonicalStem, today)
 		ops.CheckGS1Key(d, gen.CheckGs1KeyRequestKeyGtin, v)
+		ops.ParseUDI(d, v, today)
 	})
 }

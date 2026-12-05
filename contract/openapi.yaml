@@ -3,11 +3,11 @@ info:
   title: tagdata
   version: 0.1.0
   description: |
-    Reads and writes the data carried by identification tags: GS1 AI data and GS1 keys. Every operation takes a
+    Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys and medical device UDIs. Every operation takes a
     batch of values and returns one result per value, in the same order. A value that is not valid is a normal
     result (valid: false with the problem found), not an error; errors are only for requests that cannot be
-    processed at all. Operations that need the GS1 Barcode Syntax Dictionary answer 503 data_missing when its data
-    package gs1syntax is not installed.
+    processed at all. Operations that need the GS1 Barcode Syntax Dictionary (parseGs1, checkGs1Key, parseUdi) answer
+    503 data_missing when its data package gs1syntax is not installed.
   license:
     name: Apache-2.0
 paths:
@@ -68,6 +68,36 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/Gs1KeyResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /udi/parse:
+    post:
+      operationId: parseUdi
+      summary: Medical device UDIs of every issuing agency, checked and split into the device and production identifiers
+      description: |
+        The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):
+        GS1 (any form parseGs1 reads; the DI is AI 01, lot 10, serial 21, expiry 17, manufacturing date 11);
+        HIBCC "+" (ANSI/HIBC 2.6: primary data structure, optionally with the secondary and supplemental data after
+        "/", one Mod 43 check character at the end); ICCBBA "=" or "&" (ISBT 128 data structures for medical
+        devices, ST-011, with or without the compound message header =+); IFA, an ISO/IEC 15434 message
+        "[)>" RS "06" GS ... with data identifiers 9N (PPN), 1T, D, 16D, S, or the same written as "(9N)...(1T)...".
+        A 15434 message in format 05 holds GS1 AI data and is read as GS1. The first problem found is reported.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseUdiRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/UdiResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -118,6 +148,15 @@ components:
           minItems: 1
           maxItems: 1000
           items: {type: string, maxLength: 64}
+    ParseUdiRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
     ValueProblem:
       type: string
       description: |
@@ -135,10 +174,13 @@ components:
         conflicting_ai: one AI twice with different values. serial_required: a digital signature (8030) with a key
         that has no serial component. Digital Link URIs: no_primary_key, key_qualifiers (the path's AIs are not a
         valid key and qualifier sequence), duplicate_ai, not_attribute (an AI not allowed as a query parameter),
-        belongs_in_path (a query AI that is a qualifier of the key).
+        belongs_in_path (a query AI that is a qualifier of the key). UDIs: not_udi (no issuing agency's format),
+        missing_di (no device identifier), missing_pi (a production identifier the agency requires is absent),
+        duplicate_identifier (a data identifier or field given twice).
       x-extensible-enum: [empty, syntax, not_gs1, unsupported_symbology, unknown_ai, length, charset, checksum,
         company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
-        serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path]
+        serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path, not_udi,
+        missing_di, missing_pi, duplicate_identifier]
     Gs1Element:
       type: object
       required: [ai, title, value]
@@ -199,3 +241,30 @@ components:
         ai: {type: string, description: The AI that carries the key}
         linter: {type: string}
         markup: {type: string}
+    UdiResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        agency:
+          type: string
+          enum: [gs1, hibcc, iccbba, ifa]
+          description: The issuing agency whose format the value has; absent when it could not be told
+        di:
+          type: string
+          description: |
+            The device identifier: GS1 the GTIN; HIBCC the labeler code, product number and unit of measure (the
+            HIBCC UPN, without "+" and check character); ICCBBA the 16 characters of the processor product
+            identification code; IFA the PPN
+        lot: {type: string}
+        serial: {type: string, description: "ICCBBA: the product divisions code"}
+        expiry: {type: string, format: date}
+        expiry_month: {type: string, description: "When the expiry date gives no day (GS1 and IFA day 00, HIBCC MMYY): YYYY-MM"}
+        manufactured: {type: string, format: date}
+        donation:
+          type: string
+          description: "ICCBBA: the donation identification number, the distinct identification code of an HCT/P (13 characters, without the flags)"

@@ -28,8 +28,12 @@ const (
 	ProblemDuplicateAI          gen.ValueProblem = "duplicate_ai"
 	ProblemNotAttribute         gen.ValueProblem = "not_attribute"
 	ProblemBelongsInPath        gen.ValueProblem = "belongs_in_path"
+	ProblemNotUDI               gen.ValueProblem = "not_udi"
+	ProblemMissingDI            gen.ValueProblem = "missing_di"
+	ProblemMissingPI            gen.ValueProblem = "missing_pi"
+	ProblemDuplicateIdentifier  gen.ValueProblem = "duplicate_identifier"
 )
 
 var Problems = []gen.ValueProblem{
-	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath,
+	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath, ProblemNotUDI, ProblemMissingDI, ProblemMissingPI, ProblemDuplicateIdentifier,
 }

@@ -40,6 +40,22 @@ func (UnimplementedHandler) ParseGs1(ctx context.Context, req *ParseGs1Request) 
 	return r, ht.ErrNotImplemented
 }
 
+// ParseUdi implements parseUdi operation.
+//
+// The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):
+// GS1 (any form parseGs1 reads; the DI is AI 01, lot 10, serial 21, expiry 17, manufacturing date 11);
+// HIBCC "+" (ANSI/HIBC 2.6: primary data structure, optionally with the secondary and supplemental
+// data after "/", one Mod 43 check character at the end); ICCBBA "=" or "&" (ISBT 128 data structures
+// for medical devices, ST-011, with or without the compound message header =+); IFA, an ISO/IEC 15434
+// message "[)>" RS "06" GS ... with data identifiers 9N (PPN), 1T, D, 16D, S, or the same written as
+// "(9N)...(1T)...". A 15434 message in format 05 holds GS1 AI data and is read as GS1. The first
+// problem found is reported.
+//
+// POST /udi/parse
+func (UnimplementedHandler) ParseUdi(ctx context.Context, req *ParseUdiRequest) (r *ParseUdiOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // NewError creates *ProblemStatusCode from error returned by handler.
 //
 // Used for common default response.

@@ -48,6 +48,19 @@ type Invoker interface {
 	//
 	// POST /gs1/parse
 	ParseGs1(ctx context.Context, request *ParseGs1Request) (*ParseGs1OK, error)
+	// ParseUdi invokes parseUdi operation.
+	//
+	// The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):
+	// GS1 (any form parseGs1 reads; the DI is AI 01, lot 10, serial 21, expiry 17, manufacturing date 11);
+	// HIBCC "+" (ANSI/HIBC 2.6: primary data structure, optionally with the secondary and supplemental
+	// data after "/", one Mod 43 check character at the end); ICCBBA "=" or "&" (ISBT 128 data structures
+	// for medical devices, ST-011, with or without the compound message header =+); IFA, an ISO/IEC 15434
+	// message "[)>" RS "06" GS ... with data identifiers 9N (PPN), 1T, D, 16D, S, or the same written as
+	// "(9N)...(1T)...". A 15434 message in format 05 holds GS1 AI data and is read as GS1. The first
+	// problem found is reported.
+	//
+	// POST /udi/parse
+	ParseUdi(ctx context.Context, request *ParseUdiRequest) (*ParseUdiOK, error)
 }
 
 // Client implements OAS client.
@@ -257,6 +270,96 @@ func (c *Client) sendParseGs1(ctx context.Context, request *ParseGs1Request) (re
 
 	stage = "DecodeResponse"
 	result, err := decodeParseGs1Response(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseUdi invokes parseUdi operation.
+//
+// The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):
+// GS1 (any form parseGs1 reads; the DI is AI 01, lot 10, serial 21, expiry 17, manufacturing date 11);
+// HIBCC "+" (ANSI/HIBC 2.6: primary data structure, optionally with the secondary and supplemental
+// data after "/", one Mod 43 check character at the end); ICCBBA "=" or "&" (ISBT 128 data structures
+// for medical devices, ST-011, with or without the compound message header =+); IFA, an ISO/IEC 15434
+// message "[)>" RS "06" GS ... with data identifiers 9N (PPN), 1T, D, 16D, S, or the same written as
+// "(9N)...(1T)...". A 15434 message in format 05 holds GS1 AI data and is read as GS1. The first
+// problem found is reported.
+//
+// POST /udi/parse
+func (c *Client) ParseUdi(ctx context.Context, request *ParseUdiRequest) (*ParseUdiOK, error) {
+	res, err := c.sendParseUdi(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseUdi(ctx context.Context, request *ParseUdiRequest) (res *ParseUdiOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseUdi"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/udi/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseUdiOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/udi/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseUdiRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseUdiResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

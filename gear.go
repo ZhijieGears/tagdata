@@ -77,6 +77,18 @@ func (g *Gear) CheckGs1Key(_ context.Context, req *gen.CheckGs1KeyRequest) (*gen
 	return &gen.CheckGs1KeyOK{Results: out}, nil
 }
 
+func (g *Gear) ParseUdi(_ context.Context, req *gen.ParseUdiRequest) (*gen.ParseUdiOK, error) {
+	if g.gs1 == nil {
+		return nil, g.gs1Missing
+	}
+	today := g.now()
+	out := make([]gen.UdiResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.ParseUDI(g.gs1, v, today)
+	}
+	return &gen.ParseUdiOK{Results: out}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

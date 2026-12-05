@@ -1,6 +1,6 @@
 # tagdata
 
-读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
+读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码，以及医疗器械的 UDI。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
@@ -32,6 +32,16 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 
 国家代码（ISO 3166-1 的数字与两位字母代码）与币种代码（ISO 4217 数字代码）用 Go 库 `biter777/countries` v1.7.5 与 `rmg/iso4217` v1.0.1，不放进数据包（launchpad 不转发 ISO 的整表）。与 Syntax Engine 自带的表不同：前者还认 AN、YU、XK 与 530、891，后者缺 396、924、多 931、932、694；用例不覆盖这些代码。
 
+## UDI
+
+`parseUdi` 读四家发码机构的 UDI，按开头认机构（前面可带 AIM 符号标识符，如 `]d1`）：GS1 是 `parseGs1` 读的各种写法；`+` 是 HIBCC（ANSI/HIBC 2.6）；`=`、`&` 是 ICCBBA 的 ISBT 128（ST-011）；`[)>` 是 ISO/IEC 15434 的消息，格式 06 按 IFA 的数据标识符读，格式 05 里是 GS1 的 AI 数据；`(9N)…` 是 IFA 规定的数据标识符写法。结果给出机构、DI 与生产标识：批号、序列号、有效期（只到月时给年月）、生产日期，ICCBBA 另给捐献识别号（不含两位标志）。
+
+- HIBCC 的 DI 是 UPN（标签商代码、产品号与包装级别，不含“+”与校验字符，2.1.4 节）；主数据与二级数据合在一串时只有末尾一个校验字符（2.2.1.1 节），分开的两个线性条码各自读：只有二级数据的一串报 `missing_di`。日期格式里的小时不给出。
+- ICCBBA 不带复合消息头时也读；带头时查结构的个数，指定顺序的消息号（`bbb` 不为 0）不对照 ICCBBA 的 RT017 表，表在 ICCBBA 网站的会员区。DI 必须在第一个，捐献识别号与产品分部码（作序列号）必须有（ST-011 4.1 节）。年份 `cyyjjj` 的世纪位从 2000 年数起（0 是 20xx 年），与 AccessGUDID 一致。
+- IFA 查 PPN 的模 97 校验位，PRA 代码 11 的再查其中 PZN 的模 11 校验位；HPC（13）与主 UDI-DI（MA）只查总的校验位。其余数据标识符（数量、价格、URL、NTIN 等）跳过。
+- HIBCC 与 IFA 的两位年份都按 2000 至 2099 年（IFA 的规范这样写；HIBCC 没写）。
+- 用例与 AccessGUDID 的 parse_udi 对过（用例文件的 `note` 写明不同之处）：GS1 与 ICCBBA 一致；HIBCC 它把校验字符留在批号、序列号里，这里照 HIBCC 的规范去掉。
+
 ## 性能目标
 
 服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
@@ -45,6 +55,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
 - AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
+- UDI 没有可比的 Go 库：Go 没有解析 HIBCC、ISBT 128 或 IFA 的库；AccessGUDID 的 parse_udi 是网络服务，只用来核对用例。
 - Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
 
 ## 版本

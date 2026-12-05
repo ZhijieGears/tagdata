@@ -1,0 +1,522 @@
+{
+ "operation": "parseUdi",
+ "note": "HIBCC: the examples of ANSI/HIBC 2.6-2016 (R2026) sections 2.2-4.3 and the formats of its table F1 with the primary +A123BJC5D6E71 and Mod 43 check characters computed by appendix B. ICCBBA: the examples of ST-011 v1.9.0 sections 4.3 and 7. IFA: the examples of the IFA Coding System for medical devices v2.5 (4.2.5, 4.3.2, figures 2 to 4) and of the PPN-Code Specification v3.06 (5.2). GS1: values built on the GTIN 09520123456788 in each form parseGs1 reads. Two-digit HIBCC and IFA years are 20YY. AccessGUDID's parse_udi API (v3, read 2026-12-05) gives the same DI, lot, serial and dates on the GS1 and ICCBBA cases it reads (it does not read the =+ header); on HIBCC it keeps the check character in the lot, the serial or a primary-only DI, gives MMYY as the first of the month, and does not read MMDDYY, YYMMDDHH or a Julian date followed by a lot. Dates are read on 2026-12-04.",
+ "cases": [
+  {
+   "value": "+A123BJC5D6E71G",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$52001510X3C",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "10X3",
+   "expiry": "2020-01-15"
+  },
+  {
+   "value": "+A99912345/$$52001510X33",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A99912345",
+   "lot": "10X3",
+   "expiry": "2020-01-15"
+  },
+  {
+   "value": "+A99912345/$$52001510X3/16D20111212/S77DEFG457",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A99912345",
+   "lot": "10X3",
+   "serial": "77DEFG45",
+   "expiry": "2020-01-15",
+   "manufactured": "2011-12-12"
+  },
+  {
+   "value": "+A99912345/$10X3/16D20111231/14D202001313",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A99912345",
+   "lot": "10X3",
+   "expiry": "2020-01-31",
+   "manufactured": "2011-12-31"
+  },
+  {
+   "value": "+A99912349/$10X3/16D20111231/14D20200131/Q500Z",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A99912349",
+   "lot": "10X3",
+   "expiry": "2020-01-31",
+   "manufactured": "2011-12-31"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$09053C001Z",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry_month": "2005-09"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$20928053C0014",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$30509283C0015",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$4050928223C001A",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$5052713C001+",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$605271223C0013",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$73C001S",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001"
+  },
+  {
+   "value": "+A123BJC5D6E71/$+00018",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "serial": "0001"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$+09050001I",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "serial": "0001",
+   "expiry_month": "2005-09"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$+70001B",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "serial": "0001"
+  },
+  {
+   "value": "+A123BJC5D6E71/05271S",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71/052713C0011",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71",
+   "lot": "3C001",
+   "expiry": "2005-09-28"
+  },
+  {
+   "value": "+A123BJC5D6E71H",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+a123BJC5D6E71G",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+$$52001510X3GD",
+   "valid": false,
+   "problems": [
+    "missing_di"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$3051328R",
+   "valid": false,
+   "problems": [
+    "date"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$73C001/X12I",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$+70001/S0002 ",
+   "valid": false,
+   "problems": [
+    "duplicate_identifier"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$7AAAAAAAAAAAAAAAAAAAU",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$73C%01R",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A123BJC5D6E71/$$405092825/",
+   "valid": false,
+   "problems": [
+    "time"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "+A12B",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "agency": "hibcc"
+  },
+  {
+   "value": "]C0+A123BJC5D6E71G",
+   "valid": true,
+   "problems": [],
+   "agency": "hibcc",
+   "di": "A123BJC5D6E71"
+  },
+  {
+   "value": "=+06000=/A9999XYZ100T0476=,000025=A99972312345600=>025032=}023032&,1000000000000XYZ123",
+   "valid": true,
+   "problems": [],
+   "agency": "iccbba",
+   "di": "A9999XYZ100T0476",
+   "lot": "000000000000XYZ123",
+   "serial": "000025",
+   "expiry": "2025-02-01",
+   "manufactured": "2023-02-01",
+   "donation": "A999723123456"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "valid": true,
+   "problems": [],
+   "agency": "iccbba",
+   "di": "A9997XYZ100T0479",
+   "serial": "000012",
+   "expiry": "2025-01-31",
+   "donation": "A999923123456"
+  },
+  {
+   "value": "=+04000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "valid": true,
+   "problems": [],
+   "agency": "iccbba",
+   "di": "A9997XYZ100T0479",
+   "serial": "000012",
+   "expiry": "2025-01-31",
+   "donation": "A999923123456"
+  },
+  {
+   "value": "=+05000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=,000012=>025031",
+   "valid": false,
+   "problems": [
+    "missing_pi"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=A99992312345600=,000012=>025031",
+   "valid": false,
+   "problems": [
+    "missing_di"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000000",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T047=A99992312345600=,000012",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025366",
+   "valid": false,
+   "problems": [
+    "date"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012&,1abc",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=A99992312345600=/A9997XYZ100T0479=,000012",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=,000013",
+   "valid": false,
+   "problems": [
+    "duplicate_identifier"
+   ],
+   "agency": "iccbba"
+  },
+  {
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>124001",
+   "valid": true,
+   "problems": [],
+   "agency": "iccbba",
+   "di": "A9997XYZ100T0479",
+   "serial": "000012",
+   "expiry": "2124-01-01",
+   "donation": "A999923123456"
+  },
+  {
+   "value": "[)>\u001e06\u001d9N111234567842\u001d1TABC12345\u001dD241231\u001e\u0004",
+   "valid": true,
+   "problems": [],
+   "agency": "ifa",
+   "di": "111234567842",
+   "lot": "ABC12345",
+   "expiry": "2024-12-31"
+  },
+  {
+   "value": "(9N)111234567842(1T)A1234(16D)20200826",
+   "valid": true,
+   "problems": [],
+   "agency": "ifa",
+   "di": "111234567842",
+   "lot": "A1234",
+   "manufactured": "2020-08-26"
+  },
+  {
+   "value": "(9N)110375286414(D)210600",
+   "valid": true,
+   "problems": [],
+   "agency": "ifa",
+   "di": "110375286414",
+   "expiry_month": "2021-06"
+  },
+  {
+   "value": "[)>\u001e06\u001d9N1312345MAX18076\u001dS12345ABCDEF98765\u001d1T1A234B5\u001e\u0004",
+   "valid": true,
+   "problems": [],
+   "agency": "ifa",
+   "di": "1312345MAX18076",
+   "lot": "1A234B5",
+   "serial": "12345ABCDEF98765"
+  },
+  {
+   "value": "[)>\u001e06\u001d9N111234567843\u001d1TABC\u001e\u0004",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "agency": "ifa"
+  },
+  {
+   "value": "(9N)111234567953",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "agency": "ifa"
+  },
+  {
+   "value": "[)>\u001e06\u001d1TABC\u001dD241231\u001e\u0004",
+   "valid": false,
+   "problems": [
+    "missing_di"
+   ],
+   "agency": "ifa"
+  },
+  {
+   "value": "(9N)111234567842(D)241300",
+   "valid": false,
+   "problems": [
+    "date"
+   ],
+   "agency": "ifa"
+  },
+  {
+   "value": "(9N)111234567842(1T)A(1T)B",
+   "valid": false,
+   "problems": [
+    "duplicate_identifier"
+   ],
+   "agency": "ifa"
+  },
+  {
+   "value": "[)>\u001e05\u001d0109520123456788\u001d10ABC\u001e\u0004",
+   "valid": true,
+   "problems": [],
+   "agency": "gs1",
+   "di": "09520123456788",
+   "lot": "ABC"
+  },
+  {
+   "value": "[)>\u001e07\u001d9N111234567842\u001e\u0004",
+   "valid": false,
+   "problems": [
+    "not_udi"
+   ]
+  },
+  {
+   "value": "(9N)111234567842(8P)09520123456788(S)123",
+   "valid": true,
+   "problems": [],
+   "agency": "ifa",
+   "di": "111234567842",
+   "serial": "123"
+  },
+  {
+   "value": "(01)09520123456788(17)251231(10)ABC(21)S1",
+   "valid": true,
+   "problems": [],
+   "agency": "gs1",
+   "di": "09520123456788",
+   "lot": "ABC",
+   "serial": "S1",
+   "expiry": "2025-12-31"
+  },
+  {
+   "value": "]d2010952012345678817251200",
+   "valid": true,
+   "problems": [],
+   "agency": "gs1",
+   "di": "09520123456788",
+   "expiry_month": "2025-12"
+  },
+  {
+   "value": "https://id.gs1.org/01/09520123456788/10/ABC?17=251231",
+   "valid": true,
+   "problems": [],
+   "agency": "gs1",
+   "di": "09520123456788",
+   "lot": "ABC",
+   "expiry": "2025-12-31"
+  },
+  {
+   "value": "(00)106141411234567897",
+   "valid": false,
+   "problems": [
+    "missing_di"
+   ],
+   "agency": "gs1"
+  },
+  {
+   "value": "(01)09520123456789",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "agency": "gs1"
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "value": "hello",
+   "valid": false,
+   "problems": [
+    "not_udi"
+   ]
+  }
+ ]
+}

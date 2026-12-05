@@ -657,6 +657,52 @@ func (o OptString) Or(d string) string {
 	return d
 }
 
+// NewOptUdiResultAgency returns new OptUdiResultAgency with value set to v.
+func NewOptUdiResultAgency(v UdiResultAgency) OptUdiResultAgency {
+	return OptUdiResultAgency{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptUdiResultAgency is optional UdiResultAgency.
+type OptUdiResultAgency struct {
+	Value UdiResultAgency
+	Set   bool
+}
+
+// IsSet returns true if OptUdiResultAgency was set.
+func (o OptUdiResultAgency) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptUdiResultAgency) Reset() {
+	var v UdiResultAgency
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptUdiResultAgency) SetTo(v UdiResultAgency) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptUdiResultAgency) Get() (v UdiResultAgency, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptUdiResultAgency) Or(d UdiResultAgency) UdiResultAgency {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 type ParseGs1OK struct {
 	Results []Gs1Result `json:"results"`
 }
@@ -696,6 +742,35 @@ func (s *ParseGs1Request) SetValues(val []string) {
 // SetDigitalLinkStem sets the value of DigitalLinkStem.
 func (s *ParseGs1Request) SetDigitalLinkStem(val OptString) {
 	s.DigitalLinkStem = val
+}
+
+type ParseUdiOK struct {
+	Results []UdiResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseUdiOK) GetResults() []UdiResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseUdiOK) SetResults(val []UdiResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ParseUdiRequest
+type ParseUdiRequest struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *ParseUdiRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *ParseUdiRequest) SetValues(val []string) {
+	s.Values = val
 }
 
 // Ref: #/components/schemas/Problem
@@ -783,6 +858,195 @@ func (s *ProblemStatusCode) SetStatusCode(val int) {
 // SetResponse sets the value of Response.
 func (s *ProblemStatusCode) SetResponse(val Problem) {
 	s.Response = val
+}
+
+// Ref: #/components/schemas/UdiResult
+type UdiResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The issuing agency whose format the value has; absent when it could not be told.
+	Agency OptUdiResultAgency `json:"agency"`
+	// The device identifier: GS1 the GTIN; HIBCC the labeler code, product number and unit of measure (the
+	// HIBCC UPN, without "+" and check character); ICCBBA the 16 characters of the processor product
+	// identification code; IFA the PPN.
+	Di  OptString `json:"di"`
+	Lot OptString `json:"lot"`
+	// ICCBBA: the product divisions code.
+	Serial OptString `json:"serial"`
+	Expiry OptDate   `json:"expiry"`
+	// When the expiry date gives no day (GS1 and IFA day 00, HIBCC MMYY): YYYY-MM.
+	ExpiryMonth  OptString `json:"expiry_month"`
+	Manufactured OptDate   `json:"manufactured"`
+	// ICCBBA: the donation identification number, the distinct identification code of an HCT/P (13
+	// characters, without the flags).
+	Donation OptString `json:"donation"`
+}
+
+// GetValue returns the value of Value.
+func (s *UdiResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *UdiResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *UdiResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetAgency returns the value of Agency.
+func (s *UdiResult) GetAgency() OptUdiResultAgency {
+	return s.Agency
+}
+
+// GetDi returns the value of Di.
+func (s *UdiResult) GetDi() OptString {
+	return s.Di
+}
+
+// GetLot returns the value of Lot.
+func (s *UdiResult) GetLot() OptString {
+	return s.Lot
+}
+
+// GetSerial returns the value of Serial.
+func (s *UdiResult) GetSerial() OptString {
+	return s.Serial
+}
+
+// GetExpiry returns the value of Expiry.
+func (s *UdiResult) GetExpiry() OptDate {
+	return s.Expiry
+}
+
+// GetExpiryMonth returns the value of ExpiryMonth.
+func (s *UdiResult) GetExpiryMonth() OptString {
+	return s.ExpiryMonth
+}
+
+// GetManufactured returns the value of Manufactured.
+func (s *UdiResult) GetManufactured() OptDate {
+	return s.Manufactured
+}
+
+// GetDonation returns the value of Donation.
+func (s *UdiResult) GetDonation() OptString {
+	return s.Donation
+}
+
+// SetValue sets the value of Value.
+func (s *UdiResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *UdiResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *UdiResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetAgency sets the value of Agency.
+func (s *UdiResult) SetAgency(val OptUdiResultAgency) {
+	s.Agency = val
+}
+
+// SetDi sets the value of Di.
+func (s *UdiResult) SetDi(val OptString) {
+	s.Di = val
+}
+
+// SetLot sets the value of Lot.
+func (s *UdiResult) SetLot(val OptString) {
+	s.Lot = val
+}
+
+// SetSerial sets the value of Serial.
+func (s *UdiResult) SetSerial(val OptString) {
+	s.Serial = val
+}
+
+// SetExpiry sets the value of Expiry.
+func (s *UdiResult) SetExpiry(val OptDate) {
+	s.Expiry = val
+}
+
+// SetExpiryMonth sets the value of ExpiryMonth.
+func (s *UdiResult) SetExpiryMonth(val OptString) {
+	s.ExpiryMonth = val
+}
+
+// SetManufactured sets the value of Manufactured.
+func (s *UdiResult) SetManufactured(val OptDate) {
+	s.Manufactured = val
+}
+
+// SetDonation sets the value of Donation.
+func (s *UdiResult) SetDonation(val OptString) {
+	s.Donation = val
+}
+
+// The issuing agency whose format the value has; absent when it could not be told.
+type UdiResultAgency string
+
+const (
+	UdiResultAgencyGs1    UdiResultAgency = "gs1"
+	UdiResultAgencyHibcc  UdiResultAgency = "hibcc"
+	UdiResultAgencyIccbba UdiResultAgency = "iccbba"
+	UdiResultAgencyIfa    UdiResultAgency = "ifa"
+)
+
+// AllValues returns all UdiResultAgency values.
+func (UdiResultAgency) AllValues() []UdiResultAgency {
+	return []UdiResultAgency{
+		UdiResultAgencyGs1,
+		UdiResultAgencyHibcc,
+		UdiResultAgencyIccbba,
+		UdiResultAgencyIfa,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s UdiResultAgency) MarshalText() ([]byte, error) {
+	switch s {
+	case UdiResultAgencyGs1:
+		return []byte(s), nil
+	case UdiResultAgencyHibcc:
+		return []byte(s), nil
+	case UdiResultAgencyIccbba:
+		return []byte(s), nil
+	case UdiResultAgencyIfa:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *UdiResultAgency) UnmarshalText(data []byte) error {
+	switch UdiResultAgency(data) {
+	case UdiResultAgencyGs1:
+		*s = UdiResultAgencyGs1
+		return nil
+	case UdiResultAgencyHibcc:
+		*s = UdiResultAgencyHibcc
+		return nil
+	case UdiResultAgencyIccbba:
+		*s = UdiResultAgencyIccbba
+		return nil
+	case UdiResultAgencyIfa:
+		*s = UdiResultAgencyIfa
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
 type ValueProblem string

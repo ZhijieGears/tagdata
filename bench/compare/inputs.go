@@ -70,6 +70,40 @@ func keyInputs() []Input {
 	return out
 }
 
+type udiCase struct {
+	Value        string `json:"value"`
+	Valid        bool   `json:"valid"`
+	Di           string `json:"di"`
+	Lot          string `json:"lot"`
+	Serial       string `json:"serial"`
+	Expiry       string `json:"expiry"`
+	ExpiryMonth  string `json:"expiry_month"`
+	Manufactured string `json:"manufactured"`
+	Donation     string `json:"donation"`
+}
+
+func udiAnswer(c udiCase) string {
+	return ifValid(c.Valid, strings.Join([]string{c.Di, c.Lot, c.Serial, c.Expiry, c.ExpiryMonth, c.Manufactured, c.Donation}, "|"))
+}
+
+func udiInputs() []Input {
+	b, err := os.ReadFile(root("tests", "cases", "parse-udi.json"))
+	if err != nil {
+		panic(err)
+	}
+	var f struct {
+		Cases []udiCase `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	out := make([]Input, len(f.Cases))
+	for i, c := range f.Cases {
+		out[i] = Input{Value: c.Value, Want: udiAnswer(c)}
+	}
+	return out
+}
+
 func ifValid(valid bool, s string) string {
 	if valid {
 		return s

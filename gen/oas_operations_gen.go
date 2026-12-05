@@ -8,4 +8,5 @@ type OperationName = string
 const (
 	CheckGs1KeyOperation OperationName = "CheckGs1Key"
 	ParseGs1Operation    OperationName = "ParseGs1"
+	ParseUdiOperation    OperationName = "ParseUdi"
 )

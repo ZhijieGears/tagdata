@@ -17,6 +17,9 @@ var (
 	rn3AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
+	rn5AllowedHeaders = map[string]string{
+		"POST": "Content-Type",
+	}
 )
 
 func (s *Server) cutPrefix(path string) (string, bool) {
@@ -57,9 +60,9 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/gs1/"
+		case '/': // Prefix: "/"
 
-			if l := len("/gs1/"); len(elem) >= l && elem[0:l] == "/gs1/" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -69,34 +72,73 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				break
 			}
 			switch elem[0] {
-			case 'k': // Prefix: "key/check"
+			case 'g': // Prefix: "gs1/"
 
-				if l := len("key/check"); len(elem) >= l && elem[0:l] == "key/check" {
+				if l := len("gs1/"); len(elem) >= l && elem[0:l] == "gs1/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch r.Method {
-					case "POST":
-						s.handleCheckGs1KeyRequest([0]string{}, elemIsEscaped, w, r)
-					default:
-						s.notAllowed(w, r, notAllowedParams{
-							allowedMethods: "POST",
-							allowedHeaders: rn1AllowedHeaders,
-							acceptPost:     "application/json",
-							acceptPatch:    "",
-						})
+					break
+				}
+				switch elem[0] {
+				case 'k': // Prefix: "key/check"
+
+					if l := len("key/check"); len(elem) >= l && elem[0:l] == "key/check" {
+						elem = elem[l:]
+					} else {
+						break
 					}
 
-					return
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleCheckGs1KeyRequest([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn1AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
+				case 'p': // Prefix: "parse"
+
+					if l := len("parse"); len(elem) >= l && elem[0:l] == "parse" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch r.Method {
+						case "POST":
+							s.handleParseGs1Request([0]string{}, elemIsEscaped, w, r)
+						default:
+							s.notAllowed(w, r, notAllowedParams{
+								allowedMethods: "POST",
+								allowedHeaders: rn3AllowedHeaders,
+								acceptPost:     "application/json",
+								acceptPatch:    "",
+							})
+						}
+
+						return
+					}
+
 				}
 
-			case 'p': // Prefix: "parse"
+			case 'u': // Prefix: "udi/parse"
 
-				if l := len("parse"); len(elem) >= l && elem[0:l] == "parse" {
+				if l := len("udi/parse"); len(elem) >= l && elem[0:l] == "udi/parse" {
 					elem = elem[l:]
 				} else {
 					break
@@ -106,11 +148,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 					// Leaf node.
 					switch r.Method {
 					case "POST":
-						s.handleParseGs1Request([0]string{}, elemIsEscaped, w, r)
+						s.handleParseUdiRequest([0]string{}, elemIsEscaped, w, r)
 					default:
 						s.notAllowed(w, r, notAllowedParams{
 							allowedMethods: "POST",
-							allowedHeaders: rn3AllowedHeaders,
+							allowedHeaders: rn5AllowedHeaders,
 							acceptPost:     "application/json",
 							acceptPatch:    "",
 						})
@@ -207,9 +249,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 			break
 		}
 		switch elem[0] {
-		case '/': // Prefix: "/gs1/"
+		case '/': // Prefix: "/"
 
-			if l := len("/gs1/"); len(elem) >= l && elem[0:l] == "/gs1/" {
+			if l := len("/"); len(elem) >= l && elem[0:l] == "/" {
 				elem = elem[l:]
 			} else {
 				break
@@ -219,34 +261,73 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 				break
 			}
 			switch elem[0] {
-			case 'k': // Prefix: "key/check"
+			case 'g': // Prefix: "gs1/"
 
-				if l := len("key/check"); len(elem) >= l && elem[0:l] == "key/check" {
+				if l := len("gs1/"); len(elem) >= l && elem[0:l] == "gs1/" {
 					elem = elem[l:]
 				} else {
 					break
 				}
 
 				if len(elem) == 0 {
-					// Leaf node.
-					switch method {
-					case "POST":
-						r.name = CheckGs1KeyOperation
-						r.summary = "One kind of GS1 identification key, checked by the components of its AI"
-						r.operationID = "checkGs1Key"
-						r.operationGroup = ""
-						r.pathPattern = "/gs1/key/check"
-						r.args = args
-						r.count = 0
-						return r, true
-					default:
-						return
+					break
+				}
+				switch elem[0] {
+				case 'k': // Prefix: "key/check"
+
+					if l := len("key/check"); len(elem) >= l && elem[0:l] == "key/check" {
+						elem = elem[l:]
+					} else {
+						break
 					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = CheckGs1KeyOperation
+							r.summary = "One kind of GS1 identification key, checked by the components of its AI"
+							r.operationID = "checkGs1Key"
+							r.operationGroup = ""
+							r.pathPattern = "/gs1/key/check"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
+				case 'p': // Prefix: "parse"
+
+					if l := len("parse"); len(elem) >= l && elem[0:l] == "parse" {
+						elem = elem[l:]
+					} else {
+						break
+					}
+
+					if len(elem) == 0 {
+						// Leaf node.
+						switch method {
+						case "POST":
+							r.name = ParseGs1Operation
+							r.summary = "GS1 AI data in any written form, checked and given in every form"
+							r.operationID = "parseGs1"
+							r.operationGroup = ""
+							r.pathPattern = "/gs1/parse"
+							r.args = args
+							r.count = 0
+							return r, true
+						default:
+							return
+						}
+					}
+
 				}
 
-			case 'p': // Prefix: "parse"
+			case 'u': // Prefix: "udi/parse"
 
-				if l := len("parse"); len(elem) >= l && elem[0:l] == "parse" {
+				if l := len("udi/parse"); len(elem) >= l && elem[0:l] == "udi/parse" {
 					elem = elem[l:]
 				} else {
 					break
@@ -256,11 +337,11 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 					// Leaf node.
 					switch method {
 					case "POST":
-						r.name = ParseGs1Operation
-						r.summary = "GS1 AI data in any written form, checked and given in every form"
-						r.operationID = "parseGs1"
+						r.name = ParseUdiOperation
+						r.summary = "Medical device UDIs of every issuing agency, checked and split into the device and production identifiers"
+						r.operationID = "parseUdi"
 						r.operationGroup = ""
-						r.pathPattern = "/gs1/parse"
+						r.pathPattern = "/udi/parse"
 						r.args = args
 						r.count = 0
 						return r, true

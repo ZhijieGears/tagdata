@@ -194,6 +194,8 @@ func TestRejectedRequests(t *testing.T) {
 		{"stem without scheme", "/gs1/parse", map[string]any{"values": []string{"x"}, "digital_link_stem": "id.gs1.org"}},
 		{"stem with query", "/gs1/parse", map[string]any{"values": []string{"x"}, "digital_link_stem": "https://a/?b"}},
 		{"not json", "/gs1/parse", "{"},
+		{"udi without values", "/udi/parse", map[string]any{}},
+		{"udi too long", "/udi/parse", map[string]any{"values": []string{strings.Repeat("+", 4097)}}},
 		{"no key", "/gs1/key/check", map[string]any{"values": []string{"x"}}},
 		{"unknown key", "/gs1/key/check", map[string]any{"key": "isbn", "values": []string{"x"}}},
 		{"key too long", "/gs1/key/check", map[string]any{"key": "gtin", "values": []string{strings.Repeat("1", 65)}}},
@@ -217,6 +219,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 	for path, req := range map[string]any{
 		"/gs1/parse":     map[string]any{"values": []string{"(01)09520123456788"}},
 		"/gs1/key/check": map[string]any{"key": "gtin", "values": []string{"09520123456788"}},
+		"/udi/parse":     map[string]any{"values": []string{"+A123BJC5D6E71G"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any

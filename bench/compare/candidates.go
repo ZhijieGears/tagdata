@@ -188,6 +188,9 @@ var Parts = []Part{
 		{Own, ownParse(true), "own"},
 		{"GS1 Barcode Syntax Engine", engineParse(true), "gs1engine"},
 	}},
+	{"UDI", udiInputs, []Candidate{
+		{Own, ownUDI, "own"},
+	}},
 	{"GS1 标识代码", keyInputs, []Candidate{
 		{Own, ownKey, "own"},
 		{"GS1 Barcode Syntax Engine", engineKey, "gs1engine"},
@@ -200,6 +203,23 @@ var Parts = []Part{
 			"gln": numericKey(13), "gsrn": numericKey(18),
 		}), "go-gs1"},
 	}},
+}
+
+func ownUDI(in Input) func() string {
+	d := dictionary()
+	return func() string {
+		r := ops.ParseUDI(d, in.Value, today)
+		date := func(o gen.OptDate) string {
+			if !o.Set {
+				return ""
+			}
+			return o.Value.Format(time.DateOnly)
+		}
+		return udiAnswer(udiCase{
+			Value: r.Value, Valid: r.Valid, Di: r.Di.Value, Lot: r.Lot.Value, Serial: r.Serial.Value,
+			Expiry: date(r.Expiry), ExpiryMonth: r.ExpiryMonth.Value, Manufactured: date(r.Manufactured), Donation: r.Donation.Value,
+		})
+	}
 }
 
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }

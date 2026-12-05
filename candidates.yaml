@@ -28,6 +28,41 @@ functions:
         - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, note: 把值放进它的 AI 读}
         - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, note: 只有 GTIN、SSCC、GLN、GSIN、GSRN 的校验位}
         - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, note: 只有全数字代码的校验位（GLN、GSRN 用它的 IsNumericKey 加长度）}
-  "医疗器械 UDI 解析": []
-  "RFID 标签编码：EPC（SGTIN-96 等）": []
-  "NFC 的 NDEF 编解码": []
+  "医疗器械 UDI 解析":
+    - part: UDI
+      status: 进行中
+      note: 按开头认发码机构，查格式与校验并拆出 DI 与生产标识（批号、序列号、有效期、生产日期，ICCBBA 另有捐献识别号）：GS1（parseGs1 读的各种写法，DI 是 AI 01）；HIBCC（主数据、二级数据与补充数据，整串一个 Mod 43 校验字符，DI 是不带“+”与校验字符的 UPN）；ICCBBA（ISBT 128 医疗器械数据结构，可带复合消息头，查结构数与必须的捐献识别号和产品分部码）；IFA（ISO/IEC 15434 格式 06 的数据标识符 9N、1T、D、16D、S，查 PPN 的模 97 与 PZN 的模 11 校验）。HIBCC 与 IFA 的两位年份按 20YY
+      refs: [{title: ANSI/HIBC 2.6-2016 (R2026) Supplier Labeling Standard, url: https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf}, {title: ICCBBA ST-011 Coding and Labeling of Medical Devices Using ISBT 128 v1.9.0, url: https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf}, {title: IFA Coding System for medical devices v2.5, url: https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf}, {title: IFA PPN-Code Specification for Retail Packaging v3.06, url: https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA_Spec_PPN_Code_Handelspackung_EN.pdf}, {title: "IFA Check Digit Calculations of PZN, PPN and Basic UDI-DI", url: https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Check_Digit_Calculations_PZN_PPN_UDI_EN.pdf}, {title: AccessGUDID Parse UDI API v3（核对用例的参照）, url: https://accessgudid.nlm.nih.gov/resources/developers/v3/parse_udi_api}]
+      candidates:
+        - {own: true, lang: go, note: 没有解析 HIBCC、ISBT 128 或 IFA 的 Go 库；GS1 部分用 AI 元素串的代码}
+        - {name: AccessGUDID Parse UDI API, project: https://accessgudid.nlm.nih.gov/resources/developers/v3/parse_udi_api, version: v3, lang: http, license: 美国政府的公开服务, why: 是网络服务，每个值一次请求；不读 IFA 与 ICCBBA 的复合消息头；HIBCC 把校验字符留在批号、序列号与只有主数据时的 DI 里，不读 MMDDYY、YYMMDDHH 与儒略日期后跟批号的写法}
+  "RFID 标签编码：EPC（SGTIN-96 等）":
+    - part: EPC 二进制
+      status: 未开始
+      note: 标签 EPC 存储区的二进制与 EPC Tag URI、Pure Identity URI 互转，覆盖 TDS 2.3 的全部方案（SGTIN-96/198、SSCC-96、SGLN、GRAI、GIAI、GSRN、GSRNP、GDTI、CPI、SGCN、ITIP、GID、USDOD、ADI，以及 TDS 2.0 起的“+”与 2.3 的“++”方案）与过滤值、PC 位
+      refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}, {title: GS1 EPC Tag Data Translation 2.2, url: https://ref.gs1.org/standards/tdt/}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: iomz/gosstrak, project: https://github.com/iomz/gosstrak, version: v0.0.0-20260819013107-ac7b683c7c9f, lang: go, license: MIT, note: 它的 tdt 包只有几种 96 位方案，待核对}
+        - {name: machine-w/libepc, project: https://github.com/machine-w/libepc, version: v0.0.0-20181115011529-5cf879d03d21, lang: go, license: Apache-2.0, note: 待核对覆盖的方案}
+        - {name: mokhae/epcSGTIN, project: https://github.com/mokhae/epcSGTIN, version: v0.1.5, lang: go, license: 无, why: 没有许可证，不能用}
+    - part: EPC 与 GS1 数据
+      status: 未开始
+      note: EPC URI 与 GS1 的 AI 数据、数字链接互转；SGTIN 等方案的厂商识别代码长度要从数据里读出（TDS 7.1、7.2），“+”方案直接带 AI
+      refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
+      candidates:
+        - {own: true, lang: go, note: 与 AI 元素串共用 AI 的检查}
+  "NFC 的 NDEF 编解码":
+    - part: NDEF 消息
+      status: 未开始
+      note: NDEF 消息与记录的二进制编解码：MB、ME、CF（分块）、SR、IL 标志，TNF，类型、ID 与负载；拒绝不合规的长度与分块
+      refs: [{title: NFC Forum NDEF Technical Specification, url: https://nfc-forum.org/build/specifications}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: hsanjuan/go-ndef, project: https://github.com/hsanjuan/go-ndef, version: v0.0.1, lang: go, license: LGPL-3.0, why: LGPL-3.0，不能用在 Apache-2.0 的 Gear 里}
+    - part: NDEF 记录类型
+      status: 未开始
+      note: NFC Forum 记录类型定义（RTD）里常用的几种：Text、URI（缩写前缀表）、Smart Poster，以及 MIME 与外部类型；参照 Python 的 ndeflib（ISC）核对用例
+      refs: [{title: NFC Forum RTD Technical Specifications, url: https://nfc-forum.org/build/specifications}, {title: ndeflib（核对用例的参照）, url: https://github.com/nfcpy/ndeflib}]
+      candidates:
+        - {own: true, lang: go}
