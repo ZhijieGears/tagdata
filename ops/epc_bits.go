@@ -1,10 +1,5 @@
 package ops
 
-import (
-	"encoding/hex"
-	"strings"
-)
-
 type bitWriter struct {
 	buf []byte
 	n   int
@@ -52,9 +47,12 @@ func (r *bitReader) left() int { return r.n - r.pos }
 
 func (r *bitReader) read(bits int) uint64 {
 	var v uint64
-	for i := 0; i < bits; i++ {
-		v = v<<1 | uint64(r.buf[r.pos/8]>>uint(7-r.pos%8)&1)
-		r.pos++
+	for bits > 0 {
+		avail := 8 - r.pos%8
+		take := min(avail, bits)
+		v = v<<take | uint64(r.buf[r.pos/8]>>(avail-take))&(1<<take-1)
+		r.pos += take
+		bits -= take
 	}
 	return v
 }
@@ -77,4 +75,13 @@ func (r *bitReader) readInt(bits int) int {
 	return v
 }
 
-func upperHex(b []byte) string { return strings.ToUpper(hex.EncodeToString(b)) }
+func upperHex(b []byte) string {
+	out := make([]byte, 2*len(b))
+	for i, c := range b {
+		out[2*i] = upperHexDigits[c>>4]
+		out[2*i+1] = upperHexDigits[c&15]
+	}
+	return string(out)
+}
+
+const upperHexDigits = "0123456789ABCDEF"

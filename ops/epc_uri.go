@@ -15,6 +15,7 @@ const (
 
 var (
 	gs3a3PlainChars = newCharset(gs3a3Plain)
+	uriEscapedChars = newCharset(gs3a3Escaped + "#")
 	cset82Chars     = newCharset(gs3a3Plain + gs3a3Escaped)
 	// TDS 2.3 6.3.17: CAGE codes and DODAAC use 0-9 and A-Z without I and O.
 	cageChars = newCharset("0123456789ABCDEFGHJKLMNPQRSTUVWXYZ")
@@ -63,15 +64,20 @@ func uriText(s string, plain, escapable *charset) (string, bool) {
 // uriEscapeEPC writes characters in the URI form of TDS 2.3 table A-1 and annex G: the characters that may not
 // appear in a URN as %XX.
 func uriEscapeEPC(s string) string {
-	if !strings.ContainsAny(s, gs3a3Escaped+"#") {
+	i := 0
+	for i < len(s) && !uriEscapedChars[s[i]] {
+		i++
+	}
+	if i == len(s) {
 		return s
 	}
 	var b strings.Builder
-	for i := 0; i < len(s); i++ {
-		if c := s[i]; strings.IndexByte(gs3a3Escaped+"#", c) >= 0 {
+	b.WriteString(s[:i])
+	for ; i < len(s); i++ {
+		if c := s[i]; uriEscapedChars[c] {
 			b.WriteByte('%')
-			b.WriteByte("0123456789ABCDEF"[c>>4])
-			b.WriteByte("0123456789ABCDEF"[c&15])
+			b.WriteByte(upperHexDigits[c>>4])
+			b.WriteByte(upperHexDigits[c&15])
 		} else {
 			b.WriteByte(c)
 		}

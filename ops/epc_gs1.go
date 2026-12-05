@@ -6,7 +6,7 @@ import (
 	"github.com/ZhijieGears/tagdata/gen"
 )
 
-func withCheck(digits string) string { return digits + string(gs1CheckDigit(digits+"0")) }
+func withCheck(digits string) string { return digits + string(gs1CheckOf(digits)) }
 
 // gs1Of is the GS1 AI data of an EPC of a GS1 key, in bracketed form with "(" in values escaped (TDS 2.3 7.3 to
 // 7.18); "" for schemes of other keys.
