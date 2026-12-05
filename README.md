@@ -4,7 +4,8 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/tagdata`；`tagdata.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`tagdata.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- Go：`github.com/ZhijieGears/tagdata`；`tagdata.New(dataDir, config)` 读数据包目录、实现生成的 `gen.Handler` 并给出它的加载单位（`tagdata.Open(dataDir, config)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 加载单位：`gs1syntax`（数据包与由它建的 AI 表，除 NDEF 外的操作都用）与 `epc`（EPC 的编码表，只有 EPC 的两个操作用）；默认启动时加载，配置的 `lazy` 可以改成第一次用到时（gearkit 的 README）。
 - 单独运行：`gear-tagdata serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
@@ -90,29 +91,15 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 - 每个值的耗时 2 µs 以内，一次 1000 个值的请求 2 ms 以内；
 - 每个值分配的内存 2 KiB 以内；
-- 整个包的常驻内存 1 MiB 以内（AI 表约 0.3 MiB，TDS 2.x 各 AI 的 Table F 编码约 0.14 MiB）。
+- 整个包的常驻内存 1 MiB 以内（`gs1syntax` 单位的 AI 表约 0.35 MiB，`epc` 单位约 0.15 MiB）。
 
 ## 候选与选择
 
-每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
+每个部分比过哪些候选、读数、用途与为什么选了自己的实现，都在 [`candidates.yaml`](candidates.yaml)；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），原始输出在 `bench/results/`，用 devkit 的 `gearbench` 量。跑 bench 要 C 编译器：Syntax Engine 的 C 源码原样放在 `bench/gs1engine/`，经 cgo 调用。[`bench/epcpy/`](bench/epcpy/) 是 EPC 两个部分以 epcpy 为差分参照的脚本，要 Python 与 `epcpy==0.1.8`。
 
-- AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
-- EPC 二进制比自己的代码与两个只读几种 96 位方案的 Go 库（`intel/rsp-sw-toolkit-im-suite-tagcode` 只读 SGTIN，`iomz/gosstrak` 的 tdt 包读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96），比读出的 Pure Identity URI；EPC 与 GS1 数据没有可比的 Go 库。
-- NDEF 消息与记录类型比自己的代码与 `ZaparooProject/go-pn532` 的 ndef 包（另几个 Go 库与这里差得太远，`candidates.yaml` 写了原因），比读出的记录与 Text、URI、Smart Poster 的内容；标签容器（TLV、NLEN）不比，go-pn532 的 ndef 包不读它们。
-- UDI 没有可比的 Go 库：Go 没有解析 HIBCC、ISBT 128 或 IFA 的库；AccessGUDID 的 parse_udi 是网络服务，只用来核对用例。
-- Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
-- AI 元素串：自己写（照 Syntax Engine 1.4.1 的 C 代码移植），约 0.47 µs、295 B。Syntax Engine 约 0.51 µs，但 113 个用例里有 3 个不同（不把 `]E0`、`]E4` 的主数据读成 AI 01，`]J0` 等不带 GS1 数据的符号标识符照普通数据收下），还要 cgo；三个 Go 库都错得多：`galenzo17/gs1-go` 错 17 个，`SolaTyolo/go-gs1` 错 49 个，`adippel/gs1engine-go` 错 73 个。
-- 数字链接 URI：自己写，约 0.55 µs；Syntax Engine 约 0.60 µs，把大小写混写的 scheme（`HtTp://`）也当作 URI。没有 Go 库读写数字链接 URI。
-- 标识代码：自己写，与 AI 元素串共用每个 AI 的检查，约 0.24 µs；Syntax Engine 也全对，约 0.57 µs，慢约 2.3 倍；两个 Go 库更快（0.04–0.12 µs），但只算部分代码的校验位，34 个用例各错 14 个。
-- AI 元素串与数字链接量了两次（原始输出在 [`bench/results/2026-12-05-4b57a72/`](bench/results/2026-12-05-4b57a72/) 与 [`bench/results/2026-12-05-260a56b/`](bench/results/2026-12-05-260a56b/)；第二次另一个会话的程序约占 1.1–1.3 个核）：
-  - 提交 4b57a72：AI 元素串约 0.96 µs、524 B，数字链接约 0.72 µs，都比 Syntax Engine 慢（0.50、0.59 µs）。剖析显示多出的部分不是检查本身必需的：每个值每个分量都按名字找检查函数、字符集检查经闭包逐字符查表，数字链接每次都把路径与查询参数切成新的切片、每次都重排各主键的限定符序列。
-  - 提交 260a56b 把每个分量的检查在读词典时解析一次，字符集改为按字节查表，数字链接的切分与转义不再复制没有转义的部分：AI 元素串 0.47 µs、295 B，数字链接 0.55 µs，都与 Syntax Engine 相当或更快。行为不变：用例与 Syntax Engine 单元测试里的 566 个输入的结果都与改之前相同。
-  - 代价是常驻内存从约 309 KB 增到约 369 KB（编好的每个分量的检查），仍在 1 MiB 的目标以内。
-- UDI：自己写，约 0.51 µs、283 B。没有解析 HIBCC、ISBT 128 或 IFA 的 Go 库；AccessGUDID 的 Parse UDI API 是网络服务，只作核对的参照（它不读 IFA 与 ICCBBA 的复合消息头，HIBCC 把校验字符留在批号与序列号里）。量了两次（原始输出在 [`bench/results/2026-12-05-1ee5316/`](bench/results/2026-12-05-1ee5316/) 与 [`bench/results/2026-12-05-37a38a7/`](bench/results/2026-12-05-37a38a7/)；第二次另一个会话的程序约占 1.1–1.3 个核）：提交 1ee5316 约 0.75 µs、350 B；提交 37a38a7 把 HIBCC、ISBT 128、IFA 的字符集检查改为按字节查表、IFA 的数据标识符不再用正则表达式读，并用上 AI 元素串的优化，降到 0.51 µs，用例结果不变。
-- EPC 二进制：自己写，约 1.6 µs、902 B，是唯一读全 22 种二进制编码方案、28 个用例全对的；两个 Go 库更快（`intel/rsp-sw-toolkit-im-suite-tagcode` 约 0.91 µs，`iomz/gosstrak` 约 0.13 µs），但只读一种或四种方案，28 个用例分别错 23 个与 20 个，`tagcode` 还把过滤值 3 当作不合法、SGTIN-198 只收正好 25 字节。量了两次（原始输出在 [`bench/results/2026-12-05-036734a/`](bench/results/2026-12-05-036734a/) 与 [`bench/results/2026-12-05-532a76d/`](bench/results/2026-12-05-532a76d/)；两次另一个会话的程序约占 1.1–1.2 个核）：提交 036734a 约 2.0 µs、984 B，剖析显示十六进制先写成小写再整串转大写、每次转义都现场处理字符集合、按位逐个读二进制；提交 532a76d 一次写出大写十六进制、转义按字节查表、按字节成段读位，降到 1.6 µs，用例结果不变。
-- EPC 二进制（TDS 2.x 的“+”“++”方案）：自己写，52 个用例全对，每个值约 1.97 µs、分配 987 B（测时别的程序约占 1.5 个核，原始输出在 `bench/results/2026-12-05-b1784fd/`）；时间大半花在共用的 GS1 数据检查上。代价是常驻内存从约 380 KB 增到约 517 KB（启动时建好每个 AI 的 Table F 编码），仍在 1 MiB 的目标以内。没有读写这些方案的 Go 库（上面两个 Go 库只读 TDS 2.0 以前的几种）；TagDataTranslation 4.0.0（C#）读写全部方案，但是 Business Source License 1.1，生产使用要买商业许可；GS1 自己的 EPC Translator 是商业库。用例与附录 E.3、图 15-1、15-4 的例子对过。
-- EPC 与 GS1 数据：自己写，约 2.0 µs、1154 B（两次相同）；没有从 GS1 数据写 EPC 的 Go 库。约一半时间是两次 `parseGs1` 的检查：一次读请求里的 GS1 数据，一次检查 EPC 换成的 GS1 数据并给出它的括号、元素串与数字链接写法（请求里 EPC 装不下的 AI，如有效期，不在其中）；第二次省掉就要另写一套生成这些写法的代码，同一件事两份实现，所以保留。
-- NDEF 消息：自己写，约 0.41 µs、597 B，70 个用例全对；`ZaparooProject/go-pn532` 约 0.37 µs，快约 10%，但 70 个用例错 31 个（不接分块的记录，不查 MB、ME 与 TNF 对类型的要求）。NDEF 记录类型：自己写，约 0.49 µs，40 个用例全对；go-pn532 约 0.26 µs，但没有 Smart Poster，UTF-16 的文本不转换，40 个用例错 23 个。它快出的部分正是没做的检查与转换。量了两次，原始输出在 [`bench/results/2026-12-05-e8e11c2/`](bench/results/2026-12-05-e8e11c2/)（另一个会话的程序约占 1.3–1.7 个核）；之后加的标签容器只在 `container` 不是 `message` 时才走，量过的路径没有变。
+- 结论：每个部分都选自己的实现，复查时都判定足够强（用例全过，每个值 0.24–2.0 µs，一次 1000 个值的请求最多约 2 ms）。别的实现要么用例错得多（Go 库只做一部分格式或检查），要么要 cgo（Syntax Engine），要么是别的语言、要另起服务（epcpy、ndeflib），要么许可不能用（TagDataTranslation 是 BUSL-1.1）。
+- 波动：同一份代码两轮之间相差 1–4%；几次测量时另一个会话的程序约占 1.1–1.7 个核，读数照记，差别都远大于波动。
+- 什么时候该复测：改了共用的 GS1 检查（AI 元素串、标识代码、UDI、EPC 都经过它）、EPC 的位读写或 NDEF 的解析；出现读全 TDS 2.x 方案、许可又能用的实现；Syntax Engine 出新版时核对用例并重比 AI 元素串与数字链接。
 
 ## 版本
 
