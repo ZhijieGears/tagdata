@@ -6,28 +6,28 @@ functions:
       note: 读带括号的 AI 数据、扫描枪不带符号标识符时送出的元素串（GS 作 FNC1）与带 AIM 符号标识符的扫描数据（]C1、]e0、]d2、]Q3、]J1，]E0 与 ]E4 读作 AI 01），按 GS1 条码语法词典逐个 AI 查长度、字符集与它的全部检查（校验位、日期、国家与币种代码、优惠券等），再查 AI 之间的互斥、必须同时出现、重复与数字签名；给出各 AI（日期 AI 另给日期）与括号、元素串、数字链接三种写法。AI 表是数据包 gs1syntax（语法词典 2026-01-27 版）。比较时各候选读同一批值，比合不合法与读出的 AI 与值（写成带括号的形式）
       refs: [{title: GS1 General Specifications, url: https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications}, {title: GS1 Barcode Syntax Dictionary 2026-01-27, url: https://github.com/gs1/gs1-syntax-dictionary/tree/2026-01-27}, {title: GS1 Barcode Syntax Engine 1.4.1（用例的来源与参照）, url: https://github.com/gs1/gs1-syntax-engine/tree/1.4.1}, {title: GS1 Barcode Syntax Resource Tests, url: https://ref.gs1.org/tools/gs1-barcode-syntax-resource/}]
       candidates:
-        - {own: true, lang: go, cases: 113/113, ns: [478, 471], cpu: [618, 608], alloc: [295, 295], mem: [369576, 369416], note: 照 GS1 Barcode Syntax Engine 1.4.1 的 C 代码移植检查顺序与各项检查}
-        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 110/113, ns: [515, 502], cpu: [531, 519], alloc: [27, 27], mem: [5848, 320], note: "经 cgo 调它的 C 库（源码放在 bench/gs1engine/）；不把 ]E0、]E4 的主数据读成 AI 01，]J0 等不带 GS1 数据的符号标识符照普通数据收下"}
-        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, cases: 96/113, ns: [675, 669], cpu: [891, 890], alloc: [446, 446], mem: [196848, 202856], note: 最新的标签 v0.1.0 还没有检查 AI 关联与校验位的选项，用 2026-11-13 的提交；打开这两项检查}
-        - {name: adippel/gs1engine-go, project: https://github.com/adippel/gs1engine-go, version: v0.0.0-20250728075934-6f3a29a836d6, lang: go, license: MIT, cases: 40/113, ns: [252, 251], cpu: [399, 398], alloc: [249, 249], mem: [123144, 122968]}
-        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, cases: 64/113, ns: [440, 437], cpu: [735, 734], alloc: [477, 477], mem: [16792, 16632], note: 读完再查 GTIN、SSCC、GSIN 的校验位}
+        - {own: true, lang: go, cases: 113/113, ns: [478, 471], cpu: [618, 608], alloc: [295, 295], mem: [369576, 369416], chosen: true, note: 照 GS1 Barcode Syntax Engine 1.4.1 的 C 代码移植检查顺序与各项检查}
+        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 110/113, ns: [515, 502], cpu: [531, 519], alloc: [27, 27], mem: [5848, 320], note: "经 cgo 调它的 C 库（源码放在 bench/gs1engine/）", why: "3 个用例不同：不把 ]E0、]E4 的主数据读成 AI 01，]J0 等不带 GS1 数据的符号标识符照普通数据收下；要 cgo"}
+        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, cases: 96/113, ns: [675, 669], cpu: [891, 890], alloc: [446, 446], mem: [196848, 202856], note: 最新的标签 v0.1.0 还没有检查 AI 关联与校验位的选项，用 2026-11-13 的提交；打开这两项检查, why: 113 个用例错 17 个}
+        - {name: adippel/gs1engine-go, project: https://github.com/adippel/gs1engine-go, version: v0.0.0-20250728075934-6f3a29a836d6, lang: go, license: MIT, cases: 40/113, ns: [252, 251], cpu: [399, 398], alloc: [249, 249], mem: [123144, 122968], why: 113 个用例错 73 个}
+        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, cases: 64/113, ns: [440, 437], cpu: [735, 734], alloc: [477, 477], mem: [16792, 16632], note: 读完再查 GTIN、SSCC、GSIN 的校验位, why: 113 个用例错 49 个}
     - part: GS1 数字链接 URI
       status: 进行中
       note: 读 GS1 数字链接 URI（主键与限定符的顺序、重复、哪些 AI 可以放在查询参数里、限定符不能放在查询参数里），并把任何 AI 数据写成 URI：主键带上数据里最长的一串限定符，其余作查询参数，定长的在前；请求可给自己的域名与路径。照 GS1 Barcode Syntax Engine 1.4.1 的 dl.c，不做便利字母与零压缩
       refs: [{title: GS1 Digital Link Standard URI Syntax, url: https://ref.gs1.org/standards/digital-link/uri-syntax/}, {title: GS1 Barcode Syntax Engine 1.4.1（用例的来源与参照）, url: https://github.com/gs1/gs1-syntax-engine/tree/1.4.1}]
       candidates:
-        - {own: true, lang: go, cases: 27/27, ns: [550, 552], cpu: [670, 675], alloc: [265, 265], mem: [369576, 369416]}
-        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 26/27, ns: [595, 602], cpu: [629, 636], alloc: [67, 67], mem: [5848, 320], note: 经 cgo 调它的 C 库；大小写混写的 scheme（HtTp://）也当作 URI}
+        - {own: true, lang: go, cases: 27/27, ns: [550, 552], cpu: [670, 675], alloc: [265, 265], mem: [369576, 369416], chosen: true}
+        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 26/27, ns: [595, 602], cpu: [629, 636], alloc: [67, 67], mem: [5848, 320], note: 经 cgo 调它的 C 库, why: 大小写混写的 scheme（HtTp://）也当作 URI；要 cgo}
         - {name: adippel/gs1engine-go, project: https://github.com/adippel/gs1engine-go, version: v0.0.0-20250728075934-6f3a29a836d6, lang: go, license: MIT, why: 只有词典里的数字链接属性，不读也不写 URI}
     - part: GS1 标识代码
       status: 进行中
       note: 按一种 GS1 标识代码（GTIN、SSCC、GLN、GRAI、GIAI、GSRN、GDTI、GINC、GSIN、GCN、CPID、GMN）承载它的 AI 查一个值：长度、字符集、校验位或校验字符对、厂商识别代码的位置；8、12、13 位的 GTIN 补零到 14 位
       refs: [{title: GS1 General Specifications, url: https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications}, {title: GS1 Barcode Syntax Engine 1.4.1（用例的参照）, url: https://github.com/gs1/gs1-syntax-engine/tree/1.4.1}]
       candidates:
-        - {own: true, lang: go, cases: 34/34, ns: [242, 246], cpu: [278, 283], alloc: [96, 96], mem: [308936, 308824], note: 与 AI 元素串共用每个 AI 的检查}
-        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 34/34, ns: [568, 572], cpu: [592, 595], alloc: [49, 49], mem: [160, 48], note: 把值放进它的 AI 读}
-        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, cases: 20/34, ns: [116, 116], cpu: [130, 129], alloc: [35, 35], mem: [196928, 191144], note: 只有 GTIN、SSCC、GLN、GSIN、GSRN 的校验位}
-        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, cases: 20/34, ns: [43, 44], cpu: [46, 46], alloc: [6, 6], mem: [16472, 22256], note: 只有全数字代码的校验位（GLN、GSRN 用它的 IsNumericKey 加长度）}
+        - {own: true, lang: go, cases: 34/34, ns: [242, 246], cpu: [278, 283], alloc: [96, 96], mem: [308936, 308824], chosen: true, note: 与 AI 元素串共用每个 AI 的检查}
+        - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, cases: 34/34, ns: [568, 572], cpu: [592, 595], alloc: [49, 49], mem: [160, 48], note: 把值放进它的 AI 读, why: 也全对，但慢约 2.3 倍，要 cgo}
+        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, cases: 20/34, ns: [116, 116], cpu: [130, 129], alloc: [35, 35], mem: [196928, 191144], note: 只有 GTIN、SSCC、GLN、GSIN、GSRN 的校验位, why: 34 个用例错 14 个}
+        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, cases: 20/34, ns: [43, 44], cpu: [46, 46], alloc: [6, 6], mem: [16472, 22256], note: 只有全数字代码的校验位（GLN、GSRN 用它的 IsNumericKey 加长度）, why: 34 个用例错 14 个}
   "医疗器械 UDI 解析":
     - part: UDI
       status: 进行中
