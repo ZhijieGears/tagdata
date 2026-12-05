@@ -118,6 +118,22 @@ func (g *Gear) EncodeEpc(_ context.Context, req *gen.EncodeEpcRequest) (*gen.Enc
 	return &gen.EncodeEpcOK{Results: out}, nil
 }
 
+func (g *Gear) ParseNdef(_ context.Context, req *gen.ParseNdefRequest) (*gen.ParseNdefOK, error) {
+	out := make([]gen.NdefResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.ParseNDEF(v)
+	}
+	return &gen.ParseNdefOK{Results: out}, nil
+}
+
+func (g *Gear) EncodeNdef(_ context.Context, req *gen.EncodeNdefRequest) (*gen.EncodeNdefOK, error) {
+	out := make([]gen.NdefEncodeResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.EncodeNDEF(v)
+	}
+	return &gen.EncodeNdefOK{Results: out}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

@@ -38,6 +38,20 @@ func encodeEncodeEpcRequest(
 	return nil
 }
 
+func encodeEncodeNdefRequest(
+	req *EncodeNdefRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeParseEpcRequest(
 	req *ParseEpcRequest,
 	r *http.Request,
@@ -54,6 +68,20 @@ func encodeParseEpcRequest(
 
 func encodeParseGs1Request(
 	req *ParseGs1Request,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeParseNdefRequest(
+	req *ParseNdefRequest,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

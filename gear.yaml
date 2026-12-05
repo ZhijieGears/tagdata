@@ -9,6 +9,8 @@ operations:
   parseUdi: {call: request}
   parseEpc: {call: request}
   encodeEpc: {call: request}
+  parseNdef: {call: request}
+  encodeNdef: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

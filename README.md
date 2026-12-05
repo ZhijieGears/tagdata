@@ -1,6 +1,6 @@
 # tagdata
 
-读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码、医疗器械的 UDI，以及 RFID 标签的 EPC。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
+读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码、医疗器械的 UDI、RFID 标签的 EPC，以及 NFC 标签的 NDEF 消息。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
@@ -55,6 +55,20 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 - BIC 与 IMO 船舶号还查校验位（ISO 6346 与 IMO 号的规则；TDS 只写了格式）。
 - 附录 E.3 的 adi-var 二进制只写到整个十六进制位，这里照 15.1.1 补到整个字。
 
+## NDEF
+
+`parseNdef` 读十六进制写的 NDEF 消息（NFC Forum NDEF 1.0），从第一个记录的头到最后一个记录的末尾，不带标签存储区里的 TLV。结果给出每个记录的 TNF、类型、ID 与负载，分块的记录（CF）把负载接成一个、给出块数；NFC Forum 的 Text（`T`）、URI（`U`）、Smart Poster（`Sp`）三种记录另给读出的内容。`encodeNdef` 按给的记录写出消息，再照 `parseNdef` 读一遍，结果里有消息、记录与第一个问题。
+
+NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndeflib 0.3.3（Python，ISC）与 Android 14 的 `android.nfc.NdefRecord` 两个实现读规范的方式，两者不同时取查出问题的一方，用例文件的 `note` 写明哪些用例是从哪一方来的：
+
+- 只有第一个记录带 MB、最后一个带 ME，ME 之后不能再有字节（两者都不看 ME 之后的字节，这里报 `length`：值就是消息本身）。
+- TNF 7 是保留值，报 `tnf`（Android 当作 Unknown 收下）；TNF 6 只用在分块记录的后续块（ndeflib 收下）。TNF 0 没有类型、ID 与负载，TNF 5 没有类型，TNF 1 至 4 必须有类型（ndeflib）。
+- 分块：后续块是 TNF 6、没有类型与 ID；带 CF 的块不能带 ME；空记录不能分块（Android 的规则；ndeflib 不接块）。
+- 类型的写法：well-known 与外部类型的名字用 RFC 2141 的字符，外部类型是“域名:名字”；媒体类型是 RFC 2045 的 `type/subtype`，可带参数；绝对 URI 要有 RFC 3986 的 scheme。ID 只能用 URI 的字符。两个实现都不查这些。
+- Text：状态字节的第 6 位是保留位，必须为 0；语言代码 1 至 63 个字符，只用字母、数字与 `-`。UTF-16 的文本没有字节顺序标记时按大端读（Text RTD 的规定；ndeflib 按本机的顺序读），写出时用大端、不加标记。
+- URI：缩写代码 0x24 以上是保留值，报 `code`；其余部分是 UTF-8，不能有控制字符（ndeflib）。写出时取开头能匹配的最长缩写。
+- Smart Poster：里面是一条完整的 NDEF 消息，必须恰好一个 URI 记录；标题同一种语言只能一个，动作、大小、类型记录各至多一个（ndeflib 只查 URI 记录的个数）；图标是 `image/`、`video/` 的媒体记录，别的记录不读。写出时的顺序照 ndeflib：URI、标题、动作、图标、大小、类型。
+
 ## 性能目标
 
 服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
@@ -69,6 +83,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 
 - AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
 - EPC 二进制比自己的代码与两个只读几种 96 位方案的 Go 库（`intel/rsp-sw-toolkit-im-suite-tagcode` 只读 SGTIN，`iomz/gosstrak` 的 tdt 包读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96），比读出的 Pure Identity URI；EPC 与 GS1 数据没有可比的 Go 库。
+- NDEF 消息与记录类型比自己的代码与 `ZaparooProject/go-pn532` 的 ndef 包（另几个 Go 库与这里差得太远，`candidates.yaml` 写了原因），比读出的记录与 Text、URI、Smart Poster 的内容。
 - UDI 没有可比的 Go 库：Go 没有解析 HIBCC、ISBT 128 或 IFA 的库；AccessGUDID 的 parse_udi 是网络服务，只用来核对用例。
 - Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
 - AI 元素串：自己写（照 Syntax Engine 1.4.1 的 C 代码移植），约 0.47 µs、295 B。Syntax Engine 约 0.51 µs，但 113 个用例里有 3 个不同（不把 `]E0`、`]E4` 的主数据读成 AI 01，`]J0` 等不带 GS1 数据的符号标识符照普通数据收下），还要 cgo；三个 Go 库都错得多：`galenzo17/gs1-go` 错 17 个，`SolaTyolo/go-gs1` 错 49 个，`adippel/gs1engine-go` 错 73 个。

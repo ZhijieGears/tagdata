@@ -1,0 +1,660 @@
+{
+ "operation": "encodeNdef",
+ "note": "Messages as ndeflib 0.3.3 writes them (URI abbreviations, Smart Poster record order, short and long records), UTF-16 text written big-endian without a byte order mark (Text RTD 1.0; ndeflib writes a byte order mark and the machine's order); invalid records each break one rule.",
+ "cases": [
+  {
+   "value": {
+    "records": [
+     {
+      "uri": "http://www.nfc.com"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D1010855016E66632E636F6D",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "uri": "urn:epc:id:sgtin:0614141.112345.400"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D10119551E736774696E3A303631343134312E3131323334352E343030",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "1E736774696E3A303631343134312E3131323334352E343030",
+     "uri": "urn:epc:id:sgtin:0614141.112345.400"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "uri": "geo:47.3,8.5"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D1010D550067656F3A34372E332C382E35",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "0067656F3A34372E332C382E35",
+     "uri": "geo:47.3,8.5"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "Hello, world!",
+       "language": "en",
+       "encoding": "utf-8"
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D101105402656E48656C6C6F2C20776F726C6421",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E48656C6C6F2C20776F726C6421",
+     "text": {
+      "text": "Hello, world!",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "Grüße",
+       "language": "de",
+       "encoding": "utf-16"
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D1010D548264650047007200FC00DF0065",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "8264650047007200FC00DF0065",
+     "text": {
+      "text": "Grüße",
+      "language": "de",
+      "encoding": "utf-16"
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "id": "t1",
+      "text": {
+       "text": "x",
+       "language": "de-CH",
+       "encoding": "utf-8"
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D90107025474310564652D434878",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "t1",
+     "payload": "0564652D434878",
+     "text": {
+      "text": "x",
+      "language": "de-CH",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "smart_poster": {
+       "uri": "https://www.nfc-forum.org",
+       "titles": [
+        {
+         "text": "NFC Forum",
+         "language": "en",
+         "encoding": "utf-8"
+        },
+        {
+         "text": "NFC-Forum",
+         "language": "de",
+         "encoding": "utf-8"
+        }
+       ],
+       "action": "save",
+       "size": 1234,
+       "type": "text/html",
+       "icons": [
+        {
+         "type": "image/png",
+         "data": "89504E470D0A1A0A7878"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D10264537091010E55026E66632D666F72756D2E6F726711010C5402656E4E464320466F72756D11010C540264654E46432D466F72756D1103016163740112090A696D6167652F706E6789504E470D0A1A0A787811010473000004D251010974746578742F68746D6C",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "91010E55026E66632D666F72756D2E6F726711010C5402656E4E464320466F72756D11010C540264654E46432D466F72756D1103016163740112090A696D6167652F706E6789504E470D0A1A0A787811010473000004D251010974746578742F68746D6C",
+     "smart_poster": {
+      "uri": "https://www.nfc-forum.org",
+      "titles": [
+       {
+        "text": "NFC Forum",
+        "language": "en",
+        "encoding": "utf-8"
+       },
+       {
+        "text": "NFC-Forum",
+        "language": "de",
+        "encoding": "utf-8"
+       }
+      ],
+      "action": "save",
+      "size": 1234,
+      "type": "text/html",
+      "icons": [
+       {
+        "type": "image/png",
+        "data": "89504E470D0A1A0A7878"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "smart_poster": {
+       "uri": "tel:+41123"
+      }
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D1020B5370D1010755052B3431313233",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "D1010755052B3431313233",
+     "smart_poster": {
+      "uri": "tel:+41123"
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "media",
+      "type": "text/plain",
+      "id": "a1",
+      "payload": "6869"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "DA0A0202746578742F706C61696E61316869",
+   "records": [
+    {
+     "tnf": "media",
+     "type": "text/plain",
+     "id": "a1",
+     "payload": "6869"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "external",
+      "type": "example.com:foo",
+      "payload": "0102"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D40F026578616D706C652E636F6D3A666F6F0102",
+   "records": [
+    {
+     "tnf": "external",
+     "type": "example.com:foo",
+     "id": "",
+     "payload": "0102"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "absolute_uri",
+      "type": "https://example.com/t",
+      "payload": "01"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D3150168747470733A2F2F6578616D706C652E636F6D2F7401",
+   "records": [
+    {
+     "tnf": "absolute_uri",
+     "type": "https://example.com/t",
+     "id": "",
+     "payload": "01"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "empty"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D00000",
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "unknown",
+      "payload": "AB"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D50001AB",
+   "records": [
+    {
+     "tnf": "unknown",
+     "type": "",
+     "id": "",
+     "payload": "AB"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "well_known",
+      "type": "Hc",
+      "payload": "01"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "D10201486301",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Hc",
+     "id": "",
+     "payload": "01"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "media",
+      "type": "application/octet-stream",
+      "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "C2180000012C6170706C69636174696F6E2F6F637465742D73747265616D000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "records": [
+    {
+     "tnf": "media",
+     "type": "application/octet-stream",
+     "id": "",
+     "payload": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "a",
+       "language": "en",
+       "encoding": "utf-8"
+      }
+     },
+     {
+      "uri": "https://example.com"
+     },
+     {
+      "tnf": "empty"
+     }
+    ]
+   },
+   "valid": true,
+   "problems": [],
+   "message": "9101045402656E6111010C55046578616D706C652E636F6D500000",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E61",
+     "text": {
+      "text": "a",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    },
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "046578616D706C652E636F6D",
+     "uri": "https://example.com"
+    },
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {}
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "a",
+       "language": "en",
+       "encoding": "utf-8"
+      }
+     },
+     {
+      "text": {
+       "text": "b",
+       "language": "en",
+       "encoding": "utf-8"
+      },
+      "uri": "https://a"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 1,
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "media",
+      "type": "text/plain",
+      "payload": "686"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "media",
+      "type": "text/plain",
+      "payload": "zz"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "media",
+      "type": "x",
+      "payload": "00"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "message": "D201017800",
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "empty",
+      "type": "x"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "message": "D0010078",
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "tnf": "well_known"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "message": "D10000",
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "a",
+       "language": "en",
+       "encoding": "utf-8"
+      }
+     },
+     {
+      "tnf": "unknown",
+      "type": "x"
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 1,
+   "message": "9101045402656E6155010078",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E61",
+     "text": {
+      "text": "a",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "smart_poster": {
+       "uri": "https://a",
+       "icons": [
+        {
+         "type": "text/plain",
+         "data": "00"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": {
+    "records": [
+     {
+      "text": {
+       "text": "a",
+       "language": "e_n",
+       "encoding": "utf-8"
+      }
+     }
+    ]
+   },
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "message": "D101055403655F6E61",
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "03655F6E61"
+    }
+   ]
+  }
+ ]
+}

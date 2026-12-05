@@ -428,6 +428,35 @@ func (s *EncodeEpcRequestCoding) UnmarshalText(data []byte) error {
 	}
 }
 
+type EncodeNdefOK struct {
+	Results []NdefEncodeResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *EncodeNdefOK) GetResults() []NdefEncodeResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *EncodeNdefOK) SetResults(val []NdefEncodeResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/EncodeNdefRequest
+type EncodeNdefRequest struct {
+	Values []NdefMessageInput `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *EncodeNdefRequest) GetValues() []NdefMessageInput {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *EncodeNdefRequest) SetValues(val []NdefMessageInput) {
+	s.Values = val
+}
+
 // Ref: #/components/schemas/EpcResult
 type EpcResult struct {
 	Value    string         `json:"value"`
@@ -1016,6 +1045,635 @@ func (s *Gs1ResultForm) UnmarshalText(data []byte) error {
 	}
 }
 
+// Ref: #/components/schemas/NdefEncodeResult
+type NdefEncodeResult struct {
+	Value    NdefMessageInput `json:"value"`
+	Valid    bool             `json:"valid"`
+	Problems []ValueProblem   `json:"problems"`
+	// The index of the record the problem concerns.
+	Record OptInt `json:"record"`
+	// The NDEF message in uppercase hexadecimal digits.
+	Message OptString    `json:"message"`
+	Records []NdefRecord `json:"records"`
+}
+
+// GetValue returns the value of Value.
+func (s *NdefEncodeResult) GetValue() NdefMessageInput {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *NdefEncodeResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *NdefEncodeResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetRecord returns the value of Record.
+func (s *NdefEncodeResult) GetRecord() OptInt {
+	return s.Record
+}
+
+// GetMessage returns the value of Message.
+func (s *NdefEncodeResult) GetMessage() OptString {
+	return s.Message
+}
+
+// GetRecords returns the value of Records.
+func (s *NdefEncodeResult) GetRecords() []NdefRecord {
+	return s.Records
+}
+
+// SetValue sets the value of Value.
+func (s *NdefEncodeResult) SetValue(val NdefMessageInput) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *NdefEncodeResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *NdefEncodeResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetRecord sets the value of Record.
+func (s *NdefEncodeResult) SetRecord(val OptInt) {
+	s.Record = val
+}
+
+// SetMessage sets the value of Message.
+func (s *NdefEncodeResult) SetMessage(val OptString) {
+	s.Message = val
+}
+
+// SetRecords sets the value of Records.
+func (s *NdefEncodeResult) SetRecords(val []NdefRecord) {
+	s.Records = val
+}
+
+// Ref: #/components/schemas/NdefIcon
+type NdefIcon struct {
+	// An image or video media type.
+	Type string `json:"type"`
+	// The icon in hexadecimal digits.
+	Data string `json:"data"`
+}
+
+// GetType returns the value of Type.
+func (s *NdefIcon) GetType() string {
+	return s.Type
+}
+
+// GetData returns the value of Data.
+func (s *NdefIcon) GetData() string {
+	return s.Data
+}
+
+// SetType sets the value of Type.
+func (s *NdefIcon) SetType(val string) {
+	s.Type = val
+}
+
+// SetData sets the value of Data.
+func (s *NdefIcon) SetData(val string) {
+	s.Data = val
+}
+
+// Ref: #/components/schemas/NdefMessageInput
+type NdefMessageInput struct {
+	Records []NdefRecordInput `json:"records"`
+}
+
+// GetRecords returns the value of Records.
+func (s *NdefMessageInput) GetRecords() []NdefRecordInput {
+	return s.Records
+}
+
+// SetRecords sets the value of Records.
+func (s *NdefMessageInput) SetRecords(val []NdefRecordInput) {
+	s.Records = val
+}
+
+// Ref: #/components/schemas/NdefRecord
+type NdefRecord struct {
+	Tnf NdefTnf `json:"tnf"`
+	// The type field: T, text/plain, https://example.com/t, example.com:name.
+	Type string `json:"type"`
+	ID   string `json:"id"`
+	// The payload in uppercase hexadecimal digits, chunks joined.
+	Payload string `json:"payload"`
+	// The number of chunks of a chunked record.
+	Chunks OptInt      `json:"chunks"`
+	Text   OptNdefText `json:"text"`
+	// A URI record's URI, its abbreviation written out.
+	URI         OptString          `json:"uri"`
+	SmartPoster OptNdefSmartPoster `json:"smart_poster"`
+}
+
+// GetTnf returns the value of Tnf.
+func (s *NdefRecord) GetTnf() NdefTnf {
+	return s.Tnf
+}
+
+// GetType returns the value of Type.
+func (s *NdefRecord) GetType() string {
+	return s.Type
+}
+
+// GetID returns the value of ID.
+func (s *NdefRecord) GetID() string {
+	return s.ID
+}
+
+// GetPayload returns the value of Payload.
+func (s *NdefRecord) GetPayload() string {
+	return s.Payload
+}
+
+// GetChunks returns the value of Chunks.
+func (s *NdefRecord) GetChunks() OptInt {
+	return s.Chunks
+}
+
+// GetText returns the value of Text.
+func (s *NdefRecord) GetText() OptNdefText {
+	return s.Text
+}
+
+// GetURI returns the value of URI.
+func (s *NdefRecord) GetURI() OptString {
+	return s.URI
+}
+
+// GetSmartPoster returns the value of SmartPoster.
+func (s *NdefRecord) GetSmartPoster() OptNdefSmartPoster {
+	return s.SmartPoster
+}
+
+// SetTnf sets the value of Tnf.
+func (s *NdefRecord) SetTnf(val NdefTnf) {
+	s.Tnf = val
+}
+
+// SetType sets the value of Type.
+func (s *NdefRecord) SetType(val string) {
+	s.Type = val
+}
+
+// SetID sets the value of ID.
+func (s *NdefRecord) SetID(val string) {
+	s.ID = val
+}
+
+// SetPayload sets the value of Payload.
+func (s *NdefRecord) SetPayload(val string) {
+	s.Payload = val
+}
+
+// SetChunks sets the value of Chunks.
+func (s *NdefRecord) SetChunks(val OptInt) {
+	s.Chunks = val
+}
+
+// SetText sets the value of Text.
+func (s *NdefRecord) SetText(val OptNdefText) {
+	s.Text = val
+}
+
+// SetURI sets the value of URI.
+func (s *NdefRecord) SetURI(val OptString) {
+	s.URI = val
+}
+
+// SetSmartPoster sets the value of SmartPoster.
+func (s *NdefRecord) SetSmartPoster(val OptNdefSmartPoster) {
+	s.SmartPoster = val
+}
+
+// Ref: #/components/schemas/NdefRecordInput
+type NdefRecordInput struct {
+	Tnf OptNdefTnf `json:"tnf"`
+	// The record type, as NdefRecord gives it.
+	Type OptString `json:"type"`
+	ID   OptString `json:"id"`
+	// The payload in hexadecimal digits.
+	Payload     OptString          `json:"payload"`
+	Text        OptNdefText        `json:"text"`
+	URI         OptString          `json:"uri"`
+	SmartPoster OptNdefSmartPoster `json:"smart_poster"`
+}
+
+// GetTnf returns the value of Tnf.
+func (s *NdefRecordInput) GetTnf() OptNdefTnf {
+	return s.Tnf
+}
+
+// GetType returns the value of Type.
+func (s *NdefRecordInput) GetType() OptString {
+	return s.Type
+}
+
+// GetID returns the value of ID.
+func (s *NdefRecordInput) GetID() OptString {
+	return s.ID
+}
+
+// GetPayload returns the value of Payload.
+func (s *NdefRecordInput) GetPayload() OptString {
+	return s.Payload
+}
+
+// GetText returns the value of Text.
+func (s *NdefRecordInput) GetText() OptNdefText {
+	return s.Text
+}
+
+// GetURI returns the value of URI.
+func (s *NdefRecordInput) GetURI() OptString {
+	return s.URI
+}
+
+// GetSmartPoster returns the value of SmartPoster.
+func (s *NdefRecordInput) GetSmartPoster() OptNdefSmartPoster {
+	return s.SmartPoster
+}
+
+// SetTnf sets the value of Tnf.
+func (s *NdefRecordInput) SetTnf(val OptNdefTnf) {
+	s.Tnf = val
+}
+
+// SetType sets the value of Type.
+func (s *NdefRecordInput) SetType(val OptString) {
+	s.Type = val
+}
+
+// SetID sets the value of ID.
+func (s *NdefRecordInput) SetID(val OptString) {
+	s.ID = val
+}
+
+// SetPayload sets the value of Payload.
+func (s *NdefRecordInput) SetPayload(val OptString) {
+	s.Payload = val
+}
+
+// SetText sets the value of Text.
+func (s *NdefRecordInput) SetText(val OptNdefText) {
+	s.Text = val
+}
+
+// SetURI sets the value of URI.
+func (s *NdefRecordInput) SetURI(val OptString) {
+	s.URI = val
+}
+
+// SetSmartPoster sets the value of SmartPoster.
+func (s *NdefRecordInput) SetSmartPoster(val OptNdefSmartPoster) {
+	s.SmartPoster = val
+}
+
+// Ref: #/components/schemas/NdefResult
+type NdefResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// The index of the record the problem concerns.
+	Record OptInt `json:"record"`
+	// The records read, up to the one with the problem.
+	Records []NdefRecord `json:"records"`
+}
+
+// GetValue returns the value of Value.
+func (s *NdefResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *NdefResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *NdefResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetRecord returns the value of Record.
+func (s *NdefResult) GetRecord() OptInt {
+	return s.Record
+}
+
+// GetRecords returns the value of Records.
+func (s *NdefResult) GetRecords() []NdefRecord {
+	return s.Records
+}
+
+// SetValue sets the value of Value.
+func (s *NdefResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *NdefResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *NdefResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetRecord sets the value of Record.
+func (s *NdefResult) SetRecord(val OptInt) {
+	s.Record = val
+}
+
+// SetRecords sets the value of Records.
+func (s *NdefResult) SetRecords(val []NdefRecord) {
+	s.Records = val
+}
+
+// Ref: #/components/schemas/NdefSmartPoster
+type NdefSmartPoster struct {
+	URI    string     `json:"uri"`
+	Titles []NdefText `json:"titles"`
+	// What to do with the URI: do the action (open, call, send), save it for later, open it for editing.
+	Action OptNdefSmartPosterAction `json:"action"`
+	// Bytes of the resource the URI points to.
+	Size OptInt64 `json:"size"`
+	// Media type of the resource the URI points to.
+	Type  OptString  `json:"type"`
+	Icons []NdefIcon `json:"icons"`
+}
+
+// GetURI returns the value of URI.
+func (s *NdefSmartPoster) GetURI() string {
+	return s.URI
+}
+
+// GetTitles returns the value of Titles.
+func (s *NdefSmartPoster) GetTitles() []NdefText {
+	return s.Titles
+}
+
+// GetAction returns the value of Action.
+func (s *NdefSmartPoster) GetAction() OptNdefSmartPosterAction {
+	return s.Action
+}
+
+// GetSize returns the value of Size.
+func (s *NdefSmartPoster) GetSize() OptInt64 {
+	return s.Size
+}
+
+// GetType returns the value of Type.
+func (s *NdefSmartPoster) GetType() OptString {
+	return s.Type
+}
+
+// GetIcons returns the value of Icons.
+func (s *NdefSmartPoster) GetIcons() []NdefIcon {
+	return s.Icons
+}
+
+// SetURI sets the value of URI.
+func (s *NdefSmartPoster) SetURI(val string) {
+	s.URI = val
+}
+
+// SetTitles sets the value of Titles.
+func (s *NdefSmartPoster) SetTitles(val []NdefText) {
+	s.Titles = val
+}
+
+// SetAction sets the value of Action.
+func (s *NdefSmartPoster) SetAction(val OptNdefSmartPosterAction) {
+	s.Action = val
+}
+
+// SetSize sets the value of Size.
+func (s *NdefSmartPoster) SetSize(val OptInt64) {
+	s.Size = val
+}
+
+// SetType sets the value of Type.
+func (s *NdefSmartPoster) SetType(val OptString) {
+	s.Type = val
+}
+
+// SetIcons sets the value of Icons.
+func (s *NdefSmartPoster) SetIcons(val []NdefIcon) {
+	s.Icons = val
+}
+
+// What to do with the URI: do the action (open, call, send), save it for later, open it for editing.
+type NdefSmartPosterAction string
+
+const (
+	NdefSmartPosterActionDo   NdefSmartPosterAction = "do"
+	NdefSmartPosterActionSave NdefSmartPosterAction = "save"
+	NdefSmartPosterActionEdit NdefSmartPosterAction = "edit"
+)
+
+// AllValues returns all NdefSmartPosterAction values.
+func (NdefSmartPosterAction) AllValues() []NdefSmartPosterAction {
+	return []NdefSmartPosterAction{
+		NdefSmartPosterActionDo,
+		NdefSmartPosterActionSave,
+		NdefSmartPosterActionEdit,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s NdefSmartPosterAction) MarshalText() ([]byte, error) {
+	switch s {
+	case NdefSmartPosterActionDo:
+		return []byte(s), nil
+	case NdefSmartPosterActionSave:
+		return []byte(s), nil
+	case NdefSmartPosterActionEdit:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *NdefSmartPosterAction) UnmarshalText(data []byte) error {
+	switch NdefSmartPosterAction(data) {
+	case NdefSmartPosterActionDo:
+		*s = NdefSmartPosterActionDo
+		return nil
+	case NdefSmartPosterActionSave:
+		*s = NdefSmartPosterActionSave
+		return nil
+	case NdefSmartPosterActionEdit:
+		*s = NdefSmartPosterActionEdit
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/NdefText
+type NdefText struct {
+	Text string `json:"text"`
+	// An IANA language code (en.
+	Language OptString           `json:"language"`
+	Encoding OptNdefTextEncoding `json:"encoding"`
+}
+
+// GetText returns the value of Text.
+func (s *NdefText) GetText() string {
+	return s.Text
+}
+
+// GetLanguage returns the value of Language.
+func (s *NdefText) GetLanguage() OptString {
+	return s.Language
+}
+
+// GetEncoding returns the value of Encoding.
+func (s *NdefText) GetEncoding() OptNdefTextEncoding {
+	return s.Encoding
+}
+
+// SetText sets the value of Text.
+func (s *NdefText) SetText(val string) {
+	s.Text = val
+}
+
+// SetLanguage sets the value of Language.
+func (s *NdefText) SetLanguage(val OptString) {
+	s.Language = val
+}
+
+// SetEncoding sets the value of Encoding.
+func (s *NdefText) SetEncoding(val OptNdefTextEncoding) {
+	s.Encoding = val
+}
+
+type NdefTextEncoding string
+
+const (
+	NdefTextEncodingUtf8  NdefTextEncoding = "utf-8"
+	NdefTextEncodingUtf16 NdefTextEncoding = "utf-16"
+)
+
+// AllValues returns all NdefTextEncoding values.
+func (NdefTextEncoding) AllValues() []NdefTextEncoding {
+	return []NdefTextEncoding{
+		NdefTextEncodingUtf8,
+		NdefTextEncodingUtf16,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s NdefTextEncoding) MarshalText() ([]byte, error) {
+	switch s {
+	case NdefTextEncodingUtf8:
+		return []byte(s), nil
+	case NdefTextEncodingUtf16:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *NdefTextEncoding) UnmarshalText(data []byte) error {
+	switch NdefTextEncoding(data) {
+	case NdefTextEncodingUtf8:
+		*s = NdefTextEncodingUtf8
+		return nil
+	case NdefTextEncodingUtf16:
+		*s = NdefTextEncodingUtf16
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// The type name format (TNF 0 to 5): empty; well_known, an NFC Forum well-known type (T, U, Sp, ...);
+// media, a media type (text/plain); absolute_uri, an absolute URI; external, an NFC Forum external
+// type (example.com:name); unknown.
+// Ref: #/components/schemas/NdefTnf
+type NdefTnf string
+
+const (
+	NdefTnfEmpty       NdefTnf = "empty"
+	NdefTnfWellKnown   NdefTnf = "well_known"
+	NdefTnfMedia       NdefTnf = "media"
+	NdefTnfAbsoluteURI NdefTnf = "absolute_uri"
+	NdefTnfExternal    NdefTnf = "external"
+	NdefTnfUnknown     NdefTnf = "unknown"
+)
+
+// AllValues returns all NdefTnf values.
+func (NdefTnf) AllValues() []NdefTnf {
+	return []NdefTnf{
+		NdefTnfEmpty,
+		NdefTnfWellKnown,
+		NdefTnfMedia,
+		NdefTnfAbsoluteURI,
+		NdefTnfExternal,
+		NdefTnfUnknown,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s NdefTnf) MarshalText() ([]byte, error) {
+	switch s {
+	case NdefTnfEmpty:
+		return []byte(s), nil
+	case NdefTnfWellKnown:
+		return []byte(s), nil
+	case NdefTnfMedia:
+		return []byte(s), nil
+	case NdefTnfAbsoluteURI:
+		return []byte(s), nil
+	case NdefTnfExternal:
+		return []byte(s), nil
+	case NdefTnfUnknown:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *NdefTnf) UnmarshalText(data []byte) error {
+	switch NdefTnf(data) {
+	case NdefTnfEmpty:
+		*s = NdefTnfEmpty
+		return nil
+	case NdefTnfWellKnown:
+		*s = NdefTnfWellKnown
+		return nil
+	case NdefTnfMedia:
+		*s = NdefTnfMedia
+		return nil
+	case NdefTnfAbsoluteURI:
+		*s = NdefTnfAbsoluteURI
+		return nil
+	case NdefTnfExternal:
+		*s = NdefTnfExternal
+		return nil
+	case NdefTnfUnknown:
+		*s = NdefTnfUnknown
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // NewOptDate returns new OptDate with value set to v.
 func NewOptDate(v time.Time) OptDate {
 	return OptDate{
@@ -1246,6 +1904,282 @@ func (o OptInt) Or(d int) int {
 	return d
 }
 
+// NewOptInt64 returns new OptInt64 with value set to v.
+func NewOptInt64(v int64) OptInt64 {
+	return OptInt64{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt64 is optional int64.
+type OptInt64 struct {
+	Value int64
+	Set   bool
+}
+
+// IsSet returns true if OptInt64 was set.
+func (o OptInt64) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt64) Reset() {
+	var v int64
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt64) SetTo(v int64) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt64) Get() (v int64, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt64) Or(d int64) int64 {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNdefSmartPoster returns new OptNdefSmartPoster with value set to v.
+func NewOptNdefSmartPoster(v NdefSmartPoster) OptNdefSmartPoster {
+	return OptNdefSmartPoster{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNdefSmartPoster is optional NdefSmartPoster.
+type OptNdefSmartPoster struct {
+	Value NdefSmartPoster
+	Set   bool
+}
+
+// IsSet returns true if OptNdefSmartPoster was set.
+func (o OptNdefSmartPoster) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNdefSmartPoster) Reset() {
+	var v NdefSmartPoster
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNdefSmartPoster) SetTo(v NdefSmartPoster) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNdefSmartPoster) Get() (v NdefSmartPoster, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNdefSmartPoster) Or(d NdefSmartPoster) NdefSmartPoster {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNdefSmartPosterAction returns new OptNdefSmartPosterAction with value set to v.
+func NewOptNdefSmartPosterAction(v NdefSmartPosterAction) OptNdefSmartPosterAction {
+	return OptNdefSmartPosterAction{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNdefSmartPosterAction is optional NdefSmartPosterAction.
+type OptNdefSmartPosterAction struct {
+	Value NdefSmartPosterAction
+	Set   bool
+}
+
+// IsSet returns true if OptNdefSmartPosterAction was set.
+func (o OptNdefSmartPosterAction) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNdefSmartPosterAction) Reset() {
+	var v NdefSmartPosterAction
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNdefSmartPosterAction) SetTo(v NdefSmartPosterAction) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNdefSmartPosterAction) Get() (v NdefSmartPosterAction, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNdefSmartPosterAction) Or(d NdefSmartPosterAction) NdefSmartPosterAction {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNdefText returns new OptNdefText with value set to v.
+func NewOptNdefText(v NdefText) OptNdefText {
+	return OptNdefText{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNdefText is optional NdefText.
+type OptNdefText struct {
+	Value NdefText
+	Set   bool
+}
+
+// IsSet returns true if OptNdefText was set.
+func (o OptNdefText) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNdefText) Reset() {
+	var v NdefText
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNdefText) SetTo(v NdefText) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNdefText) Get() (v NdefText, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNdefText) Or(d NdefText) NdefText {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNdefTextEncoding returns new OptNdefTextEncoding with value set to v.
+func NewOptNdefTextEncoding(v NdefTextEncoding) OptNdefTextEncoding {
+	return OptNdefTextEncoding{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNdefTextEncoding is optional NdefTextEncoding.
+type OptNdefTextEncoding struct {
+	Value NdefTextEncoding
+	Set   bool
+}
+
+// IsSet returns true if OptNdefTextEncoding was set.
+func (o OptNdefTextEncoding) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNdefTextEncoding) Reset() {
+	var v NdefTextEncoding
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNdefTextEncoding) SetTo(v NdefTextEncoding) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNdefTextEncoding) Get() (v NdefTextEncoding, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNdefTextEncoding) Or(d NdefTextEncoding) NdefTextEncoding {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNdefTnf returns new OptNdefTnf with value set to v.
+func NewOptNdefTnf(v NdefTnf) OptNdefTnf {
+	return OptNdefTnf{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNdefTnf is optional NdefTnf.
+type OptNdefTnf struct {
+	Value NdefTnf
+	Set   bool
+}
+
+// IsSet returns true if OptNdefTnf was set.
+func (o OptNdefTnf) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNdefTnf) Reset() {
+	var v NdefTnf
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptNdefTnf) SetTo(v NdefTnf) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNdefTnf) Get() (v NdefTnf, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNdefTnf) Or(d NdefTnf) NdefTnf {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptString returns new OptString with value set to v.
 func NewOptString(v string) OptString {
 	return OptString{
@@ -1418,6 +2352,35 @@ func (s *ParseGs1Request) SetValues(val []string) {
 // SetDigitalLinkStem sets the value of DigitalLinkStem.
 func (s *ParseGs1Request) SetDigitalLinkStem(val OptString) {
 	s.DigitalLinkStem = val
+}
+
+type ParseNdefOK struct {
+	Results []NdefResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseNdefOK) GetResults() []NdefResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseNdefOK) SetResults(val []NdefResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ParseNdefRequest
+type ParseNdefRequest struct {
+	Values []string `json:"values"`
+}
+
+// GetValues returns the value of Values.
+func (s *ParseNdefRequest) GetValues() []string {
+	return s.Values
+}
+
+// SetValues sets the value of Values.
+func (s *ParseNdefRequest) SetValues(val []string) {
+	s.Values = val
 }
 
 type ParseUdiOK struct {

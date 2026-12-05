@@ -38,6 +38,19 @@ func encodeEncodeEpcResponse(response *EncodeEpcOK, w http.ResponseWriter, span 
 	return nil
 }
 
+func encodeEncodeNdefResponse(response *EncodeNdefOK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
 func encodeParseEpcResponse(response *ParseEpcOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
@@ -52,6 +65,19 @@ func encodeParseEpcResponse(response *ParseEpcOK, w http.ResponseWriter, span tr
 }
 
 func encodeParseGs1Response(response *ParseGs1OK, w http.ResponseWriter, span trace.Span) error {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(200)
+
+	e := new(jx.Encoder)
+	response.Encode(e)
+	if _, err := e.WriteTo(w); err != nil {
+		return errors.Wrap(err, "write")
+	}
+
+	return nil
+}
+
+func encodeParseNdefResponse(response *ParseNdefOK, w http.ResponseWriter, span trace.Span) error {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(200)
 

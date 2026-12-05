@@ -1,5 +1,7 @@
 github.com/SolaTyolo/go-gs1 v0.0.0-20260624061613-461d776e8c02 h1:OHHzAnPCnuKmXao3yyR08iNZ0oqFYnnCCTiINQmRJ/8=
 github.com/SolaTyolo/go-gs1 v0.0.0-20260624061613-461d776e8c02/go.mod h1:lXX+IZZFPFpAVGwjurqPRYB4CyZKR5Ki6tBPKbSvpkM=
+github.com/ZaparooProject/go-pn532 v0.29.0 h1:pNj1XtXO7oPbiEPklF5yc85Ry7l5TfMJKsP48h40Pqg=
+github.com/ZaparooProject/go-pn532 v0.29.0/go.mod h1:fSidCDd3a43w9TN9sHIpJdl1gQ5CTX/WgtnrniAdV+4=
 github.com/ZhijieGears/gearkit/go v0.2.1 h1:TnEODbleApkFD8TFFg2ayeNGMMJWobD5H5NjkVFCSvU=
 github.com/ZhijieGears/gearkit/go v0.2.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/adippel/gs1engine-go v0.0.0-20250728075934-6f3a29a836d6 h1:mkNGmoYfeWUtsxG2cExfT3wTfze8ka8ZqS4U/rLPQ2g=

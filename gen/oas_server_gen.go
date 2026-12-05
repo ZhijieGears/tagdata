@@ -28,6 +28,17 @@ type Handler interface {
 	//
 	// POST /epc/encode
 	EncodeEpc(ctx context.Context, req *EncodeEpcRequest) (*EncodeEpcOK, error)
+	// EncodeNdef implements encodeNdef operation.
+	//
+	// A value is a message given as its records. A record is given by exactly one of text, uri,
+	// smart_poster (the well-known types T, U and Sp) or tnf (any record, with its type, ID and payload).
+	// Records are written without chunks, as short records when the payload has at most 255 bytes. A URI
+	// is written with the longest of the URI record's abbreviations it starts with; UTF-16 text is written
+	// big-endian without a byte order mark. The message written is then read as parseNdef reads it: the
+	// result has its records and the first problem found.
+	//
+	// POST /ndef/encode
+	EncodeNdef(ctx context.Context, req *EncodeNdefRequest) (*EncodeNdefOK, error)
 	// ParseEpc implements parseEpc operation.
 	//
 	// EPC Tag Data Standard (TDS) 2.3. A value is read by its start: "urn:epc:tag:" an EPC Tag URI, with
@@ -59,6 +70,20 @@ type Handler interface {
 	//
 	// POST /gs1/parse
 	ParseGs1(ctx context.Context, req *ParseGs1Request) (*ParseGs1OK, error)
+	// ParseNdef implements parseNdef operation.
+	//
+	// A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from
+	// the first record's header to the end of the last record, without the TLV of a tag's memory. The
+	// records are checked as NDEF requires: MB on the first record only, ME on the last, nothing after it;
+	// TNF 7 is reserved; an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has
+	// no type; the other TNFs have a type of their form. A chunked payload (CF) is joined into one record:
+	// the chunks after the first have TNF 6 (unchanged), no type and no ID, and the last chunk comes
+	// before the message ends. The payloads of the NFC Forum well-known types Text (T), URI (U) and Smart
+	// Poster (Sp) are read as their record type definitions say. The first problem found is reported, with
+	// the index of the record it concerns.
+	//
+	// POST /ndef/parse
+	ParseNdef(ctx context.Context, req *ParseNdefRequest) (*ParseNdefOK, error)
 	// ParseUdi implements parseUdi operation.
 	//
 	// The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):

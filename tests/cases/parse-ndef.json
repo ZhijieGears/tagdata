@@ -1,0 +1,1022 @@
+{
+ "operation": "parseNdef",
+ "note": "NFC Forum NDEF 1.0, Text RTD 1.0, URI RTD 1.0 and Smart Poster RTD 1.0: the URI and Text examples of the RTDs; valid messages written by ndeflib 0.3.3 and read as it reads them, chunked records joined as android.nfc.NdefRecord.parse (Android 14) joins them, UTF-16 text without a byte order mark read big-endian as the Text RTD says (ndeflib reads it in the machine's order). Invalid messages each break one rule; ndeflib rejects them too except the hexadecimal form, the type forms, the ID characters, the reserved Text bit, the language characters, an empty Smart Poster, duplicate Smart Poster records, the bytes after ME, the chunk rules it does not check (it does not join chunks) and TNF 6 outside a chunk (which Android rejects).",
+ "cases": [
+  {
+   "value": "D1010855016E66632E636F6D",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "016E66632E636F6D",
+     "uri": "http://www.nfc.com"
+    }
+   ]
+  },
+  {
+   "value": "D101105402656E48656C6C6F2C20776F726C6421",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E48656C6C6F2C20776F726C6421",
+     "text": {
+      "text": "Hello, world!",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": "D00000",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "900000100000500000",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    },
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    },
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "DA0A0202746578742F706C61696E61316869",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "media",
+     "type": "text/plain",
+     "id": "a1",
+     "payload": "6869"
+    }
+   ]
+  },
+  {
+   "value": "D21902746578742F706C61696E3B20636861727365743D7574662D386869",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "media",
+     "type": "text/plain; charset=utf-8",
+     "id": "",
+     "payload": "6869"
+    }
+   ]
+  },
+  {
+   "value": "D3150168747470733A2F2F6578616D706C652E636F6D2F7401",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "absolute_uri",
+     "type": "https://example.com/t",
+     "id": "",
+     "payload": "01"
+    }
+   ]
+  },
+  {
+   "value": "D40F026578616D706C652E636F6D3A666F6F0102",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "external",
+     "type": "example.com:foo",
+     "id": "",
+     "payload": "0102"
+    }
+   ]
+  },
+  {
+   "value": "D50001AB",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "unknown",
+     "type": "",
+     "id": "",
+     "payload": "AB"
+    }
+   ]
+  },
+  {
+   "value": "C2180000012C6170706C69636174696F6E2F6F637465742D73747265616D000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "media",
+     "type": "application/octet-stream",
+     "id": "",
+     "payload": "000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFEFF0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "value": "C20A00000002746578742F706C61696E6869",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "media",
+     "type": "text/plain",
+     "id": "",
+     "payload": "6869"
+    }
+   ]
+  },
+  {
+   "value": "D1010F54826465FFFE47007200FC00DF006500",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "826465FFFE47007200FC00DF006500",
+     "text": {
+      "text": "Grüße",
+      "language": "de",
+      "encoding": "utf-16"
+     }
+    }
+   ]
+  },
+  {
+   "value": "D1010F54056A612D4A50E697A5E69CACE8AA9E",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "056A612D4A50E697A5E69CACE8AA9E",
+     "text": {
+      "text": "日本語",
+      "language": "ja-JP",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": "D1010755052B3431313233",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "052B3431313233",
+     "uri": "tel:+41123"
+    }
+   ]
+  },
+  {
+   "value": "D10119551E736774696E3A303631343134312E3131323334352E343030",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "1E736774696E3A303631343134312E3131323334352E343030",
+     "uri": "urn:epc:id:sgtin:0614141.112345.400"
+    }
+   ]
+  },
+  {
+   "value": "D1010D550067656F3A34372E332C382E35",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "0067656F3A34372E332C382E35",
+     "uri": "geo:47.3,8.5"
+    }
+   ]
+  },
+  {
+   "value": "D1010E550661406578616D706C652E636F6D",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "0661406578616D706C652E636F6D",
+     "uri": "mailto:a@example.com"
+    }
+   ]
+  },
+  {
+   "value": "D1011255046578616D706C652E636F6D2F613F623D63",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "046578616D706C652E636F6D2F613F623D63",
+     "uri": "https://example.com/a?b=c"
+    }
+   ]
+  },
+  {
+   "value": "D101055523736E3A78",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "23736E3A78",
+     "uri": "urn:nfc:sn:x"
+    }
+   ]
+  },
+  {
+   "value": "D10264537091010E55026E66632D666F72756D2E6F726711010C5402656E4E464320466F72756D11010C540264654E46432D466F72756D1103016163740112090A696D6167652F706E6789504E470D0A1A0A787811010473000004D251010974746578742F68746D6C",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "91010E55026E66632D666F72756D2E6F726711010C5402656E4E464320466F72756D11010C540264654E46432D466F72756D1103016163740112090A696D6167652F706E6789504E470D0A1A0A787811010473000004D251010974746578742F68746D6C",
+     "smart_poster": {
+      "uri": "https://www.nfc-forum.org",
+      "titles": [
+       {
+        "text": "NFC Forum",
+        "language": "en",
+        "encoding": "utf-8"
+       },
+       {
+        "text": "NFC-Forum",
+        "language": "de",
+        "encoding": "utf-8"
+       }
+      ],
+      "action": "save",
+      "size": 1234,
+      "type": "text/html",
+      "icons": [
+       {
+        "type": "image/png",
+        "data": "89504E470D0A1A0A7878"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "value": "D1020B5370D1010755052B3431313233",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "D1010755052B3431313233",
+     "smart_poster": {
+      "uri": "tel:+41123"
+     }
+    }
+   ]
+  },
+  {
+   "value": "9101045402656E6111010C55046578616D706C652E636F6D510201486301",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E61",
+     "text": {
+      "text": "a",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    },
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "046578616D706C652E636F6D",
+     "uri": "https://example.com"
+    },
+    {
+     "tnf": "well_known",
+     "type": "Hc",
+     "id": "",
+     "payload": "01"
+    }
+   ]
+  },
+  {
+   "value": "B1010C55046578616D706C652E636F6D3600042F612F625600022F63",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "046578616D706C652E636F6D2F612F622F63",
+     "chunks": 3,
+     "uri": "https://example.com/a/b/c"
+    }
+   ]
+  },
+  {
+   "value": "BA0A0201746578742F706C61696E78616206000000000263645101045402656E7A",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "media",
+     "type": "text/plain",
+     "id": "x",
+     "payload": "61626364",
+     "chunks": 2
+    },
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E7A",
+     "text": {
+      "text": "z",
+      "language": "en",
+      "encoding": "utf-8"
+     }
+    }
+   ]
+  },
+  {
+   "value": "D101075482656E00410042",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "82656E00410042",
+     "text": {
+      "text": "AB",
+      "language": "en",
+      "encoding": "utf-16"
+     }
+    }
+   ]
+  },
+  {
+   "value": "D101075482656EFFFE4100",
+   "valid": true,
+   "problems": [],
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "82656EFFFE4100",
+     "text": {
+      "text": "A",
+      "language": "en",
+      "encoding": "utf-16"
+     }
+    }
+   ]
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "records": []
+  },
+  {
+   "value": "D1010",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "records": []
+  },
+  {
+   "value": "D1zz",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "records": []
+  },
+  {
+   "value": "500000",
+   "valid": false,
+   "problems": [
+    "flags"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "900000D00000",
+   "valid": false,
+   "problems": [
+    "flags"
+   ],
+   "record": 1,
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "900000",
+   "valid": false,
+   "problems": [
+    "flags"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "D0000000",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "empty",
+     "type": "",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "D1010855016E6663",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D101",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D70000",
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D60000",
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D00001AA",
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D5010041",
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D10000",
+   "valid": false,
+   "problems": [
+    "tnf"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D2090074657874706C61696E",
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D40300616263",
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D307006578616d706c65",
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D10300412042",
+   "valid": false,
+   "problems": [
+    "record_type"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D90100015420",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "D101045442656E41",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "42656E41"
+    }
+   ]
+  },
+  {
+   "value": "D10102540041",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "0041"
+    }
+   ]
+  },
+  {
+   "value": "D101035405656E",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "05656E"
+    }
+   ]
+  },
+  {
+   "value": "D101045402656EFF",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656EFF"
+    }
+   ]
+  },
+  {
+   "value": "D101045482656E00",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "82656E00"
+    }
+   ]
+  },
+  {
+   "value": "D101045402655F41",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02655F41"
+    }
+   ]
+  },
+  {
+   "value": "D101045524616263",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "24616263"
+    }
+   ]
+  },
+  {
+   "value": "D101045504610162",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "04610162"
+    }
+   ]
+  },
+  {
+   "value": "D1010055",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "D101025504C3",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "U",
+     "id": "",
+     "payload": "04C3"
+    }
+   ]
+  },
+  {
+   "value": "D102085370D101045402656E61",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "D101045402656E61"
+    }
+   ]
+  },
+  {
+   "value": "D1020C5370910102550461510102550462",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "910102550461510102550462"
+    }
+   ]
+  },
+  {
+   "value": "D1021653709101025504611101045402656E615101045402656E62",
+   "valid": false,
+   "problems": [
+    "duplicate_identifier"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "9101025504611101045402656E615101045402656E62"
+    }
+   ]
+  },
+  {
+   "value": "D1020D537091010255046151030161637403",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "91010255046151030161637403"
+    }
+   ]
+  },
+  {
+   "value": "D1020E53709101025504615103026163740000",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "9101025504615103026163740000"
+    }
+   ]
+  },
+  {
+   "value": "D1021453709101025504611103016163740051030161637401",
+   "valid": false,
+   "problems": [
+    "duplicate_identifier"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "9101025504611103016163740051030161637401"
+    }
+   ]
+  },
+  {
+   "value": "D1020D537091010255046151010373000100",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "91010255046151010373000100"
+    }
+   ]
+  },
+  {
+   "value": "D102065370510102550461",
+   "valid": false,
+   "problems": [
+    "flags"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": "510102550461"
+    }
+   ]
+  },
+  {
+   "value": "D102005370",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "Sp",
+     "id": "",
+     "payload": ""
+    }
+   ]
+  },
+  {
+   "value": "F101035402656E",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": []
+  },
+  {
+   "value": "B101035402656E51000161",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E"
+    }
+   ]
+  },
+  {
+   "value": "B101035402656E5601015461",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E"
+    }
+   ]
+  },
+  {
+   "value": "B101035402656E5E0001017861",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E"
+    }
+   ]
+  },
+  {
+   "value": "B101035402656E",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": [
+    {
+     "tnf": "well_known",
+     "type": "T",
+     "id": "",
+     "payload": "02656E"
+    }
+   ]
+  },
+  {
+   "value": "B00000560000",
+   "valid": false,
+   "problems": [
+    "chunk"
+   ],
+   "record": 0,
+   "records": []
+  }
+ ]
+}

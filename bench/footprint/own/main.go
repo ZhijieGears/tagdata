@@ -19,5 +19,6 @@ func main() {
 		ops.ParseUDI(d, v, today)
 		ops.ParseEPC(d, v, ops.CanonicalStem, today)
 		ops.EncodeEPC(d, v, "sgtin-96", 0, 7, ops.CanonicalStem, today)
+		ops.ParseNDEF(v)
 	})
 }

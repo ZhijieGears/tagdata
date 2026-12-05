@@ -3,7 +3,8 @@ info:
   title: tagdata
   version: 0.1.0
   description: |
-    Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys, medical device UDIs and RFID EPCs. Every operation takes a
+    Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys, medical device UDIs, RFID EPCs and
+    NFC NDEF messages. Every operation takes a
     batch of values and returns one result per value, in the same order. A value that is not valid is a normal
     result (valid: false with the problem found), not an error; errors are only for requests that cannot be
     processed at all. Operations that need the GS1 Barcode Syntax Dictionary (parseGs1, checkGs1Key, parseUdi, parseEpc,
@@ -163,6 +164,65 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/EpcResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /ndef/parse:
+    post:
+      operationId: parseNdef
+      summary: NFC NDEF messages read into their records, with the content of Text, URI and Smart Poster records
+      description: |
+        A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from the
+        first record's header to the end of the last record, without the TLV of a tag's memory. The records are
+        checked as NDEF requires: MB on the first record only, ME on the last, nothing after it; TNF 7 is reserved;
+        an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has no type; the other TNFs
+        have a type of their form. A chunked payload (CF) is joined into one record: the chunks after the first have
+        TNF 6 (unchanged), no type and no ID, and the last chunk comes before the message ends. The payloads of the
+        NFC Forum well-known types Text (T), URI (U) and Smart Poster (Sp) are read as their record type definitions
+        say. The first problem found is reported, with the index of the record it concerns.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseNdefRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/NdefResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /ndef/encode:
+    post:
+      operationId: encodeNdef
+      summary: NFC NDEF messages written from their records
+      description: |
+        A value is a message given as its records. A record is given by exactly one of text, uri, smart_poster (the
+        well-known types T, U and Sp) or tnf (any record, with its type, ID and payload). Records are written without
+        chunks, as short records when the payload has at most 255 bytes. A URI is written with the longest of the
+        URI record's abbreviations it starts with; UTF-16 text is written big-endian without a byte order mark. The
+        message written is then read as parseNdef reads it: the result has its records and the first problem found.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EncodeNdefRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/NdefEncodeResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -267,6 +327,43 @@ components:
           default: https://id.gs1.org
           pattern: '^https?://[^/?#]+(/[^?#]*)?$'
           description: Scheme, domain and optional path before the AIs of the Digital Link URIs written in results
+    ParseNdefRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 16384}
+    EncodeNdefRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {$ref: '#/components/schemas/NdefMessageInput'}
+    NdefMessageInput:
+      type: object
+      required: [records]
+      properties:
+        records:
+          type: array
+          minItems: 1
+          maxItems: 64
+          items: {$ref: '#/components/schemas/NdefRecordInput'}
+    NdefRecordInput:
+      type: object
+      properties:
+        tnf: {$ref: '#/components/schemas/NdefTnf'}
+        type: {type: string, maxLength: 255, description: "The record type, as NdefRecord gives it"}
+        id: {type: string, maxLength: 255}
+        payload: {type: string, maxLength: 16384, description: The payload in hexadecimal digits}
+        text: {$ref: '#/components/schemas/NdefText'}
+        uri: {type: string, maxLength: 4096}
+        smart_poster: {$ref: '#/components/schemas/NdefSmartPoster'}
     ValueProblem:
       type: string
       description: |
@@ -292,10 +389,18 @@ components:
         filter value outside what the coding scheme allows), not_encodable (a valid EPC the chosen coding scheme
         cannot hold, such as a serial with leading zeros in a 96-bit scheme); company_prefix also when no company
         prefix length is given or the key is too short for it, or a GS1 prefix TDS 7.3 excludes from SGTINs.
+        NDEF: flags (MB or ME missing or misplaced), chunk (a chunked record broken), tnf (TNF 7, TNF 6 outside a
+        chunked record, or a type, ID or payload the TNF does not allow), record_type (a type not of the form its TNF
+        requires); length also for a message that ends inside a record or goes on after the record with ME; code
+        for a URI abbreviation or Smart Poster action not defined; format for a Smart Poster without exactly one URI
+        record, a reserved bit set in a Text record, or an encoded record given by none or several of text, uri,
+        smart_poster and tnf; duplicate_identifier for a Smart Poster with two titles in one language or two
+        action, size or type records.
       x-extensible-enum: [empty, syntax, not_gs1, unsupported_symbology, unknown_ai, length, charset, checksum,
         company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
         serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path, not_udi,
-        missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable]
+        missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable, flags, chunk, tnf,
+        record_type]
     Gs1Element:
       type: object
       required: [ai, title, value]
@@ -412,3 +517,82 @@ components:
         bracketed: {type: string, description: "The GS1 AI data of an EPC of a GS1 key: (01)09506000134352(21)6789"}
         element_string: {type: string}
         digital_link: {type: string}
+    NdefTnf:
+      type: string
+      enum: [empty, well_known, media, absolute_uri, external, unknown]
+      description: |
+        The type name format (TNF 0 to 5): empty; well_known, an NFC Forum well-known type (T, U, Sp, ...); media, a
+        media type (text/plain); absolute_uri, an absolute URI; external, an NFC Forum external type
+        (example.com:name); unknown
+    NdefText:
+      type: object
+      required: [text]
+      properties:
+        text: {type: string, maxLength: 8192}
+        language: {type: string, minLength: 1, maxLength: 63, default: en, description: An IANA language code (en, de-CH)}
+        encoding: {type: string, enum: [utf-8, utf-16], default: utf-8}
+    NdefIcon:
+      type: object
+      required: [type, data]
+      properties:
+        type: {type: string, maxLength: 255, description: An image or video media type}
+        data: {type: string, maxLength: 16384, description: The icon in hexadecimal digits}
+    NdefSmartPoster:
+      type: object
+      required: [uri]
+      properties:
+        uri: {type: string, maxLength: 4096}
+        titles:
+          type: array
+          maxItems: 16
+          items: {$ref: '#/components/schemas/NdefText'}
+        action:
+          type: string
+          enum: [do, save, edit]
+          description: "What to do with the URI: do the action (open, call, send), save it for later, open it for editing"
+        size: {type: integer, format: int64, minimum: 0, maximum: 4294967295, description: Bytes of the resource the URI points to}
+        type: {type: string, maxLength: 255, description: Media type of the resource the URI points to}
+        icons:
+          type: array
+          maxItems: 4
+          items: {$ref: '#/components/schemas/NdefIcon'}
+    NdefRecord:
+      type: object
+      required: [tnf, type, id, payload]
+      properties:
+        tnf: {$ref: '#/components/schemas/NdefTnf'}
+        type: {type: string, description: "The type field: T, text/plain, https://example.com/t, example.com:name"}
+        id: {type: string}
+        payload: {type: string, description: "The payload in uppercase hexadecimal digits, chunks joined"}
+        chunks: {type: integer, description: The number of chunks of a chunked record}
+        text: {$ref: '#/components/schemas/NdefText'}
+        uri: {type: string, description: "A URI record's URI, its abbreviation written out"}
+        smart_poster: {$ref: '#/components/schemas/NdefSmartPoster'}
+    NdefResult:
+      type: object
+      required: [value, valid, problems, records]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        record: {type: integer, description: The index of the record the problem concerns, from 0}
+        records:
+          type: array
+          description: The records read, up to the one with the problem
+          items: {$ref: '#/components/schemas/NdefRecord'}
+    NdefEncodeResult:
+      type: object
+      required: [value, valid, problems, records]
+      properties:
+        value: {$ref: '#/components/schemas/NdefMessageInput'}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        record: {type: integer, description: The index of the record the problem concerns, from 0}
+        message: {type: string, description: The NDEF message in uppercase hexadecimal digits, when it could be written}
+        records:
+          type: array
+          items: {$ref: '#/components/schemas/NdefRecord'}

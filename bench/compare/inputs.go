@@ -4,7 +4,11 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
+
+	"github.com/ZhijieGears/tagdata/gen"
 )
 
 type Input struct {
@@ -154,3 +158,87 @@ func ifValid(valid bool, s string) string {
 }
 
 func isURI(v string) bool { return strings.HasPrefix(strings.ToLower(v), "http") }
+
+type ndefCase struct {
+	Value   string           `json:"value"`
+	Valid   bool             `json:"valid"`
+	Records []gen.NdefRecord `json:"records"`
+}
+
+func ndefCases() []ndefCase {
+	b, err := os.ReadFile(root("tests", "cases", "parse-ndef.json"))
+	if err != nil {
+		panic(err)
+	}
+	var f struct {
+		Cases []json.RawMessage `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	out := make([]ndefCase, len(f.Cases))
+	for i, raw := range f.Cases {
+		var r gen.NdefResult
+		if err := r.UnmarshalJSON(raw); err != nil {
+			panic(err)
+		}
+		out[i] = ndefCase{Value: r.Value, Valid: r.Valid, Records: r.Records}
+	}
+	return out
+}
+
+func ndefMessageInputs() []Input {
+	var out []Input
+	for _, c := range ndefCases() {
+		out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, ndefFields(c.Records))})
+	}
+	return out
+}
+
+func ndefTypeInputs() []Input {
+	var out []Input
+	for _, c := range ndefCases() {
+		if slices.ContainsFunc(c.Records, func(r gen.NdefRecord) bool {
+			return r.Tnf == gen.NdefTnfWellKnown && (r.Type == "T" || r.Type == "U" || r.Type == "Sp")
+		}) {
+			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, ndefContent(c.Records))})
+		}
+	}
+	return out
+}
+
+func ndefFields(recs []gen.NdefRecord) string {
+	parts := make([]string, len(recs))
+	for i, r := range recs {
+		parts[i] = strings.Join([]string{string(r.Tnf), r.Type, r.ID, r.Payload}, "|")
+	}
+	return strings.Join(parts, ";")
+}
+
+func ndefContent(recs []gen.NdefRecord) string {
+	parts := make([]string, len(recs))
+	for i, r := range recs {
+		switch {
+		case r.Text.Set:
+			parts[i] = ndefTextString(r.Text.Value)
+		case r.URI.Set:
+			parts[i] = "U:" + r.URI.Value
+		case r.SmartPoster.Set:
+			sp := r.SmartPoster.Value
+			s := []string{"Sp:" + sp.URI}
+			for _, t := range sp.Titles {
+				s = append(s, ndefTextString(t))
+			}
+			s = append(s, string(sp.Action.Or("")), strconv.FormatInt(sp.Size.Or(-1), 10), sp.Type.Or(""))
+			for _, ic := range sp.Icons {
+				s = append(s, ic.Type+"="+ic.Data)
+			}
+			parts[i] = strings.Join(s, "|")
+		}
+	}
+	return strings.Join(parts, ";")
+}
+
+func ndefTextString(t gen.NdefText) string {
+	return "T:" + t.Language.Value + ":" + string(t.Encoding.Value) + ":" + t.Text
+}

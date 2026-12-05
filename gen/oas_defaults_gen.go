@@ -15,6 +15,18 @@ func (s *EncodeEpcRequest) setDefaults() {
 }
 
 // setDefaults set default value of fields.
+func (s *NdefText) setDefaults() {
+	{
+		val := string("en")
+		s.Language.SetTo(val)
+	}
+	{
+		val := NdefTextEncoding("utf-8")
+		s.Encoding.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *ParseEpcRequest) setDefaults() {
 	{
 		val := string("https://id.gs1.org")

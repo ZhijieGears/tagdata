@@ -203,6 +203,11 @@ func TestRejectedRequests(t *testing.T) {
 		{"unknown coding", "/epc/encode", map[string]any{"values": []string{"x"}, "coding": "sgtin-64"}},
 		{"filter too large", "/epc/encode", map[string]any{"values": []string{"x"}, "filter": 64}},
 		{"company prefix too short", "/epc/encode", map[string]any{"values": []string{"x"}, "company_prefix_length": 5}},
+		{"ndef too long", "/ndef/parse", map[string]any{"values": []string{strings.Repeat("D", 16385)}}},
+		{"message without records", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{}}}}},
+		{"unknown tnf", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"tnf": "reserved"}}}}}},
+		{"language too long", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"text": map[string]any{"text": "a", "language": strings.Repeat("a", 64)}}}}}}},
+		{"unknown action", "/ndef/encode", map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"smart_poster": map[string]any{"uri": "https://a", "action": "run"}}}}}}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -232,6 +237,14 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 		_ = json.Unmarshal(body, &p)
 		if code != http.StatusServiceUnavailable || p["code"] != gearkit.CodeDataMissing {
 			t.Errorf("%s without its data package: %d %s", path, code, body)
+		}
+	}
+	for path, req := range map[string]any{
+		"/ndef/parse":  map[string]any{"values": []string{"D00000"}},
+		"/ndef/encode": map[string]any{"values": []any{map[string]any{"records": []any{map[string]any{"tnf": "empty"}}}}},
+	} {
+		if code, _, body := post(t, s.URL+path, req); code != http.StatusOK {
+			t.Errorf("%s needs no data package: %d %s", path, code, body)
 		}
 	}
 }

@@ -47,6 +47,17 @@ type Invoker interface {
 	//
 	// POST /epc/encode
 	EncodeEpc(ctx context.Context, request *EncodeEpcRequest) (*EncodeEpcOK, error)
+	// EncodeNdef invokes encodeNdef operation.
+	//
+	// A value is a message given as its records. A record is given by exactly one of text, uri,
+	// smart_poster (the well-known types T, U and Sp) or tnf (any record, with its type, ID and payload).
+	// Records are written without chunks, as short records when the payload has at most 255 bytes. A URI
+	// is written with the longest of the URI record's abbreviations it starts with; UTF-16 text is written
+	// big-endian without a byte order mark. The message written is then read as parseNdef reads it: the
+	// result has its records and the first problem found.
+	//
+	// POST /ndef/encode
+	EncodeNdef(ctx context.Context, request *EncodeNdefRequest) (*EncodeNdefOK, error)
 	// ParseEpc invokes parseEpc operation.
 	//
 	// EPC Tag Data Standard (TDS) 2.3. A value is read by its start: "urn:epc:tag:" an EPC Tag URI, with
@@ -78,6 +89,20 @@ type Invoker interface {
 	//
 	// POST /gs1/parse
 	ParseGs1(ctx context.Context, request *ParseGs1Request) (*ParseGs1OK, error)
+	// ParseNdef invokes parseNdef operation.
+	//
+	// A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from
+	// the first record's header to the end of the last record, without the TLV of a tag's memory. The
+	// records are checked as NDEF requires: MB on the first record only, ME on the last, nothing after it;
+	// TNF 7 is reserved; an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has
+	// no type; the other TNFs have a type of their form. A chunked payload (CF) is joined into one record:
+	// the chunks after the first have TNF 6 (unchanged), no type and no ID, and the last chunk comes
+	// before the message ends. The payloads of the NFC Forum well-known types Text (T), URI (U) and Smart
+	// Poster (Sp) are read as their record type definitions say. The first problem found is reported, with
+	// the index of the record it concerns.
+	//
+	// POST /ndef/parse
+	ParseNdef(ctx context.Context, request *ParseNdefRequest) (*ParseNdefOK, error)
 	// ParseUdi invokes parseUdi operation.
 	//
 	// The issuing agency is told by the start, after an optional AIM symbology identifier (]d1, ]C0, ...):
@@ -306,6 +331,94 @@ func (c *Client) sendEncodeEpc(ctx context.Context, request *EncodeEpcRequest) (
 	return result, nil
 }
 
+// EncodeNdef invokes encodeNdef operation.
+//
+// A value is a message given as its records. A record is given by exactly one of text, uri,
+// smart_poster (the well-known types T, U and Sp) or tnf (any record, with its type, ID and payload).
+// Records are written without chunks, as short records when the payload has at most 255 bytes. A URI
+// is written with the longest of the URI record's abbreviations it starts with; UTF-16 text is written
+// big-endian without a byte order mark. The message written is then read as parseNdef reads it: the
+// result has its records and the first problem found.
+//
+// POST /ndef/encode
+func (c *Client) EncodeNdef(ctx context.Context, request *EncodeNdefRequest) (*EncodeNdefOK, error) {
+	res, err := c.sendEncodeNdef(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendEncodeNdef(ctx context.Context, request *EncodeNdefRequest) (res *EncodeNdefOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("encodeNdef"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/ndef/encode"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EncodeNdefOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/ndef/encode"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEncodeNdefRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEncodeNdefResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
 // ParseEpc invokes parseEpc operation.
 //
 // EPC Tag Data Standard (TDS) 2.3. A value is read by its start: "urn:epc:tag:" an EPC Tag URI, with
@@ -484,6 +597,97 @@ func (c *Client) sendParseGs1(ctx context.Context, request *ParseGs1Request) (re
 
 	stage = "DecodeResponse"
 	result, err := decodeParseGs1Response(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseNdef invokes parseNdef operation.
+//
+// A value is an NDEF message (NFC Forum NDEF 1.0) in hexadecimal digits: the bytes of its records from
+// the first record's header to the end of the last record, without the TLV of a tag's memory. The
+// records are checked as NDEF requires: MB on the first record only, ME on the last, nothing after it;
+// TNF 7 is reserved; an empty record (TNF 0) has no type, ID or payload; an unknown record (TNF 5) has
+// no type; the other TNFs have a type of their form. A chunked payload (CF) is joined into one record:
+// the chunks after the first have TNF 6 (unchanged), no type and no ID, and the last chunk comes
+// before the message ends. The payloads of the NFC Forum well-known types Text (T), URI (U) and Smart
+// Poster (Sp) are read as their record type definitions say. The first problem found is reported, with
+// the index of the record it concerns.
+//
+// POST /ndef/parse
+func (c *Client) ParseNdef(ctx context.Context, request *ParseNdefRequest) (*ParseNdefOK, error) {
+	res, err := c.sendParseNdef(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseNdef(ctx context.Context, request *ParseNdefRequest) (res *ParseNdefOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseNdef"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/ndef/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseNdefOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/ndef/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseNdefRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseNdefResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

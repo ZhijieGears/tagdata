@@ -9,6 +9,7 @@ import (
 	"time"
 
 	solatyolo "github.com/SolaTyolo/go-gs1"
+	pn532 "github.com/ZaparooProject/go-pn532/pkg/ndef"
 	adippel "github.com/adippel/gs1engine-go"
 	galenzo "github.com/galenzo17/gs1-go"
 	intelepc "github.com/intel/rsp-sw-toolkit-im-suite-tagcode/epc"
@@ -199,6 +200,14 @@ var Parts = []Part{
 	{"EPC 与 GS1 数据", epcGS1Inputs, []Candidate{
 		{Own, ownGS1EPC, "own"},
 	}},
+	{"NDEF 消息", ndefMessageInputs, []Candidate{
+		{Own, byValue(ownNDEFMessage), "own"},
+		{"ZaparooProject/go-pn532", byValue(pn532Message), "go-pn532"},
+	}},
+	{"NDEF 记录类型", ndefTypeInputs, []Candidate{
+		{Own, byValue(ownNDEFContent), "own"},
+		{"ZaparooProject/go-pn532", byValue(pn532Content), "go-pn532"},
+	}},
 	{"UDI", udiInputs, []Candidate{
 		{Own, ownUDI, "own"},
 	}},
@@ -273,6 +282,84 @@ func gosstrakEPC(v string) string {
 		return invalid
 	}
 	return uri
+}
+
+func ownNDEFMessage(v string) string {
+	r := ops.ParseNDEF(v)
+	return ifValid(r.Valid, ndefFields(r.Records))
+}
+
+func ownNDEFContent(v string) string {
+	r := ops.ParseNDEF(v)
+	return ifValid(r.Valid, ndefContent(r.Records))
+}
+
+// ZaparooProject/go-pn532 v0.29.0, package ndef: reads records without chunks and the Text and URI payloads.
+var pn532TNFs = [...]gen.NdefTnf{
+	gen.NdefTnfEmpty, gen.NdefTnfWellKnown, gen.NdefTnfMedia, gen.NdefTnfAbsoluteURI, gen.NdefTnfExternal,
+	gen.NdefTnfUnknown,
+}
+
+func pn532Records(v string) ([]*pn532.Record, bool) {
+	b, err := hex.DecodeString(v)
+	if err != nil {
+		return nil, false
+	}
+	var m pn532.Message
+	n, err := m.Unmarshal(b)
+	if err != nil || n != len(b) {
+		return nil, false
+	}
+	for _, r := range m.Records {
+		if int(r.TNF) >= len(pn532TNFs) {
+			return nil, false
+		}
+	}
+	return m.Records, true
+}
+
+func pn532Message(v string) string {
+	recs, ok := pn532Records(v)
+	if !ok {
+		return invalid
+	}
+	out := make([]gen.NdefRecord, len(recs))
+	for i, r := range recs {
+		out[i] = gen.NdefRecord{Tnf: pn532TNFs[r.TNF], Type: r.Type, ID: r.ID, Payload: strings.ToUpper(hex.EncodeToString(r.Payload))}
+	}
+	return ndefFields(out)
+}
+
+func pn532Content(v string) string {
+	recs, ok := pn532Records(v)
+	if !ok {
+		return invalid
+	}
+	out := make([]gen.NdefRecord, len(recs))
+	for i, r := range recs {
+		if r.TNF != pn532.TNFWellKnown {
+			continue
+		}
+		switch r.Type {
+		case pn532.TextRecordType:
+			t, err := pn532.ParseTextRecord(r.Payload)
+			if err != nil {
+				return invalid
+			}
+			enc := gen.NdefTextEncodingUtf8
+			if t.UTF16 {
+				enc = gen.NdefTextEncodingUtf16
+			}
+			out[i].Text = gen.NewOptNdefText(gen.NdefText{Text: t.Text, Language: gen.NewOptString(t.Language), Encoding: gen.NewOptNdefTextEncoding(enc)})
+		case pn532.URIRecordType:
+			u, err := pn532.ParseURIRecord(r.Payload)
+			if err != nil {
+				return invalid
+			}
+			out[i].URI = gen.NewOptString(u)
+		}
+	}
+	return ndefContent(out)
 }
 
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
