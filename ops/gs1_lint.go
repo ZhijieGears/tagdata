@@ -4,7 +4,6 @@ import (
 	"strings"
 
 	"github.com/biter777/countries"
-	"github.com/rmg/iso4217"
 
 	"github.com/ZhijieGears/tagdata/gen"
 )
@@ -271,8 +270,9 @@ func numeric3(s string) (int, bool) {
 	return int(s[0]-'0')*100 + int(s[1]-'0')*10 + int(s[2]-'0'), true
 }
 
-// ISO 3166-1 codes come from github.com/biter777/countries v1.7.5 and ISO 4217 codes from github.com/rmg/iso4217
-// v1.0.1, not from the lists in the GS1 Barcode Syntax Engine: launchpad does not redistribute ISO tables.
+// ISO 3166-1 codes come from github.com/biter777/countries v1.7.5 and ISO 4217 codes from the constant in currency.go,
+// not from the lists in the GS1 Barcode Syntax Engine 1.4.1. Validating with the codes does not reproduce ISO's
+// tables: launchpad withholds only the names and the full tables (launchpad docs/platform/gears.md section 3.3).
 func countryAssigned(c countries.CountryCode) bool {
 	a := c.Alpha2()
 	return c.IsValid() && len(a) == 2 && a[0] >= 'A' && a[0] <= 'Z' && a[1] >= 'A' && a[1] <= 'Z'
@@ -302,10 +302,8 @@ func lintISO3166Alpha2(_ *GS1Dictionary, s string) *lintErr {
 }
 
 func lintISO4217(_ *GS1Dictionary, s string) *lintErr {
-	if n, ok := numeric3(s); ok {
-		if code, _ := iso4217.ByCode(n); code != "" {
-			return nil
-		}
+	if len(s) == 3 && allDigits(s) && currencyRow(s) != "" {
+		return nil
 	}
 	return fail(ProblemCode, 0, len(s))
 }

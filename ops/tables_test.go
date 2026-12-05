@@ -64,3 +64,25 @@ func TestIntBits(t *testing.T) {
 		}
 	}
 }
+
+func TestCurrencyTable(t *testing.T) {
+	if len(iso4217)%iso4217Row != 0 {
+		t.Fatalf("table length %d is not rows of %d", len(iso4217), iso4217Row)
+	}
+	prev := ""
+	for i := 0; i < len(iso4217); i += iso4217Row {
+		row := iso4217[i : i+iso4217Row]
+		if row[:3] <= prev || !allDigits(row[:3]) || row[3:6] != strings.ToUpper(row[3:6]) {
+			t.Errorf("row %q out of order or malformed", row)
+		}
+		prev = row[:3]
+		if got := currencyRow(row[:3]); got != row {
+			t.Errorf("currencyRow(%q) = %q", row[:3], got)
+		}
+	}
+	for code, want := range map[string]string{"978": "978EUR2", "392": "392JPY0", "999": "999XXX-", "975": "", "000": ""} {
+		if got := currencyRow(code); got != want {
+			t.Errorf("currencyRow(%q) = %q, want %q", code, got, want)
+		}
+	}
+}

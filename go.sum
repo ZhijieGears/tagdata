@@ -33,8 +33,6 @@ github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsRe
 github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 github.com/ogen-go/ogen v1.27.0 h1:UG/qw6yDuZix9MHyuAgmPfFiFAwlYYO19hFhigemSDQ=
 github.com/ogen-go/ogen v1.27.0/go.mod h1:Zw0DWTXeQCphGnuYKHzsJ3GiwlN66vgb5I211nNb0Ls=
-github.com/rmg/iso4217 v1.0.1 h1:/SDfkluJ/LN8BfNfo4DVGXNjeLdNLcKHFxE9H8z/0bA=
-github.com/rmg/iso4217 v1.0.1/go.mod h1:AbFI9wPu0EAO+Q6swPiMEfAtyz7T7EfNigAOKNNyiBE=
 github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
 github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=
 github.com/shopspring/decimal v1.6.0 h1:DcTwjCj4tJPLuGZYsR9W0hyX9pQwMIkdo26Ig1T9xX4=
