@@ -3,11 +3,11 @@ info:
   title: tagdata
   version: 0.1.0
   description: |
-    Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys and medical device UDIs. Every operation takes a
+    Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys, medical device UDIs and RFID EPCs. Every operation takes a
     batch of values and returns one result per value, in the same order. A value that is not valid is a normal
     result (valid: false with the problem found), not an error; errors are only for requests that cannot be
-    processed at all. Operations that need the GS1 Barcode Syntax Dictionary (parseGs1, checkGs1Key, parseUdi) answer
-    503 data_missing when its data package gs1syntax is not installed.
+    processed at all. Operations that need the GS1 Barcode Syntax Dictionary (parseGs1, checkGs1Key, parseUdi, parseEpc,
+    encodeEpc) answer 503 data_missing when its data package gs1syntax is not installed.
   license:
     name: Apache-2.0
 paths:
@@ -98,6 +98,71 @@ paths:
                     type: array
                     items: {$ref: '#/components/schemas/UdiResult'}
         default: {$ref: '#/components/responses/Problem'}
+  /epc/parse:
+    post:
+      operationId: parseEpc
+      summary: RFID EPCs in any written form, checked and given in every form with their GS1 data
+      description: |
+        EPC Tag Data Standard (TDS) 2.3. A value is read by its start:
+        "urn:epc:tag:" an EPC Tag URI, with optional control fields ([att=xNN][umi=B][xpc=xNNNN], in this order);
+        "urn:epc:raw:" an EPC Raw URI (length, optional AFI, payload in hexadecimal or decimal);
+        "urn:epc:id:" a pure identity EPC URI; "urn:epc:class:" an EPC class URI (lgtin);
+        otherwise hexadecimal digits: the EPC memory bank from bit 20h, as readers report the EPC (bits after the
+        encoding's length are padding and ignored).
+        Binary coding schemes are those of TDS before 2.0 (headers 2C to 41): sgtin-96, sgtin-198, sscc-96, sgln-96,
+        sgln-195, grai-96, grai-170, giai-96, giai-202, gsrn-96, gsrnp-96, gdti-96, gdti-113, gdti-174, cpi-96,
+        cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96, adi-var. A pure identity URI may also be one of the
+        schemes without a binary encoding: ginc, gsin, upui, pgln, bic, imovn. An EPC of a GS1 key is also given as GS1
+        AI data, checked as parseGs1 checks it. The first problem found is reported.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseEpcRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/EpcResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /epc/encode:
+    post:
+      operationId: encodeEpc
+      summary: GS1 AI data or pure identity EPC URIs written as EPCs, and in a binary coding scheme when one is chosen
+      description: |
+        A value is a pure identity EPC URI or an EPC class URI ("urn:epc:"), or GS1 AI data in any form parseGs1 reads.
+        From GS1 AI data the EPC is that of the first AI that is a key an EPC represents: 01 with 21 sgtin, with 235
+        upui, with 10 the class lgtin; 00 sscc; 414 sgln (with 254); 8003 grai and 253 gdti (with their serial);
+        8004 giai; 8018 gsrn; 8017 gsrnp; 8010 cpi with 8011; 255 sgcn with its serial; 8006 itip with 21; 401 ginc;
+        402 gsin; 417 pgln. When a coding scheme is chosen, the EPC of that scheme is taken. Other AIs are not part of
+        the EPC. Splitting a GS1 key needs the length of its GS1 Company Prefix (TDS 7): company_prefix_length, except
+        for a GTIN-8, whose EPC company prefix is always 8 digits (TDS 7.3.2). With a coding scheme the result also
+        has the EPC Tag URI, the binary encoding and the EPC Raw URI.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EncodeEpcRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/EpcResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -157,6 +222,51 @@ components:
           minItems: 1
           maxItems: 1000
           items: {type: string, maxLength: 4096}
+    ParseEpcRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 1024}
+        digital_link_stem:
+          type: string
+          default: https://id.gs1.org
+          pattern: '^https?://[^/?#]+(/[^?#]*)?$'
+          description: Scheme, domain and optional path before the AIs of the Digital Link URIs written in results
+    EncodeEpcRequest:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
+        coding:
+          type: string
+          enum: [sgtin-96, sgtin-198, sscc-96, sgln-96, sgln-195, grai-96, grai-170, giai-96, giai-202, gsrn-96,
+            gsrnp-96, gdti-96, gdti-113, gdti-174, cpi-96, cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96,
+            adi-var]
+          description: The binary coding scheme to write; without it only the pure identity URI and GS1 data are given
+        filter:
+          type: integer
+          minimum: 0
+          maximum: 63
+          default: 0
+          description: The filter value (TDS 10); at most 7, usdod-96 15, adi-var 63; gid-96 has none
+        company_prefix_length:
+          type: integer
+          minimum: 6
+          maximum: 12
+          description: Digits of the GS1 Company Prefix of the keys in GS1 AI data (a 4 or 5 digit prefix counts as 6, TDS 7.1)
+        digital_link_stem:
+          type: string
+          default: https://id.gs1.org
+          pattern: '^https?://[^/?#]+(/[^?#]*)?$'
+          description: Scheme, domain and optional path before the AIs of the Digital Link URIs written in results
     ValueProblem:
       type: string
       description: |
@@ -172,15 +282,20 @@ components:
         component's structure is wrong (percent-encoding, position in sequence). coupon: a coupon field is wrong.
         missing_ai: an AI whose required associations are absent. exclusive_ai: AIs that may not appear together.
         conflicting_ai: one AI twice with different values. serial_required: a digital signature (8030) with a key
-        that has no serial component. Digital Link URIs: no_primary_key, key_qualifiers (the path's AIs are not a
+        that has no serial component, or a GRAI, GDTI or SGCN without the serial component its EPC needs. Digital Link URIs: no_primary_key, key_qualifiers (the path's AIs are not a
         valid key and qualifier sequence), duplicate_ai, not_attribute (an AI not allowed as a query parameter),
         belongs_in_path (a query AI that is a qualifier of the key). UDIs: not_udi (no issuing agency's format),
         missing_di (no device identifier), missing_pi (a production identifier the agency requires is absent),
-        duplicate_identifier (a data identifier or field given twice).
+        duplicate_identifier (a data identifier or field given twice). EPCs: not_epc (no EPC form, an unknown scheme,
+        or GS1 AI data without a key an EPC represents), header (a binary header no coding scheme of TDS before 2.0
+        has), partition (a partition value or a company prefix length the partition table does not have), filter (a
+        filter value outside what the coding scheme allows), not_encodable (a valid EPC the chosen coding scheme
+        cannot hold, such as a serial with leading zeros in a 96-bit scheme); company_prefix also when no company
+        prefix length is given or the key is too short for it, or a GS1 prefix TDS 7.3 excludes from SGTINs.
       x-extensible-enum: [empty, syntax, not_gs1, unsupported_symbology, unknown_ai, length, charset, checksum,
         company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
         serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path, not_udi,
-        missing_di, missing_pi, duplicate_identifier]
+        missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable]
     Gs1Element:
       type: object
       required: [ai, title, value]
@@ -268,3 +383,32 @@ components:
         donation:
           type: string
           description: "ICCBBA: the donation identification number, the distinct identification code of an HCT/P (13 characters, without the flags)"
+    EpcResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        form:
+          type: string
+          enum: [binary, tag_uri, raw_uri, pure_identity, class_uri, gs1]
+          description: How the value was written; absent when it could not be told
+        scheme: {type: string, description: "The EPC scheme: sgtin, sscc, ..., lgtin for the class URI"}
+        coding: {type: string, description: "The binary coding scheme: sgtin-96, ..."}
+        filter: {type: integer}
+        pure_identity: {type: string, description: "urn:epc:id:... (urn:epc:class:lgtin:... for a class)"}
+        tag_uri: {type: string, description: "urn:epc:tag:..., with the non-zero control fields read"}
+        binary:
+          type: string
+          description: |
+            The EPC memory bank from bit 20h in uppercase hexadecimal, zero bits added to a whole number of 16-bit
+            words (TDS 15.1.1); also given when the bits read are not a valid EPC
+        raw_uri:
+          type: string
+          description: The EPC Raw URI of the bits (TDS 15.2.1), also when they are not a valid EPC
+        bracketed: {type: string, description: "The GS1 AI data of an EPC of a GS1 key: (01)09506000134352(21)6789"}
+        element_string: {type: string}
+        digital_link: {type: string}

@@ -10,6 +10,8 @@ require (
 	github.com/ZhijieGears/tagdata v0.0.0
 	github.com/adippel/gs1engine-go v0.0.0-20250728075934-6f3a29a836d6
 	github.com/galenzo17/gs1-go v0.1.1-0.20261113204946-298cecd512e1
+	github.com/intel/rsp-sw-toolkit-im-suite-tagcode v1.2.1
+	github.com/iomz/gosstrak v0.0.0-20260819013107-ac7b683c7c9f
 )
 
 require (
@@ -23,9 +25,11 @@ require (
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/google/uuid v1.6.0 // indirect
+	github.com/iomz/go-llrp v0.0.0-20241026054309-699260a49032 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
+	github.com/pkg/errors v0.8.1 // indirect
 	github.com/rmg/iso4217 v1.0.1 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect

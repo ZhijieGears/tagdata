@@ -1,0 +1,1261 @@
+{
+ "operation": "parseEpc",
+ "note": "TDS 2.3 (EPC Tag Data Standard release 2.3, Oct 2025): every example of annex E.3 for the coding schemes before TDS 2.0, read from its binary encoding and its EPC Tag URI (E.3 writes the variable-length adi-var binary to whole hex digits; the result adds zero bits to whole 16-bit words as 15.1.1 fills the EPC memory bank); the pure identity URIs and GS1 element strings of the examples of sections 6.3, 6.4 and 7.2 to 7.18; the EPC Raw URIs of 12.1 and 12.2.2; the decimal raw form of 12.4 written for the SGTIN-96 example. Invalid values each break one rule of sections 5, 6.3, 7.3, 12.2.2, 12.3.1, 12.4, 14.3, 14.4 or table 14-1. Element strings and Digital Link URIs are parseGs1's.",
+ "cases": [
+  {
+   "value": "3066C4409047E140075BCD15",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3066C4409047E140075BCD15",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3066C4409047E140075BCD15",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "3666C4409047E159B2C2BF100000000000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgtin",
+   "coding": "sgtin-198",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.32a%2Fb",
+   "tag_uri": "urn:epc:tag:sgtin-198:3.95060001343.05.32a%2Fb",
+   "binary": "3666C4409047E159B2C2BF100000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3666C4409047E159B2C2BF100000000000000000000000000000",
+   "bracketed": "(01)09506000134352(21)32a/b",
+   "element_string": "01095060001343522132a/b",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-198:3.95060001343.05.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgtin",
+   "coding": "sgtin-198",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.32a%2Fb",
+   "tag_uri": "urn:epc:tag:sgtin-198:3.95060001343.05.32a%2Fb",
+   "binary": "3666C4409047E159B2C2BF100000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3666C4409047E159B2C2BF100000000000000000000000000000",
+   "bracketed": "(01)09506000134352(21)32a/b",
+   "element_string": "01095060001343522132a/b",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/32a%2Fb"
+  },
+  {
+   "value": "311BA1B300CE0A6A83000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sscc",
+   "coding": "sscc-96",
+   "filter": 0,
+   "pure_identity": "urn:epc:id:sscc:952012.03456789123",
+   "tag_uri": "urn:epc:tag:sscc-96:0.952012.03456789123",
+   "binary": "311BA1B300CE0A6A83000000",
+   "raw_uri": "urn:epc:raw:96.x311BA1B300CE0A6A83000000",
+   "bracketed": "(00)095201234567891235",
+   "element_string": "00095201234567891235",
+   "digital_link": "https://id.gs1.org/00/095201234567891235"
+  },
+  {
+   "value": "urn:epc:tag:sscc-96:0.952012.03456789123",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sscc",
+   "coding": "sscc-96",
+   "filter": 0,
+   "pure_identity": "urn:epc:id:sscc:952012.03456789123",
+   "tag_uri": "urn:epc:tag:sscc-96:0.952012.03456789123",
+   "binary": "311BA1B300CE0A6A83000000",
+   "raw_uri": "urn:epc:raw:96.x311BA1B300CE0A6A83000000",
+   "bracketed": "(00)095201234567891235",
+   "element_string": "00095201234567891235",
+   "digital_link": "https://id.gs1.org/00/095201234567891235"
+  },
+  {
+   "value": "3276451FD46072000000162E",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgln",
+   "coding": "sgln-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:sgln-96:3.9521141.12345.5678",
+   "binary": "3276451FD46072000000162E",
+   "raw_uri": "urn:epc:raw:96.x3276451FD46072000000162E",
+   "bracketed": "(414)9521141123454(254)5678",
+   "element_string": "41495211411234542545678",
+   "digital_link": "https://id.gs1.org/414/9521141123454/254/5678"
+  },
+  {
+   "value": "urn:epc:tag:sgln-96:3.9521141.12345.5678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgln",
+   "coding": "sgln-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:sgln-96:3.9521141.12345.5678",
+   "binary": "3276451FD46072000000162E",
+   "raw_uri": "urn:epc:raw:96.x3276451FD46072000000162E",
+   "bracketed": "(414)9521141123454(254)5678",
+   "element_string": "41495211411234542545678",
+   "digital_link": "https://id.gs1.org/414/9521141123454/254/5678"
+  },
+  {
+   "value": "3976451FD46072CD9615F8800000000000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgln",
+   "coding": "sgln-195",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.32a%2Fb",
+   "tag_uri": "urn:epc:tag:sgln-195:3.9521141.12345.32a%2Fb",
+   "binary": "3976451FD46072CD9615F8800000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3976451FD46072CD9615F8800000000000000000000000000000",
+   "bracketed": "(414)9521141123454(254)32a/b",
+   "element_string": "414952114112345425432a/b",
+   "digital_link": "https://id.gs1.org/414/9521141123454/254/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:tag:sgln-195:3.9521141.12345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgln",
+   "coding": "sgln-195",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.32a%2Fb",
+   "tag_uri": "urn:epc:tag:sgln-195:3.9521141.12345.32a%2Fb",
+   "binary": "3976451FD46072CD9615F8800000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3976451FD46072CD9615F8800000000000000000000000000000",
+   "bracketed": "(414)9521141123454(254)32a/b",
+   "element_string": "414952114112345425432a/b",
+   "digital_link": "https://id.gs1.org/414/9521141123454/254/32a%2Fb"
+  },
+  {
+   "value": "3376451FD40C0E400000162E",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "grai",
+   "coding": "grai-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:grai:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:grai-96:3.9521141.12345.5678",
+   "binary": "3376451FD40C0E400000162E",
+   "raw_uri": "urn:epc:raw:96.x3376451FD40C0E400000162E",
+   "bracketed": "(8003)095211411234545678",
+   "element_string": "8003095211411234545678",
+   "digital_link": "https://id.gs1.org/8003/095211411234545678"
+  },
+  {
+   "value": "urn:epc:tag:grai-96:3.9521141.12345.5678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "grai",
+   "coding": "grai-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:grai:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:grai-96:3.9521141.12345.5678",
+   "binary": "3376451FD40C0E400000162E",
+   "raw_uri": "urn:epc:raw:96.x3376451FD40C0E400000162E",
+   "bracketed": "(8003)095211411234545678",
+   "element_string": "8003095211411234545678",
+   "digital_link": "https://id.gs1.org/8003/095211411234545678"
+  },
+  {
+   "value": "3776451FD40C0E59B2C2BF1000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "grai",
+   "coding": "grai-170",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:grai:9521141.12345.32a%2Fb",
+   "tag_uri": "urn:epc:tag:grai-170:3.9521141.12345.32a%2Fb",
+   "binary": "3776451FD40C0E59B2C2BF1000000000000000000000",
+   "raw_uri": "urn:epc:raw:176.x3776451FD40C0E59B2C2BF1000000000000000000000",
+   "bracketed": "(8003)0952114112345432a/b",
+   "element_string": "80030952114112345432a/b",
+   "digital_link": "https://id.gs1.org/8003/0952114112345432a%2Fb"
+  },
+  {
+   "value": "urn:epc:tag:grai-170:3.9521141.12345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "grai",
+   "coding": "grai-170",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:grai:9521141.12345.32a%2Fb",
+   "tag_uri": "urn:epc:tag:grai-170:3.9521141.12345.32a%2Fb",
+   "binary": "3776451FD40C0E59B2C2BF1000000000000000000000",
+   "raw_uri": "urn:epc:raw:176.x3776451FD40C0E59B2C2BF1000000000000000000000",
+   "bracketed": "(8003)0952114112345432a/b",
+   "element_string": "80030952114112345432a/b",
+   "digital_link": "https://id.gs1.org/8003/0952114112345432a%2Fb"
+  },
+  {
+   "value": "3476451FD40000000000162E",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "giai",
+   "coding": "giai-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:giai:9521141.5678",
+   "tag_uri": "urn:epc:tag:giai-96:3.9521141.5678",
+   "binary": "3476451FD40000000000162E",
+   "raw_uri": "urn:epc:raw:96.x3476451FD40000000000162E",
+   "bracketed": "(8004)95211415678",
+   "element_string": "800495211415678",
+   "digital_link": "https://id.gs1.org/8004/95211415678"
+  },
+  {
+   "value": "urn:epc:tag:giai-96:3.9521141.5678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "giai",
+   "coding": "giai-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:giai:9521141.5678",
+   "tag_uri": "urn:epc:tag:giai-96:3.9521141.5678",
+   "binary": "3476451FD40000000000162E",
+   "raw_uri": "urn:epc:raw:96.x3476451FD40000000000162E",
+   "bracketed": "(8004)95211415678",
+   "element_string": "800495211415678",
+   "digital_link": "https://id.gs1.org/8004/95211415678"
+  },
+  {
+   "value": "3876451FD59B2C2BF10000000000000000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "giai",
+   "coding": "giai-202",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:giai:9521141.32a%2Fb",
+   "tag_uri": "urn:epc:tag:giai-202:3.9521141.32a%2Fb",
+   "binary": "3876451FD59B2C2BF10000000000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3876451FD59B2C2BF10000000000000000000000000000000000",
+   "bracketed": "(8004)952114132a/b",
+   "element_string": "8004952114132a/b",
+   "digital_link": "https://id.gs1.org/8004/952114132a%2Fb"
+  },
+  {
+   "value": "urn:epc:tag:giai-202:3.9521141.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "giai",
+   "coding": "giai-202",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:giai:9521141.32a%2Fb",
+   "tag_uri": "urn:epc:tag:giai-202:3.9521141.32a%2Fb",
+   "binary": "3876451FD59B2C2BF10000000000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:208.x3876451FD59B2C2BF10000000000000000000000000000000000",
+   "bracketed": "(8004)952114132a/b",
+   "element_string": "8004952114132a/b",
+   "digital_link": "https://id.gs1.org/8004/952114132a%2Fb"
+  },
+  {
+   "value": "2D76451FD4499602D2000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "gsrn",
+   "coding": "gsrn-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gsrn:9521141.1234567890",
+   "tag_uri": "urn:epc:tag:gsrn-96:3.9521141.1234567890",
+   "binary": "2D76451FD4499602D2000000",
+   "raw_uri": "urn:epc:raw:96.x2D76451FD4499602D2000000",
+   "bracketed": "(8018)952114112345678906",
+   "element_string": "8018952114112345678906",
+   "digital_link": "https://id.gs1.org/8018/952114112345678906"
+  },
+  {
+   "value": "urn:epc:tag:gsrn-96:3.9521141.1234567890",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "gsrn",
+   "coding": "gsrn-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gsrn:9521141.1234567890",
+   "tag_uri": "urn:epc:tag:gsrn-96:3.9521141.1234567890",
+   "binary": "2D76451FD4499602D2000000",
+   "raw_uri": "urn:epc:raw:96.x2D76451FD4499602D2000000",
+   "bracketed": "(8018)952114112345678906",
+   "element_string": "8018952114112345678906",
+   "digital_link": "https://id.gs1.org/8018/952114112345678906"
+  },
+  {
+   "value": "2E76451FD4499602D2000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "gsrnp",
+   "coding": "gsrnp-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gsrnp:9521141.1234567890",
+   "tag_uri": "urn:epc:tag:gsrnp-96:3.9521141.1234567890",
+   "binary": "2E76451FD4499602D2000000",
+   "raw_uri": "urn:epc:raw:96.x2E76451FD4499602D2000000",
+   "bracketed": "(8017)952114112345678906",
+   "element_string": "8017952114112345678906",
+   "digital_link": "https://id.gs1.org/8017/952114112345678906"
+  },
+  {
+   "value": "urn:epc:tag:gsrnp-96:3.9521141.1234567890",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "gsrnp",
+   "coding": "gsrnp-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gsrnp:9521141.1234567890",
+   "tag_uri": "urn:epc:tag:gsrnp-96:3.9521141.1234567890",
+   "binary": "2E76451FD4499602D2000000",
+   "raw_uri": "urn:epc:raw:96.x2E76451FD4499602D2000000",
+   "bracketed": "(8017)952114112345678906",
+   "element_string": "8017952114112345678906",
+   "digital_link": "https://id.gs1.org/8017/952114112345678906"
+  },
+  {
+   "value": "2C76451FD46072000000162E",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "gdti",
+   "coding": "gdti-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gdti:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:gdti-96:3.9521141.12345.5678",
+   "binary": "2C76451FD46072000000162E",
+   "raw_uri": "urn:epc:raw:96.x2C76451FD46072000000162E",
+   "bracketed": "(253)95211411234545678",
+   "element_string": "25395211411234545678",
+   "digital_link": "https://id.gs1.org/253/95211411234545678"
+  },
+  {
+   "value": "urn:epc:tag:gdti-96:3.9521141.12345.5678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "gdti",
+   "coding": "gdti-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gdti:9521141.12345.5678",
+   "tag_uri": "urn:epc:tag:gdti-96:3.9521141.12345.5678",
+   "binary": "2C76451FD46072000000162E",
+   "raw_uri": "urn:epc:raw:96.x2C76451FD46072000000162E",
+   "bracketed": "(253)95211411234545678",
+   "element_string": "25395211411234545678",
+   "digital_link": "https://id.gs1.org/253/95211411234545678"
+  },
+  {
+   "value": "3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "gdti",
+   "coding": "gdti-174",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gdti:9521141.98765.ABCDefgh012345678",
+   "tag_uri": "urn:epc:tag:gdti-174:3.9521141.98765.ABCDefgh012345678",
+   "binary": "3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "raw_uri": "urn:epc:raw:176.x3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "bracketed": "(253)9521141987650ABCDefgh012345678",
+   "element_string": "2539521141987650ABCDefgh012345678",
+   "digital_link": "https://id.gs1.org/253/9521141987650ABCDefgh012345678"
+  },
+  {
+   "value": "urn:epc:tag:gdti-174:3.9521141.98765.ABCDefgh012345678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "gdti",
+   "coding": "gdti-174",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:gdti:9521141.98765.ABCDefgh012345678",
+   "tag_uri": "urn:epc:tag:gdti-174:3.9521141.98765.ABCDefgh012345678",
+   "binary": "3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "raw_uri": "urn:epc:raw:176.x3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "bracketed": "(253)9521141987650ABCDefgh012345678",
+   "element_string": "2539521141987650ABCDefgh012345678",
+   "digital_link": "https://id.gs1.org/253/9521141987650ABCDefgh012345678"
+  },
+  {
+   "value": "3C76451FD400C0E680003039",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "cpi",
+   "coding": "cpi-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:cpi:9521141.98765.12345",
+   "tag_uri": "urn:epc:tag:cpi-96:3.9521141.98765.12345",
+   "binary": "3C76451FD400C0E680003039",
+   "raw_uri": "urn:epc:raw:96.x3C76451FD400C0E680003039",
+   "bracketed": "(8010)952114198765(8011)12345",
+   "element_string": "8010952114198765\u001d801112345",
+   "digital_link": "https://id.gs1.org/8010/952114198765/8011/12345"
+  },
+  {
+   "value": "urn:epc:tag:cpi-96:3.9521141.98765.12345",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "cpi",
+   "coding": "cpi-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:cpi:9521141.98765.12345",
+   "tag_uri": "urn:epc:tag:cpi-96:3.9521141.98765.12345",
+   "binary": "3C76451FD400C0E680003039",
+   "raw_uri": "urn:epc:raw:96.x3C76451FD400C0E680003039",
+   "bracketed": "(8010)952114198765(8011)12345",
+   "element_string": "8010952114198765\u001d801112345",
+   "digital_link": "https://id.gs1.org/8010/952114198765/8011/12345"
+  },
+  {
+   "value": "3D76451FD75411DEF6B4CC00000003039000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "cpi",
+   "coding": "cpi-var",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:cpi:9521141.5PQ7%2FZ43.12345",
+   "tag_uri": "urn:epc:tag:cpi-var:3.9521141.5PQ7%2FZ43.12345",
+   "binary": "3D76451FD75411DEF6B4CC00000003039000",
+   "raw_uri": "urn:epc:raw:144.x3D76451FD75411DEF6B4CC00000003039000",
+   "bracketed": "(8010)95211415PQ7/Z43(8011)12345",
+   "element_string": "801095211415PQ7/Z43\u001d801112345",
+   "digital_link": "https://id.gs1.org/8010/95211415PQ7%2FZ43/8011/12345"
+  },
+  {
+   "value": "urn:epc:tag:cpi-var:3.9521141.5PQ7%2FZ43.12345",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "cpi",
+   "coding": "cpi-var",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:cpi:9521141.5PQ7%2FZ43.12345",
+   "tag_uri": "urn:epc:tag:cpi-var:3.9521141.5PQ7%2FZ43.12345",
+   "binary": "3D76451FD75411DEF6B4CC00000003039000",
+   "raw_uri": "urn:epc:raw:144.x3D76451FD75411DEF6B4CC00000003039000",
+   "bracketed": "(8010)95211415PQ7/Z43(8011)12345",
+   "element_string": "801095211415PQ7/Z43\u001d801112345",
+   "digital_link": "https://id.gs1.org/8010/95211415PQ7%2FZ43/8011/12345"
+  },
+  {
+   "value": "3F76451FD612640000019907",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgcn",
+   "coding": "sgcn-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgcn:9521141.67890.04711",
+   "tag_uri": "urn:epc:tag:sgcn-96:3.9521141.67890.04711",
+   "binary": "3F76451FD612640000019907",
+   "raw_uri": "urn:epc:raw:96.x3F76451FD612640000019907",
+   "bracketed": "(255)952114167890904711",
+   "element_string": "255952114167890904711",
+   "digital_link": "https://id.gs1.org/255/952114167890904711"
+  },
+  {
+   "value": "urn:epc:tag:sgcn-96:3.9521141.67890.04711",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgcn",
+   "coding": "sgcn-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgcn:9521141.67890.04711",
+   "tag_uri": "urn:epc:tag:sgcn-96:3.9521141.67890.04711",
+   "binary": "3F76451FD612640000019907",
+   "raw_uri": "urn:epc:raw:96.x3F76451FD612640000019907",
+   "bracketed": "(255)952114167890904711",
+   "element_string": "255952114167890904711",
+   "digital_link": "https://id.gs1.org/255/952114167890904711"
+  },
+  {
+   "value": "3500E86F8000A9E000000586",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "gid",
+   "coding": "gid-96",
+   "pure_identity": "urn:epc:id:gid:952056.2718.1414",
+   "tag_uri": "urn:epc:tag:gid-96:952056.2718.1414",
+   "binary": "3500E86F8000A9E000000586",
+   "raw_uri": "urn:epc:raw:96.x3500E86F8000A9E000000586"
+  },
+  {
+   "value": "urn:epc:tag:gid-96:952056.2718.1414",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "gid",
+   "coding": "gid-96",
+   "pure_identity": "urn:epc:id:gid:952056.2718.1414",
+   "tag_uri": "urn:epc:tag:gid-96:952056.2718.1414",
+   "binary": "3500E86F8000A9E000000586",
+   "raw_uri": "urn:epc:raw:96.x3500E86F8000A9E000000586"
+  },
+  {
+   "value": "2F320434147455900000162E",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "usdod",
+   "coding": "usdod-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:usdod:CAGEY.5678",
+   "tag_uri": "urn:epc:tag:usdod-96:3.CAGEY.5678",
+   "binary": "2F320434147455900000162E",
+   "raw_uri": "urn:epc:raw:96.x2F320434147455900000162E"
+  },
+  {
+   "value": "urn:epc:tag:usdod-96:3.CAGEY.5678",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "usdod",
+   "coding": "usdod-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:usdod:CAGEY.5678",
+   "tag_uri": "urn:epc:tag:usdod-96:3.CAGEY.5678",
+   "binary": "2F320434147455900000162E",
+   "raw_uri": "urn:epc:raw:96.x2F320434147455900000162E"
+  },
+  {
+   "value": "3B0E0CF5E76C9047759AD00373DC7602E7200",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "adi",
+   "coding": "adi-var",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:adi:35962.PQ7VZ4.M37GXB92",
+   "tag_uri": "urn:epc:tag:adi-var:3.35962.PQ7VZ4.M37GXB92",
+   "binary": "3B0E0CF5E76C9047759AD00373DC7602E7200000",
+   "raw_uri": "urn:epc:raw:160.x3B0E0CF5E76C9047759AD00373DC7602E7200000"
+  },
+  {
+   "value": "urn:epc:tag:adi-var:3.35962.PQ7VZ4.M37GXB92",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "adi",
+   "coding": "adi-var",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:adi:35962.PQ7VZ4.M37GXB92",
+   "tag_uri": "urn:epc:tag:adi-var:3.35962.PQ7VZ4.M37GXB92",
+   "binary": "3B0E0CF5E76C9047759AD00373DC7602E7200000",
+   "raw_uri": "urn:epc:raw:160.x3B0E0CF5E76C9047759AD00373DC7602E7200000"
+  },
+  {
+   "value": "4076451FD40C0E40820000000F54",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "itip",
+   "coding": "itip-110",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:itip:9521141.012345.01.02.981",
+   "tag_uri": "urn:epc:tag:itip-110:3.9521141.012345.01.02.981",
+   "binary": "4076451FD40C0E40820000000F54",
+   "raw_uri": "urn:epc:raw:112.x4076451FD40C0E40820000000F54",
+   "bracketed": "(8006)095211411234540102(21)981",
+   "element_string": "8006095211411234540102\u001d21981",
+   "digital_link": "https://id.gs1.org/8006/095211411234540102/21/981"
+  },
+  {
+   "value": "urn:epc:tag:itip-110:3.9521141.012345.01.02.981",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "itip",
+   "coding": "itip-110",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:itip:9521141.012345.01.02.981",
+   "tag_uri": "urn:epc:tag:itip-110:3.9521141.012345.01.02.981",
+   "binary": "4076451FD40C0E40820000000F54",
+   "raw_uri": "urn:epc:raw:112.x4076451FD40C0E40820000000F54",
+   "bracketed": "(8006)095211411234540102(21)981",
+   "element_string": "8006095211411234540102\u001d21981",
+   "digital_link": "https://id.gs1.org/8006/095211411234540102/21/981"
+  },
+  {
+   "value": "4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "itip",
+   "coding": "itip-212",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:itip:9521141.012345.01.02.mw133",
+   "tag_uri": "urn:epc:tag:itip-212:3.9521141.012345.01.02.mw133",
+   "binary": "4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:224.x4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "bracketed": "(8006)095211411234540102(21)mw133",
+   "element_string": "8006095211411234540102\u001d21mw133",
+   "digital_link": "https://id.gs1.org/8006/095211411234540102/21/mw133"
+  },
+  {
+   "value": "urn:epc:tag:itip-212:3.9521141.012345.01.02.mw133",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "itip",
+   "coding": "itip-212",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:itip:9521141.012345.01.02.mw133",
+   "tag_uri": "urn:epc:tag:itip-212:3.9521141.012345.01.02.mw133",
+   "binary": "4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "raw_uri": "urn:epc:raw:224.x4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "bracketed": "(8006)095211411234540102(21)mw133",
+   "element_string": "8006095211411234540102\u001d21mw133",
+   "digital_link": "https://id.gs1.org/8006/095211411234540102/21/mw133"
+  },
+  {
+   "value": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgtin",
+   "pure_identity": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "bracketed": "(01)09521141123454(21)32a/b",
+   "element_string": "01095211411234542132a/b",
+   "digital_link": "https://id.gs1.org/01/09521141123454/21/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:sscc:9521141.1234567890",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sscc",
+   "pure_identity": "urn:epc:id:sscc:9521141.1234567890",
+   "bracketed": "(00)195211412345678900",
+   "element_string": "00195211412345678900",
+   "digital_link": "https://id.gs1.org/00/195211412345678900"
+  },
+  {
+   "value": "urn:epc:id:sgln:9521141.12345.0",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgln",
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.0",
+   "bracketed": "(414)9521141123454",
+   "element_string": "4149521141123454",
+   "digital_link": "https://id.gs1.org/414/9521141123454"
+  },
+  {
+   "value": "urn:epc:id:sgln:9521141.12345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgln",
+   "pure_identity": "urn:epc:id:sgln:9521141.12345.32a%2Fb",
+   "bracketed": "(414)9521141123454(254)32a/b",
+   "element_string": "414952114112345425432a/b",
+   "digital_link": "https://id.gs1.org/414/9521141123454/254/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:grai:9521141.12345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "grai",
+   "pure_identity": "urn:epc:id:grai:9521141.12345.32a%2Fb",
+   "bracketed": "(8003)0952114112345432a/b",
+   "element_string": "80030952114112345432a/b",
+   "digital_link": "https://id.gs1.org/8003/0952114112345432a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:giai:9521141.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "giai",
+   "pure_identity": "urn:epc:id:giai:9521141.32a%2Fb",
+   "bracketed": "(8004)952114132a/b",
+   "element_string": "8004952114132a/b",
+   "digital_link": "https://id.gs1.org/8004/952114132a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:gsrn:9521141.1234567890",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "gsrn",
+   "pure_identity": "urn:epc:id:gsrn:9521141.1234567890",
+   "bracketed": "(8018)952114112345678906",
+   "element_string": "8018952114112345678906",
+   "digital_link": "https://id.gs1.org/8018/952114112345678906"
+  },
+  {
+   "value": "urn:epc:id:gsrnp:9521141.1234567890",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "gsrnp",
+   "pure_identity": "urn:epc:id:gsrnp:9521141.1234567890",
+   "bracketed": "(8017)952114112345678906",
+   "element_string": "8017952114112345678906",
+   "digital_link": "https://id.gs1.org/8017/952114112345678906"
+  },
+  {
+   "value": "urn:epc:id:gdti:9521141.12345.006847",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "gdti",
+   "pure_identity": "urn:epc:id:gdti:9521141.12345.006847",
+   "bracketed": "(253)9521141123454006847",
+   "element_string": "2539521141123454006847",
+   "digital_link": "https://id.gs1.org/253/9521141123454006847"
+  },
+  {
+   "value": "urn:epc:id:cpi:9521141.5PQ7%2FZ43.12345",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "cpi",
+   "pure_identity": "urn:epc:id:cpi:9521141.5PQ7%2FZ43.12345",
+   "bracketed": "(8010)95211415PQ7/Z43(8011)12345",
+   "element_string": "801095211415PQ7/Z43\u001d801112345",
+   "digital_link": "https://id.gs1.org/8010/95211415PQ7%2FZ43/8011/12345"
+  },
+  {
+   "value": "urn:epc:id:sgcn:9521141.67890.04711",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgcn",
+   "pure_identity": "urn:epc:id:sgcn:9521141.67890.04711",
+   "bracketed": "(255)952114167890904711",
+   "element_string": "255952114167890904711",
+   "digital_link": "https://id.gs1.org/255/952114167890904711"
+  },
+  {
+   "value": "urn:epc:id:ginc:9521141.xyz47%2F11",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "ginc",
+   "pure_identity": "urn:epc:id:ginc:9521141.xyz47%2F11",
+   "bracketed": "(401)9521141xyz47/11",
+   "element_string": "4019521141xyz47/11",
+   "digital_link": "https://id.gs1.org/401/9521141xyz47%2F11"
+  },
+  {
+   "value": "urn:epc:id:gsin:9521141.123456789",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "gsin",
+   "pure_identity": "urn:epc:id:gsin:9521141.123456789",
+   "bracketed": "(402)95211411234567892",
+   "element_string": "40295211411234567892",
+   "digital_link": "https://id.gs1.org/402/95211411234567892"
+  },
+  {
+   "value": "urn:epc:id:itip:9521141.012345.04.04.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "itip",
+   "pure_identity": "urn:epc:id:itip:9521141.012345.04.04.32a%2Fb",
+   "bracketed": "(8006)095211411234540404(21)32a/b",
+   "element_string": "8006095211411234540404\u001d2132a/b",
+   "digital_link": "https://id.gs1.org/8006/095211411234540404/21/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:upui:9521141.089456.51qIgY)%3C%26Jp3*j7'SDB",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "upui",
+   "pure_identity": "urn:epc:id:upui:9521141.089456.51qIgY)%3C%26Jp3*j7'SDB",
+   "bracketed": "(01)09521141894569(235)51qIgY)<&Jp3*j7'SDB",
+   "element_string": "010952114189456923551qIgY)<&Jp3*j7'SDB",
+   "digital_link": "https://id.gs1.org/01/09521141894569/235/51qIgY%29%3C%26Jp3%2Aj7%27SDB"
+  },
+  {
+   "value": "urn:epc:id:pgln:9521141.89012",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "pgln",
+   "pure_identity": "urn:epc:id:pgln:9521141.89012",
+   "bracketed": "(417)9521141890127",
+   "element_string": "4179521141890127",
+   "digital_link": "https://id.gs1.org/417/9521141890127"
+  },
+  {
+   "value": "urn:epc:class:lgtin:9521141.712345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "class_uri",
+   "scheme": "lgtin",
+   "pure_identity": "urn:epc:class:lgtin:9521141.712345.32a%2Fb",
+   "bracketed": "(01)79521141123453(10)32a/b",
+   "element_string": "01795211411234531032a/b",
+   "digital_link": "https://id.gs1.org/01/79521141123453/10/32a%2Fb"
+  },
+  {
+   "value": "urn:epc:id:sgtin:952656789012.0.4711",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgtin",
+   "pure_identity": "urn:epc:id:sgtin:952656789012.0.4711",
+   "bracketed": "(01)09526567890126(21)4711",
+   "element_string": "0109526567890126214711",
+   "digital_link": "https://id.gs1.org/01/09526567890126/21/4711"
+  },
+  {
+   "value": "urn:epc:id:sgtin:00000950.01093.1",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgtin",
+   "pure_identity": "urn:epc:id:sgtin:00000950.01093.1",
+   "bracketed": "(01)00000095010939(21)1",
+   "element_string": "0100000095010939211",
+   "digital_link": "https://id.gs1.org/01/00000095010939/21/1"
+  },
+  {
+   "value": "urn:epc:id:usdod:2S194.12345678901",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "usdod",
+   "pure_identity": "urn:epc:id:usdod:2S194.12345678901"
+  },
+  {
+   "value": "urn:epc:id:adi:2S194..12345678901",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "adi",
+   "pure_identity": "urn:epc:id:adi:2S194..12345678901"
+  },
+  {
+   "value": "urn:epc:id:adi:W81X9C.3KL984PX1.2WMA52",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "adi",
+   "pure_identity": "urn:epc:id:adi:W81X9C.3KL984PX1.2WMA52"
+  },
+  {
+   "value": "urn:epc:id:adi:2S194..%23A1",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "adi",
+   "pure_identity": "urn:epc:id:adi:2S194..%23A1"
+  },
+  {
+   "value": "urn:epc:id:bic:CSQU3054383",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "bic",
+   "pure_identity": "urn:epc:id:bic:CSQU3054383"
+  },
+  {
+   "value": "urn:epc:id:imovn:9176187",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "imovn",
+   "pure_identity": "urn:epc:id:imovn:9176187"
+  },
+  {
+   "value": "urn:epc:id:gid:952056.2718.1414",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "gid",
+   "pure_identity": "urn:epc:id:gid:952056.2718.1414"
+  },
+  {
+   "value": "urn:epc:id:sgtin:9521141.012345.32a%2fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgtin",
+   "pure_identity": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "bracketed": "(01)09521141123454(21)32a/b",
+   "element_string": "01095211411234542132a/b",
+   "digital_link": "https://id.gs1.org/01/09521141123454/21/32a%2Fb"
+  },
+  {
+   "value": "3066c4409047e140075bcd15",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3066C4409047E140075BCD15",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "3066C4409047E140075BCD150000",
+   "valid": true,
+   "problems": [],
+   "form": "binary",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD150000",
+   "raw_uri": "urn:epc:raw:112.x3066C4409047E140075BCD150000",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "urn:epc:raw:[att=x01][umi=1][xpc=x0004]:96.x3066C4409047E140075BCD15",
+   "valid": true,
+   "problems": [],
+   "form": "raw_uri",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:[att=x01][umi=1][xpc=x0004]:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:[att=x01][umi=1][xpc=x0004]:96.x3066C4409047E140075BCD15",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "urn:epc:raw:96.15000804540011311113766460693",
+   "valid": true,
+   "problems": [],
+   "form": "raw_uri",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:098222.4397917.119244086549",
+   "tag_uri": "urn:epc:tag:sgtin-96:3.098222.4397917.119244086549",
+   "binary": "30785FEB90C6D75BC3805D15",
+   "raw_uri": "urn:epc:raw:96.x30785FEB90C6D75BC3805D15",
+   "bracketed": "(01)40982223979173(21)119244086549",
+   "element_string": "014098222397917321119244086549",
+   "digital_link": "https://id.gs1.org/01/40982223979173/21/119244086549"
+  },
+  {
+   "value": "urn:epc:tag:[att=x01][umi=0]:sgtin-96:3.95060001343.05.123456789",
+   "valid": true,
+   "problems": [],
+   "form": "tag_uri",
+   "scheme": "sgtin",
+   "coding": "sgtin-96",
+   "filter": 3,
+   "pure_identity": "urn:epc:id:sgtin:95060001343.05.123456789",
+   "tag_uri": "urn:epc:tag:[att=x01]:sgtin-96:3.95060001343.05.123456789",
+   "binary": "3066C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:[att=x01]:96.x3066C4409047E140075BCD15",
+   "bracketed": "(01)09506000134352(21)123456789",
+   "element_string": "010950600013435221123456789",
+   "digital_link": "https://id.gs1.org/01/09506000134352/21/123456789"
+  },
+  {
+   "value": "urn:epc:raw:[att=x01][xpc=x0004]:96.x0123456890ABCDEF01234567",
+   "valid": false,
+   "problems": [
+    "header"
+   ],
+   "form": "raw_uri",
+   "binary": "0123456890ABCDEF01234567",
+   "raw_uri": "urn:epc:raw:[att=x01][xpc=x0004]:96.x0123456890ABCDEF01234567"
+  },
+  {
+   "value": "urn:epc:raw:[umi=1][xpc=x0004]:64.x31.x0123456890ABCDEF",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ],
+   "form": "raw_uri",
+   "binary": "0123456890ABCDEF",
+   "raw_uri": "urn:epc:raw:[umi=1][xpc=x0004]:64.x31.x0123456890ABCDEF"
+  },
+  {
+   "value": "urn:epc:tag:[umi=1][att=x01]:sgtin-96:3.95060001343.05.1",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-96:3.95060001343.05.0123456789",
+   "valid": false,
+   "problems": [
+    "not_encodable"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-96:3.95060001343.05.274877906944",
+   "valid": false,
+   "problems": [
+    "not_encodable"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-96:8.95060001343.05.1",
+   "valid": false,
+   "problems": [
+    "filter"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-198:3.95060001343.05.32a/b",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "urn:epc:tag:sgtin-64:3.95060001343.05.1",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ],
+   "form": "tag_uri"
+  },
+  {
+   "value": "3766C4409047E140075BCD15",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "form": "binary",
+   "binary": "3766C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3766C4409047E140075BCD15"
+  },
+  {
+   "value": "3076C4409047E140075BCD15",
+   "valid": false,
+   "problems": [
+    "partition"
+   ],
+   "form": "binary",
+   "binary": "3076C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3076C4409047E140075BCD15"
+  },
+  {
+   "value": "3106C4409047E140075BCD15",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "form": "binary",
+   "binary": "3106C4409047E140075BCD15",
+   "raw_uri": "urn:epc:raw:96.x3106C4409047E140075BCD15"
+  },
+  {
+   "value": "E2003412012345678901",
+   "valid": false,
+   "problems": [
+    "header"
+   ],
+   "form": "binary",
+   "binary": "E2003412012345678901",
+   "raw_uri": "urn:epc:raw:80.xE2003412012345678901"
+  },
+  {
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ]
+  },
+  {
+   "value": "hello",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ]
+  },
+  {
+   "value": "urn:epc:pat:sgtin-96:3.95060001343.05.*",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ]
+  },
+  {
+   "value": "urn:epc:id:sgtin:0000095.001093.1",
+   "valid": false,
+   "problems": [
+    "company_prefix"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:sgtin:2000001.012345.1",
+   "valid": false,
+   "problems": [
+    "company_prefix"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:sgtin:95060001343.5.1",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:sgtin:95060001343.05.123456789012345678901",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:sgtin:95060001343.05.a#b",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:sscc:952012.0345678912",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:bic:CSQU3054384",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:imovn:9176188",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:adi:2S194..%23",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:adi:2S194.A%23.1",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:id:usdod:2S1O4.1",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "value": "urn:epc:class:sgtin:9521141.012345.1",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ],
+   "form": "class_uri"
+  },
+  {
+   "value": "urn:epc:id:lgtin:9521141.012345.1",
+   "valid": false,
+   "problems": [
+    "not_epc"
+   ],
+   "form": "pure_identity"
+  },
+  {
+   "params": {
+    "digital_link_stem": "https://example.com/"
+   },
+   "value": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "valid": true,
+   "problems": [],
+   "form": "pure_identity",
+   "scheme": "sgtin",
+   "pure_identity": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "bracketed": "(01)09521141123454(21)32a/b",
+   "element_string": "01095211411234542132a/b",
+   "digital_link": "https://example.com/01/09521141123454/21/32a%2Fb"
+  }
+ ]
+}

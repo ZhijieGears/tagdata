@@ -7,6 +7,8 @@ operations:
   parseGs1: {call: request}
   checkGs1Key: {call: request}
   parseUdi: {call: request}
+  parseEpc: {call: request}
+  encodeEpc: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []

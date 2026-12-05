@@ -104,6 +104,48 @@ func udiInputs() []Input {
 	return out
 }
 
+type epcCase struct {
+	Params       map[string]any `json:"params"`
+	Value        string         `json:"value"`
+	Valid        bool           `json:"valid"`
+	Form         string         `json:"form"`
+	PureIdentity string         `json:"pure_identity"`
+}
+
+func epcCases(file string) []epcCase {
+	b, err := os.ReadFile(root("tests", "cases", file))
+	if err != nil {
+		panic(err)
+	}
+	var f struct {
+		Cases []epcCase `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	return f.Cases
+}
+
+func epcBinaryInputs() []Input {
+	var out []Input
+	for _, c := range epcCases("parse-epc.json") {
+		if c.Value != "" && !strings.HasPrefix(c.Value, "urn:") {
+			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, c.PureIdentity)})
+		}
+	}
+	return out
+}
+
+func epcGS1Inputs() []Input {
+	var out []Input
+	for _, c := range epcCases("encode-epc.json") {
+		if c.Value != "" && !strings.HasPrefix(c.Value, "urn:") && c.Params["coding"] == nil {
+			out = append(out, Input{Value: c.Value, Params: c.Params, Want: ifValid(c.Valid, c.PureIdentity)})
+		}
+	}
+	return out
+}
+
 func ifValid(valid bool, s string) string {
 	if valid {
 		return s

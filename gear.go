@@ -89,6 +89,35 @@ func (g *Gear) ParseUdi(_ context.Context, req *gen.ParseUdiRequest) (*gen.Parse
 	return &gen.ParseUdiOK{Results: out}, nil
 }
 
+func (g *Gear) ParseEpc(_ context.Context, req *gen.ParseEpcRequest) (*gen.ParseEpcOK, error) {
+	if g.gs1 == nil {
+		return nil, g.gs1Missing
+	}
+	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
+	today := g.now()
+	out := make([]gen.EpcResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.ParseEPC(g.gs1, v, stem, today)
+	}
+	return &gen.ParseEpcOK{Results: out}, nil
+}
+
+func (g *Gear) EncodeEpc(_ context.Context, req *gen.EncodeEpcRequest) (*gen.EncodeEpcOK, error) {
+	if g.gs1 == nil {
+		return nil, g.gs1Missing
+	}
+	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
+	today := g.now()
+	coding := string(req.Coding.Or(""))
+	filter := req.Filter.Or(0)
+	cp := req.CompanyPrefixLength.Or(0)
+	out := make([]gen.EpcResult, len(req.Values))
+	for i, v := range req.Values {
+		out[i] = ops.EncodeEPC(g.gs1, v, coding, filter, cp, stem, today)
+	}
+	return &gen.EncodeEpcOK{Results: out}, nil
+}
+
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	p := gearkit.ProblemFor(ctx, err)
 	return &gen.ProblemStatusCode{StatusCode: p.Status, Response: gen.Problem{

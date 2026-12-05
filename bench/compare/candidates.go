@@ -1,6 +1,7 @@
 package compare
 
 import (
+	"encoding/hex"
 	"fmt"
 	"slices"
 	"strings"
@@ -10,6 +11,8 @@ import (
 	solatyolo "github.com/SolaTyolo/go-gs1"
 	adippel "github.com/adippel/gs1engine-go"
 	galenzo "github.com/galenzo17/gs1-go"
+	intelepc "github.com/intel/rsp-sw-toolkit-im-suite-tagcode/epc"
+	"github.com/iomz/gosstrak/tdt"
 
 	"github.com/ZhijieGears/tagdata/gen"
 	"github.com/ZhijieGears/tagdata/ops"
@@ -188,6 +191,14 @@ var Parts = []Part{
 		{Own, ownParse(true), "own"},
 		{"GS1 Barcode Syntax Engine", engineParse(true), "gs1engine"},
 	}},
+	{"EPC 二进制", epcBinaryInputs, []Candidate{
+		{Own, ownEPC, "own"},
+		{"intel/rsp-sw-toolkit-im-suite-tagcode", byValue(intelEPC), "tagcode"},
+		{"iomz/gosstrak", byValue(gosstrakEPC), "gosstrak"},
+	}},
+	{"EPC 与 GS1 数据", epcGS1Inputs, []Candidate{
+		{Own, ownGS1EPC, "own"},
+	}},
 	{"UDI", udiInputs, []Candidate{
 		{Own, ownUDI, "own"},
 	}},
@@ -220,6 +231,48 @@ func ownUDI(in Input) func() string {
 			Expiry: date(r.Expiry), ExpiryMonth: r.ExpiryMonth.Value, Manufactured: date(r.Manufactured), Donation: r.Donation.Value,
 		})
 	}
+}
+
+func ownEPC(in Input) func() string {
+	d := dictionary()
+	return func() string {
+		r := ops.ParseEPC(d, in.Value, ops.CanonicalStem, today)
+		return ifValid(r.Valid, r.PureIdentity.Value)
+	}
+}
+
+func ownGS1EPC(in Input) func() string {
+	d := dictionary()
+	cp, _ := in.Params["company_prefix_length"].(float64)
+	return func() string {
+		r := ops.EncodeEPC(d, in.Value, "", 0, int(cp), ops.CanonicalStem, today)
+		return ifValid(r.Valid, r.PureIdentity.Value)
+	}
+}
+
+// intel/rsp-sw-toolkit-im-suite-tagcode v1.2.1 decodes only SGTIN-96 and SGTIN-198.
+func intelEPC(v string) string {
+	uri, err := intelepc.SGTINToPureURI(v)
+	if err != nil {
+		return invalid
+	}
+	return uri
+}
+
+// iomz/gosstrak v0.0.0-20260819013107-ac7b683c7c9f: its tdt package decodes SGTIN-96, SSCC-96, GRAI-96 and GIAI-96;
+// PC bits 3000 say the bank holds an EPC (toggle bit zero, TDS 2.3 15.2).
+var gosstrak = tdt.NewCore()
+
+func gosstrakEPC(v string) string {
+	b, err := hex.DecodeString(v)
+	if err != nil {
+		return invalid
+	}
+	uri, err := gosstrak.Translate([]byte{0x30, 0x00}, b)
+	if err != nil || uri == "" {
+		return invalid
+	}
+	return uri
 }
 
 func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }

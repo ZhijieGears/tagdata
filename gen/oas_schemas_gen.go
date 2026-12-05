@@ -168,6 +168,503 @@ func (s *CheckGs1KeyRequestKey) UnmarshalText(data []byte) error {
 	}
 }
 
+type EncodeEpcOK struct {
+	Results []EpcResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *EncodeEpcOK) GetResults() []EpcResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *EncodeEpcOK) SetResults(val []EpcResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/EncodeEpcRequest
+type EncodeEpcRequest struct {
+	Values []string `json:"values"`
+	// The binary coding scheme to write; without it only the pure identity URI and GS1 data are given.
+	Coding OptEncodeEpcRequestCoding `json:"coding"`
+	// The filter value (TDS 10); at most 7, usdod-96 15, adi-var 63; gid-96 has none.
+	Filter OptInt `json:"filter"`
+	// Digits of the GS1 Company Prefix of the keys in GS1 AI data (a 4 or 5 digit prefix counts as 6, TDS
+	// 7.1).
+	CompanyPrefixLength OptInt `json:"company_prefix_length"`
+	// Scheme, domain and optional path before the AIs of the Digital Link URIs written in results.
+	DigitalLinkStem OptString `json:"digital_link_stem"`
+}
+
+// GetValues returns the value of Values.
+func (s *EncodeEpcRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetCoding returns the value of Coding.
+func (s *EncodeEpcRequest) GetCoding() OptEncodeEpcRequestCoding {
+	return s.Coding
+}
+
+// GetFilter returns the value of Filter.
+func (s *EncodeEpcRequest) GetFilter() OptInt {
+	return s.Filter
+}
+
+// GetCompanyPrefixLength returns the value of CompanyPrefixLength.
+func (s *EncodeEpcRequest) GetCompanyPrefixLength() OptInt {
+	return s.CompanyPrefixLength
+}
+
+// GetDigitalLinkStem returns the value of DigitalLinkStem.
+func (s *EncodeEpcRequest) GetDigitalLinkStem() OptString {
+	return s.DigitalLinkStem
+}
+
+// SetValues sets the value of Values.
+func (s *EncodeEpcRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetCoding sets the value of Coding.
+func (s *EncodeEpcRequest) SetCoding(val OptEncodeEpcRequestCoding) {
+	s.Coding = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *EncodeEpcRequest) SetFilter(val OptInt) {
+	s.Filter = val
+}
+
+// SetCompanyPrefixLength sets the value of CompanyPrefixLength.
+func (s *EncodeEpcRequest) SetCompanyPrefixLength(val OptInt) {
+	s.CompanyPrefixLength = val
+}
+
+// SetDigitalLinkStem sets the value of DigitalLinkStem.
+func (s *EncodeEpcRequest) SetDigitalLinkStem(val OptString) {
+	s.DigitalLinkStem = val
+}
+
+// The binary coding scheme to write; without it only the pure identity URI and GS1 data are given.
+type EncodeEpcRequestCoding string
+
+const (
+	EncodeEpcRequestCodingSgtin96  EncodeEpcRequestCoding = "sgtin-96"
+	EncodeEpcRequestCodingSgtin198 EncodeEpcRequestCoding = "sgtin-198"
+	EncodeEpcRequestCodingSscc96   EncodeEpcRequestCoding = "sscc-96"
+	EncodeEpcRequestCodingSgln96   EncodeEpcRequestCoding = "sgln-96"
+	EncodeEpcRequestCodingSgln195  EncodeEpcRequestCoding = "sgln-195"
+	EncodeEpcRequestCodingGrai96   EncodeEpcRequestCoding = "grai-96"
+	EncodeEpcRequestCodingGrai170  EncodeEpcRequestCoding = "grai-170"
+	EncodeEpcRequestCodingGiai96   EncodeEpcRequestCoding = "giai-96"
+	EncodeEpcRequestCodingGiai202  EncodeEpcRequestCoding = "giai-202"
+	EncodeEpcRequestCodingGsrn96   EncodeEpcRequestCoding = "gsrn-96"
+	EncodeEpcRequestCodingGsrnp96  EncodeEpcRequestCoding = "gsrnp-96"
+	EncodeEpcRequestCodingGdti96   EncodeEpcRequestCoding = "gdti-96"
+	EncodeEpcRequestCodingGdti113  EncodeEpcRequestCoding = "gdti-113"
+	EncodeEpcRequestCodingGdti174  EncodeEpcRequestCoding = "gdti-174"
+	EncodeEpcRequestCodingCpi96    EncodeEpcRequestCoding = "cpi-96"
+	EncodeEpcRequestCodingCpiVar   EncodeEpcRequestCoding = "cpi-var"
+	EncodeEpcRequestCodingSgcn96   EncodeEpcRequestCoding = "sgcn-96"
+	EncodeEpcRequestCodingItip110  EncodeEpcRequestCoding = "itip-110"
+	EncodeEpcRequestCodingItip212  EncodeEpcRequestCoding = "itip-212"
+	EncodeEpcRequestCodingGid96    EncodeEpcRequestCoding = "gid-96"
+	EncodeEpcRequestCodingUsdod96  EncodeEpcRequestCoding = "usdod-96"
+	EncodeEpcRequestCodingAdiVar   EncodeEpcRequestCoding = "adi-var"
+)
+
+// AllValues returns all EncodeEpcRequestCoding values.
+func (EncodeEpcRequestCoding) AllValues() []EncodeEpcRequestCoding {
+	return []EncodeEpcRequestCoding{
+		EncodeEpcRequestCodingSgtin96,
+		EncodeEpcRequestCodingSgtin198,
+		EncodeEpcRequestCodingSscc96,
+		EncodeEpcRequestCodingSgln96,
+		EncodeEpcRequestCodingSgln195,
+		EncodeEpcRequestCodingGrai96,
+		EncodeEpcRequestCodingGrai170,
+		EncodeEpcRequestCodingGiai96,
+		EncodeEpcRequestCodingGiai202,
+		EncodeEpcRequestCodingGsrn96,
+		EncodeEpcRequestCodingGsrnp96,
+		EncodeEpcRequestCodingGdti96,
+		EncodeEpcRequestCodingGdti113,
+		EncodeEpcRequestCodingGdti174,
+		EncodeEpcRequestCodingCpi96,
+		EncodeEpcRequestCodingCpiVar,
+		EncodeEpcRequestCodingSgcn96,
+		EncodeEpcRequestCodingItip110,
+		EncodeEpcRequestCodingItip212,
+		EncodeEpcRequestCodingGid96,
+		EncodeEpcRequestCodingUsdod96,
+		EncodeEpcRequestCodingAdiVar,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EncodeEpcRequestCoding) MarshalText() ([]byte, error) {
+	switch s {
+	case EncodeEpcRequestCodingSgtin96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgtin198:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSscc96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgln96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgln195:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGrai96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGrai170:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGiai96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGiai202:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrn96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrnp96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGdti96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGdti113:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGdti174:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingCpi96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingCpiVar:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgcn96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingItip110:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingItip212:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGid96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingUsdod96:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingAdiVar:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EncodeEpcRequestCoding) UnmarshalText(data []byte) error {
+	switch EncodeEpcRequestCoding(data) {
+	case EncodeEpcRequestCodingSgtin96:
+		*s = EncodeEpcRequestCodingSgtin96
+		return nil
+	case EncodeEpcRequestCodingSgtin198:
+		*s = EncodeEpcRequestCodingSgtin198
+		return nil
+	case EncodeEpcRequestCodingSscc96:
+		*s = EncodeEpcRequestCodingSscc96
+		return nil
+	case EncodeEpcRequestCodingSgln96:
+		*s = EncodeEpcRequestCodingSgln96
+		return nil
+	case EncodeEpcRequestCodingSgln195:
+		*s = EncodeEpcRequestCodingSgln195
+		return nil
+	case EncodeEpcRequestCodingGrai96:
+		*s = EncodeEpcRequestCodingGrai96
+		return nil
+	case EncodeEpcRequestCodingGrai170:
+		*s = EncodeEpcRequestCodingGrai170
+		return nil
+	case EncodeEpcRequestCodingGiai96:
+		*s = EncodeEpcRequestCodingGiai96
+		return nil
+	case EncodeEpcRequestCodingGiai202:
+		*s = EncodeEpcRequestCodingGiai202
+		return nil
+	case EncodeEpcRequestCodingGsrn96:
+		*s = EncodeEpcRequestCodingGsrn96
+		return nil
+	case EncodeEpcRequestCodingGsrnp96:
+		*s = EncodeEpcRequestCodingGsrnp96
+		return nil
+	case EncodeEpcRequestCodingGdti96:
+		*s = EncodeEpcRequestCodingGdti96
+		return nil
+	case EncodeEpcRequestCodingGdti113:
+		*s = EncodeEpcRequestCodingGdti113
+		return nil
+	case EncodeEpcRequestCodingGdti174:
+		*s = EncodeEpcRequestCodingGdti174
+		return nil
+	case EncodeEpcRequestCodingCpi96:
+		*s = EncodeEpcRequestCodingCpi96
+		return nil
+	case EncodeEpcRequestCodingCpiVar:
+		*s = EncodeEpcRequestCodingCpiVar
+		return nil
+	case EncodeEpcRequestCodingSgcn96:
+		*s = EncodeEpcRequestCodingSgcn96
+		return nil
+	case EncodeEpcRequestCodingItip110:
+		*s = EncodeEpcRequestCodingItip110
+		return nil
+	case EncodeEpcRequestCodingItip212:
+		*s = EncodeEpcRequestCodingItip212
+		return nil
+	case EncodeEpcRequestCodingGid96:
+		*s = EncodeEpcRequestCodingGid96
+		return nil
+	case EncodeEpcRequestCodingUsdod96:
+		*s = EncodeEpcRequestCodingUsdod96
+		return nil
+	case EncodeEpcRequestCodingAdiVar:
+		*s = EncodeEpcRequestCodingAdiVar
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Ref: #/components/schemas/EpcResult
+type EpcResult struct {
+	Value    string         `json:"value"`
+	Valid    bool           `json:"valid"`
+	Problems []ValueProblem `json:"problems"`
+	// How the value was written; absent when it could not be told.
+	Form OptEpcResultForm `json:"form"`
+	// The EPC scheme: sgtin, sscc, ..., lgtin for the class URI.
+	Scheme OptString `json:"scheme"`
+	// The binary coding scheme: sgtin-96, ...
+	Coding OptString `json:"coding"`
+	Filter OptInt    `json:"filter"`
+	// Urn:epc:id:... (urn:epc:class:lgtin:... for a class).
+	PureIdentity OptString `json:"pure_identity"`
+	// Urn:epc:tag:..., with the non-zero control fields read.
+	TagURI OptString `json:"tag_uri"`
+	// The EPC memory bank from bit 20h in uppercase hexadecimal, zero bits added to a whole number of
+	// 16-bit words (TDS 15.1.1); also given when the bits read are not a valid EPC.
+	Binary OptString `json:"binary"`
+	// The EPC Raw URI of the bits (TDS 15.2.1), also when they are not a valid EPC.
+	RawURI OptString `json:"raw_uri"`
+	// The GS1 AI data of an EPC of a GS1 key: (01)09506000134352(21)6789.
+	Bracketed     OptString `json:"bracketed"`
+	ElementString OptString `json:"element_string"`
+	DigitalLink   OptString `json:"digital_link"`
+}
+
+// GetValue returns the value of Value.
+func (s *EpcResult) GetValue() string {
+	return s.Value
+}
+
+// GetValid returns the value of Valid.
+func (s *EpcResult) GetValid() bool {
+	return s.Valid
+}
+
+// GetProblems returns the value of Problems.
+func (s *EpcResult) GetProblems() []ValueProblem {
+	return s.Problems
+}
+
+// GetForm returns the value of Form.
+func (s *EpcResult) GetForm() OptEpcResultForm {
+	return s.Form
+}
+
+// GetScheme returns the value of Scheme.
+func (s *EpcResult) GetScheme() OptString {
+	return s.Scheme
+}
+
+// GetCoding returns the value of Coding.
+func (s *EpcResult) GetCoding() OptString {
+	return s.Coding
+}
+
+// GetFilter returns the value of Filter.
+func (s *EpcResult) GetFilter() OptInt {
+	return s.Filter
+}
+
+// GetPureIdentity returns the value of PureIdentity.
+func (s *EpcResult) GetPureIdentity() OptString {
+	return s.PureIdentity
+}
+
+// GetTagURI returns the value of TagURI.
+func (s *EpcResult) GetTagURI() OptString {
+	return s.TagURI
+}
+
+// GetBinary returns the value of Binary.
+func (s *EpcResult) GetBinary() OptString {
+	return s.Binary
+}
+
+// GetRawURI returns the value of RawURI.
+func (s *EpcResult) GetRawURI() OptString {
+	return s.RawURI
+}
+
+// GetBracketed returns the value of Bracketed.
+func (s *EpcResult) GetBracketed() OptString {
+	return s.Bracketed
+}
+
+// GetElementString returns the value of ElementString.
+func (s *EpcResult) GetElementString() OptString {
+	return s.ElementString
+}
+
+// GetDigitalLink returns the value of DigitalLink.
+func (s *EpcResult) GetDigitalLink() OptString {
+	return s.DigitalLink
+}
+
+// SetValue sets the value of Value.
+func (s *EpcResult) SetValue(val string) {
+	s.Value = val
+}
+
+// SetValid sets the value of Valid.
+func (s *EpcResult) SetValid(val bool) {
+	s.Valid = val
+}
+
+// SetProblems sets the value of Problems.
+func (s *EpcResult) SetProblems(val []ValueProblem) {
+	s.Problems = val
+}
+
+// SetForm sets the value of Form.
+func (s *EpcResult) SetForm(val OptEpcResultForm) {
+	s.Form = val
+}
+
+// SetScheme sets the value of Scheme.
+func (s *EpcResult) SetScheme(val OptString) {
+	s.Scheme = val
+}
+
+// SetCoding sets the value of Coding.
+func (s *EpcResult) SetCoding(val OptString) {
+	s.Coding = val
+}
+
+// SetFilter sets the value of Filter.
+func (s *EpcResult) SetFilter(val OptInt) {
+	s.Filter = val
+}
+
+// SetPureIdentity sets the value of PureIdentity.
+func (s *EpcResult) SetPureIdentity(val OptString) {
+	s.PureIdentity = val
+}
+
+// SetTagURI sets the value of TagURI.
+func (s *EpcResult) SetTagURI(val OptString) {
+	s.TagURI = val
+}
+
+// SetBinary sets the value of Binary.
+func (s *EpcResult) SetBinary(val OptString) {
+	s.Binary = val
+}
+
+// SetRawURI sets the value of RawURI.
+func (s *EpcResult) SetRawURI(val OptString) {
+	s.RawURI = val
+}
+
+// SetBracketed sets the value of Bracketed.
+func (s *EpcResult) SetBracketed(val OptString) {
+	s.Bracketed = val
+}
+
+// SetElementString sets the value of ElementString.
+func (s *EpcResult) SetElementString(val OptString) {
+	s.ElementString = val
+}
+
+// SetDigitalLink sets the value of DigitalLink.
+func (s *EpcResult) SetDigitalLink(val OptString) {
+	s.DigitalLink = val
+}
+
+// How the value was written; absent when it could not be told.
+type EpcResultForm string
+
+const (
+	EpcResultFormBinary       EpcResultForm = "binary"
+	EpcResultFormTagURI       EpcResultForm = "tag_uri"
+	EpcResultFormRawURI       EpcResultForm = "raw_uri"
+	EpcResultFormPureIdentity EpcResultForm = "pure_identity"
+	EpcResultFormClassURI     EpcResultForm = "class_uri"
+	EpcResultFormGs1          EpcResultForm = "gs1"
+)
+
+// AllValues returns all EpcResultForm values.
+func (EpcResultForm) AllValues() []EpcResultForm {
+	return []EpcResultForm{
+		EpcResultFormBinary,
+		EpcResultFormTagURI,
+		EpcResultFormRawURI,
+		EpcResultFormPureIdentity,
+		EpcResultFormClassURI,
+		EpcResultFormGs1,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s EpcResultForm) MarshalText() ([]byte, error) {
+	switch s {
+	case EpcResultFormBinary:
+		return []byte(s), nil
+	case EpcResultFormTagURI:
+		return []byte(s), nil
+	case EpcResultFormRawURI:
+		return []byte(s), nil
+	case EpcResultFormPureIdentity:
+		return []byte(s), nil
+	case EpcResultFormClassURI:
+		return []byte(s), nil
+	case EpcResultFormGs1:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *EpcResultForm) UnmarshalText(data []byte) error {
+	switch EpcResultForm(data) {
+	case EpcResultFormBinary:
+		*s = EpcResultFormBinary
+		return nil
+	case EpcResultFormTagURI:
+		*s = EpcResultFormTagURI
+		return nil
+	case EpcResultFormRawURI:
+		*s = EpcResultFormRawURI
+		return nil
+	case EpcResultFormPureIdentity:
+		*s = EpcResultFormPureIdentity
+		return nil
+	case EpcResultFormClassURI:
+		*s = EpcResultFormClassURI
+		return nil
+	case EpcResultFormGs1:
+		*s = EpcResultFormGs1
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
 // Ref: #/components/schemas/Gs1Element
 type Gs1Element struct {
 	Ai string `json:"ai"`
@@ -565,6 +1062,98 @@ func (o OptDate) Or(d time.Time) time.Time {
 	return d
 }
 
+// NewOptEncodeEpcRequestCoding returns new OptEncodeEpcRequestCoding with value set to v.
+func NewOptEncodeEpcRequestCoding(v EncodeEpcRequestCoding) OptEncodeEpcRequestCoding {
+	return OptEncodeEpcRequestCoding{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEncodeEpcRequestCoding is optional EncodeEpcRequestCoding.
+type OptEncodeEpcRequestCoding struct {
+	Value EncodeEpcRequestCoding
+	Set   bool
+}
+
+// IsSet returns true if OptEncodeEpcRequestCoding was set.
+func (o OptEncodeEpcRequestCoding) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEncodeEpcRequestCoding) Reset() {
+	var v EncodeEpcRequestCoding
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEncodeEpcRequestCoding) SetTo(v EncodeEpcRequestCoding) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEncodeEpcRequestCoding) Get() (v EncodeEpcRequestCoding, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEncodeEpcRequestCoding) Or(d EncodeEpcRequestCoding) EncodeEpcRequestCoding {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptEpcResultForm returns new OptEpcResultForm with value set to v.
+func NewOptEpcResultForm(v EpcResultForm) OptEpcResultForm {
+	return OptEpcResultForm{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptEpcResultForm is optional EpcResultForm.
+type OptEpcResultForm struct {
+	Value EpcResultForm
+	Set   bool
+}
+
+// IsSet returns true if OptEpcResultForm was set.
+func (o OptEpcResultForm) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptEpcResultForm) Reset() {
+	var v EpcResultForm
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptEpcResultForm) SetTo(v EpcResultForm) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptEpcResultForm) Get() (v EpcResultForm, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptEpcResultForm) Or(d EpcResultForm) EpcResultForm {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 // NewOptGs1ResultForm returns new OptGs1ResultForm with value set to v.
 func NewOptGs1ResultForm(v Gs1ResultForm) OptGs1ResultForm {
 	return OptGs1ResultForm{
@@ -605,6 +1194,52 @@ func (o OptGs1ResultForm) Get() (v Gs1ResultForm, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptGs1ResultForm) Or(d Gs1ResultForm) Gs1ResultForm {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptInt returns new OptInt with value set to v.
+func NewOptInt(v int) OptInt {
+	return OptInt{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptInt is optional int.
+type OptInt struct {
+	Value int
+	Set   bool
+}
+
+// IsSet returns true if OptInt was set.
+func (o OptInt) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptInt) Reset() {
+	var v int
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptInt) SetTo(v int) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptInt) Get() (v int, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptInt) Or(d int) int {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -701,6 +1336,47 @@ func (o OptUdiResultAgency) Or(d UdiResultAgency) UdiResultAgency {
 		return v
 	}
 	return d
+}
+
+type ParseEpcOK struct {
+	Results []EpcResult `json:"results"`
+}
+
+// GetResults returns the value of Results.
+func (s *ParseEpcOK) GetResults() []EpcResult {
+	return s.Results
+}
+
+// SetResults sets the value of Results.
+func (s *ParseEpcOK) SetResults(val []EpcResult) {
+	s.Results = val
+}
+
+// Ref: #/components/schemas/ParseEpcRequest
+type ParseEpcRequest struct {
+	Values []string `json:"values"`
+	// Scheme, domain and optional path before the AIs of the Digital Link URIs written in results.
+	DigitalLinkStem OptString `json:"digital_link_stem"`
+}
+
+// GetValues returns the value of Values.
+func (s *ParseEpcRequest) GetValues() []string {
+	return s.Values
+}
+
+// GetDigitalLinkStem returns the value of DigitalLinkStem.
+func (s *ParseEpcRequest) GetDigitalLinkStem() OptString {
+	return s.DigitalLinkStem
+}
+
+// SetValues sets the value of Values.
+func (s *ParseEpcRequest) SetValues(val []string) {
+	s.Values = val
+}
+
+// SetDigitalLinkStem sets the value of DigitalLinkStem.
+func (s *ParseEpcRequest) SetDigitalLinkStem(val OptString) {
+	s.DigitalLinkStem = val
 }
 
 type ParseGs1OK struct {

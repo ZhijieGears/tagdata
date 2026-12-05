@@ -24,6 +24,34 @@ func encodeCheckGs1KeyRequest(
 	return nil
 }
 
+func encodeEncodeEpcRequest(
+	req *EncodeEpcRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeParseEpcRequest(
+	req *ParseEpcRequest,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeParseGs1Request(
 	req *ParseGs1Request,
 	r *http.Request,

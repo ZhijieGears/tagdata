@@ -33,6 +33,36 @@ type Invoker interface {
 	//
 	// POST /gs1/key/check
 	CheckGs1Key(ctx context.Context, request *CheckGs1KeyRequest) (*CheckGs1KeyOK, error)
+	// EncodeEpc invokes encodeEpc operation.
+	//
+	// A value is a pure identity EPC URI or an EPC class URI ("urn:epc:"), or GS1 AI data in any form
+	// parseGs1 reads. From GS1 AI data the EPC is that of the first AI that is a key an EPC represents: 01
+	// with 21 sgtin, with 235 upui, with 10 the class lgtin; 00 sscc; 414 sgln (with 254); 8003 grai and
+	// 253 gdti (with their serial); 8004 giai; 8018 gsrn; 8017 gsrnp; 8010 cpi with 8011; 255 sgcn with
+	// its serial; 8006 itip with 21; 401 ginc; 402 gsin; 417 pgln. When a coding scheme is chosen, the EPC
+	// of that scheme is taken. Other AIs are not part of the EPC. Splitting a GS1 key needs the length of
+	// its GS1 Company Prefix (TDS 7): company_prefix_length, except for a GTIN-8, whose EPC company prefix
+	// is always 8 digits (TDS 7.3.2). With a coding scheme the result also has the EPC Tag URI, the binary
+	// encoding and the EPC Raw URI.
+	//
+	// POST /epc/encode
+	EncodeEpc(ctx context.Context, request *EncodeEpcRequest) (*EncodeEpcOK, error)
+	// ParseEpc invokes parseEpc operation.
+	//
+	// EPC Tag Data Standard (TDS) 2.3. A value is read by its start: "urn:epc:tag:" an EPC Tag URI, with
+	// optional control fields ([att=xNN][umi=B][xpc=xNNNN], in this order); "urn:epc:raw:" an EPC Raw URI
+	// (length, optional AFI, payload in hexadecimal or decimal); "urn:epc:id:" a pure identity EPC URI;
+	// "urn:epc:class:" an EPC class URI (lgtin); otherwise hexadecimal digits: the EPC memory bank from
+	// bit 20h, as readers report the EPC (bits after the encoding's length are padding and ignored).
+	// Binary coding schemes are those of TDS before 2.0 (headers 2C to 41): sgtin-96, sgtin-198, sscc-96,
+	// sgln-96, sgln-195, grai-96, grai-170, giai-96, giai-202, gsrn-96, gsrnp-96, gdti-96, gdti-113,
+	// gdti-174, cpi-96, cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96, adi-var. A pure identity
+	// URI may also be one of the schemes without a binary encoding: ginc, gsin, upui, pgln, bic, imovn. An
+	// EPC of a GS1 key is also given as GS1 AI data, checked as parseGs1 checks it. The first problem
+	// found is reported.
+	//
+	// POST /epc/parse
+	ParseEpc(ctx context.Context, request *ParseEpcRequest) (*ParseEpcOK, error)
 	// ParseGs1 invokes parseGs1 operation.
 	//
 	// A value is read by its start: "(" bracketed AI data, "(01)09520123456788(10)ABC", where "\(" is a
@@ -178,6 +208,190 @@ func (c *Client) sendCheckGs1Key(ctx context.Context, request *CheckGs1KeyReques
 
 	stage = "DecodeResponse"
 	result, err := decodeCheckGs1KeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// EncodeEpc invokes encodeEpc operation.
+//
+// A value is a pure identity EPC URI or an EPC class URI ("urn:epc:"), or GS1 AI data in any form
+// parseGs1 reads. From GS1 AI data the EPC is that of the first AI that is a key an EPC represents: 01
+// with 21 sgtin, with 235 upui, with 10 the class lgtin; 00 sscc; 414 sgln (with 254); 8003 grai and
+// 253 gdti (with their serial); 8004 giai; 8018 gsrn; 8017 gsrnp; 8010 cpi with 8011; 255 sgcn with
+// its serial; 8006 itip with 21; 401 ginc; 402 gsin; 417 pgln. When a coding scheme is chosen, the EPC
+// of that scheme is taken. Other AIs are not part of the EPC. Splitting a GS1 key needs the length of
+// its GS1 Company Prefix (TDS 7): company_prefix_length, except for a GTIN-8, whose EPC company prefix
+// is always 8 digits (TDS 7.3.2). With a coding scheme the result also has the EPC Tag URI, the binary
+// encoding and the EPC Raw URI.
+//
+// POST /epc/encode
+func (c *Client) EncodeEpc(ctx context.Context, request *EncodeEpcRequest) (*EncodeEpcOK, error) {
+	res, err := c.sendEncodeEpc(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendEncodeEpc(ctx context.Context, request *EncodeEpcRequest) (res *EncodeEpcOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("encodeEpc"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/epc/encode"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, EncodeEpcOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/epc/encode"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeEncodeEpcRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeEncodeEpcResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseEpc invokes parseEpc operation.
+//
+// EPC Tag Data Standard (TDS) 2.3. A value is read by its start: "urn:epc:tag:" an EPC Tag URI, with
+// optional control fields ([att=xNN][umi=B][xpc=xNNNN], in this order); "urn:epc:raw:" an EPC Raw URI
+// (length, optional AFI, payload in hexadecimal or decimal); "urn:epc:id:" a pure identity EPC URI;
+// "urn:epc:class:" an EPC class URI (lgtin); otherwise hexadecimal digits: the EPC memory bank from
+// bit 20h, as readers report the EPC (bits after the encoding's length are padding and ignored).
+// Binary coding schemes are those of TDS before 2.0 (headers 2C to 41): sgtin-96, sgtin-198, sscc-96,
+// sgln-96, sgln-195, grai-96, grai-170, giai-96, giai-202, gsrn-96, gsrnp-96, gdti-96, gdti-113,
+// gdti-174, cpi-96, cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96, adi-var. A pure identity
+// URI may also be one of the schemes without a binary encoding: ginc, gsin, upui, pgln, bic, imovn. An
+// EPC of a GS1 key is also given as GS1 AI data, checked as parseGs1 checks it. The first problem
+// found is reported.
+//
+// POST /epc/parse
+func (c *Client) ParseEpc(ctx context.Context, request *ParseEpcRequest) (*ParseEpcOK, error) {
+	res, err := c.sendParseEpc(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseEpc(ctx context.Context, request *ParseEpcRequest) (res *ParseEpcOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseEpc"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/epc/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseEpcOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/epc/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseEpcRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseEpcResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

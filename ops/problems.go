@@ -32,8 +32,13 @@ const (
 	ProblemMissingDI            gen.ValueProblem = "missing_di"
 	ProblemMissingPI            gen.ValueProblem = "missing_pi"
 	ProblemDuplicateIdentifier  gen.ValueProblem = "duplicate_identifier"
+	ProblemNotEPC               gen.ValueProblem = "not_epc"
+	ProblemHeader               gen.ValueProblem = "header"
+	ProblemPartition            gen.ValueProblem = "partition"
+	ProblemFilter               gen.ValueProblem = "filter"
+	ProblemNotEncodable         gen.ValueProblem = "not_encodable"
 )
 
 var Problems = []gen.ValueProblem{
-	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath, ProblemNotUDI, ProblemMissingDI, ProblemMissingPI, ProblemDuplicateIdentifier,
+	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath, ProblemNotUDI, ProblemMissingDI, ProblemMissingPI, ProblemDuplicateIdentifier, ProblemNotEPC, ProblemHeader, ProblemPartition, ProblemFilter, ProblemNotEncodable,
 }

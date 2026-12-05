@@ -3,6 +3,26 @@
 package gen
 
 // setDefaults set default value of fields.
+func (s *EncodeEpcRequest) setDefaults() {
+	{
+		val := int(0)
+		s.Filter.SetTo(val)
+	}
+	{
+		val := string("https://id.gs1.org")
+		s.DigitalLinkStem.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *ParseEpcRequest) setDefaults() {
+	{
+		val := string("https://id.gs1.org")
+		s.DigitalLinkStem.SetTo(val)
+	}
+}
+
+// setDefaults set default value of fields.
 func (s *ParseGs1Request) setDefaults() {
 	{
 		val := string("https://id.gs1.org")

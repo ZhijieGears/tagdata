@@ -199,6 +199,10 @@ func TestRejectedRequests(t *testing.T) {
 		{"no key", "/gs1/key/check", map[string]any{"values": []string{"x"}}},
 		{"unknown key", "/gs1/key/check", map[string]any{"key": "isbn", "values": []string{"x"}}},
 		{"key too long", "/gs1/key/check", map[string]any{"key": "gtin", "values": []string{strings.Repeat("1", 65)}}},
+		{"epc too long", "/epc/parse", map[string]any{"values": []string{strings.Repeat("3", 1025)}}},
+		{"unknown coding", "/epc/encode", map[string]any{"values": []string{"x"}, "coding": "sgtin-64"}},
+		{"filter too large", "/epc/encode", map[string]any{"values": []string{"x"}, "filter": 64}},
+		{"company prefix too short", "/epc/encode", map[string]any{"values": []string{"x"}, "company_prefix_length": 5}},
 	}
 	for _, c := range cases {
 		code, ct, body := post(t, s.URL+c.path, c.body)
@@ -220,6 +224,8 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 		"/gs1/parse":     map[string]any{"values": []string{"(01)09520123456788"}},
 		"/gs1/key/check": map[string]any{"key": "gtin", "values": []string{"09520123456788"}},
 		"/udi/parse":     map[string]any{"values": []string{"+A123BJC5D6E71G"}},
+		"/epc/parse":     map[string]any{"values": []string{"3066C4409047E140075BCD15"}},
+		"/epc/encode":    map[string]any{"values": []string{"urn:epc:id:gid:952056.2718.1414"}},
 	} {
 		code, _, body := post(t, s.URL+path, req)
 		var p map[string]any

@@ -38,20 +38,27 @@ functions:
         - {name: AccessGUDID Parse UDI API, project: https://accessgudid.nlm.nih.gov/resources/developers/v3/parse_udi_api, version: v3, lang: http, license: 美国政府的公开服务, why: 是网络服务，每个值一次请求；不读 IFA 与 ICCBBA 的复合消息头；HIBCC 把校验字符留在批号、序列号与只有主数据时的 DI 里，不读 MMDDYY、YYMMDDHH 与儒略日期后跟批号的写法}
   "RFID 标签编码：EPC（SGTIN-96 等）":
     - part: EPC 二进制
-      status: 未开始
-      note: 标签 EPC 存储区的二进制与 EPC Tag URI、Pure Identity URI 互转，覆盖 TDS 2.3 的全部方案（SGTIN-96/198、SSCC-96、SGLN、GRAI、GIAI、GSRN、GSRNP、GDTI、CPI、SGCN、ITIP、GID、USDOD、ADI，以及 TDS 2.0 起的“+”与 2.3 的“++”方案）与过滤值、PC 位
-      refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}, {title: GS1 EPC Tag Data Translation 2.2, url: https://ref.gs1.org/standards/tdt/}]
-      candidates:
-        - {own: true, lang: go}
-        - {name: iomz/gosstrak, project: https://github.com/iomz/gosstrak, version: v0.0.0-20260819013107-ac7b683c7c9f, lang: go, license: MIT, note: 它的 tdt 包只有几种 96 位方案，待核对}
-        - {name: machine-w/libepc, project: https://github.com/machine-w/libepc, version: v0.0.0-20181115011529-5cf879d03d21, lang: go, license: Apache-2.0, note: 待核对覆盖的方案}
-        - {name: mokhae/epcSGTIN, project: https://github.com/mokhae/epcSGTIN, version: v0.1.5, lang: go, license: 无, why: 没有许可证，不能用}
-    - part: EPC 与 GS1 数据
-      status: 未开始
-      note: EPC URI 与 GS1 的 AI 数据、数字链接互转；SGTIN 等方案的厂商识别代码长度要从数据里读出（TDS 7.1、7.2），“+”方案直接带 AI
+      status: 进行中
+      note: parseEpc 读 TDS 2.0 以前的全部二进制编码方案（表头 2C 至 41：SGTIN-96/198、SSCC-96、SGLN-96/195、GRAI-96/170、GIAI-96/202、GSRN-96、GSRNP-96、GDTI-96/113/174、CPI-96/var、SGCN-96、ITIP-110/212、GID-96、USDOD-96、ADI-var）、EPC Tag URI（含控制字段）、EPC Raw URI、Pure Identity URI 与类 URI，给出各种写法与过滤值；encodeEpc 按选定的方案写成二进制。比较时各候选读同一批十六进制的二进制编码，比合不合法与读出的 Pure Identity URI
       refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
       candidates:
-        - {own: true, lang: go, note: 与 AI 元素串共用 AI 的检查}
+        - {own: true, lang: go}
+        - {name: intel/rsp-sw-toolkit-im-suite-tagcode, project: https://github.com/intel/rsp-sw-toolkit-im-suite-tagcode, version: v1.2.1, lang: go, license: Apache-2.0, note: 只读 SGTIN-96 与 SGTIN-198；把过滤值 3 当作不合法，SGTIN-198 只收正好 25 字节}
+        - {name: iomz/gosstrak, project: https://github.com/iomz/gosstrak, version: v0.0.0-20260819013107-ac7b683c7c9f, lang: go, license: MIT, note: 用它的 tdt 包，只读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96}
+        - {name: machine-w/libepc, project: https://github.com/machine-w/libepc, version: v0.0.0-20181115011529-5cf879d03d21, lang: go, license: Apache-2.0, why: 是它自己定的 64 位编码，不是 TDS 的方案}
+        - {name: mokhae/epcSGTIN, project: https://github.com/mokhae/epcSGTIN, version: v0.1.5, lang: go, license: 无, why: 没有许可证，不能用}
+    - part: EPC 与 GS1 数据
+      status: 进行中
+      note: GS1 的 AI 数据（parseGs1 读的各种写法）与 EPC 互转（TDS 7）：拆 GS1 标识代码要请求给出厂商识别代码长度，GTIN-8 固定 8 位；按 TDS 7.3 不让受限流通、店内编码、优惠券等前缀做 SGTIN；EPC 给出的 GS1 数据再按 parseGs1 检查。比较时各候选读同一批 GS1 数据，比合不合法与写出的 Pure Identity URI
+      refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
+      candidates:
+        - {own: true, lang: go, note: 与 AI 元素串共用 AI 的检查；没有从 GS1 数据写 EPC 的 Go 库，intel/rsp-sw-toolkit-im-suite-tagcode 只能从 SGTIN 的二进制求 GTIN}
+    - part: EPC 二进制（TDS 2.x 的“+”与“++”方案）
+      status: 未开始
+      note: TDS 2.0 起的 SGTIN+、DSGTIN+ 等与 2.3 的“++”方案（表头 E6 至 FD）：不用分区表，直接带 AI 的值，可在 EPC 后接“+AIDC 数据”（按 TDS 15.3 的表 F 逐个 AI 编码），“++”方案还带自定义域名
+      refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
+      candidates:
+        - {own: true, lang: go}
   "NFC 的 NDEF 编解码":
     - part: NDEF 消息
       status: 未开始

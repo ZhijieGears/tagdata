@@ -1,6 +1,6 @@
 # tagdata
 
-读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码，以及医疗器械的 UDI。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
+读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码、医疗器械的 UDI，以及 RFID 标签的 EPC。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
@@ -42,6 +42,19 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 - HIBCC 与 IFA 的两位年份都按 2000 至 2099 年（IFA 的规范这样写；HIBCC 没写）。
 - 用例与 AccessGUDID 的 parse_udi 对过（用例文件的 `note` 写明不同之处）：GS1 与 ICCBBA 一致；HIBCC 它把校验字符留在批号、序列号里，这里照 HIBCC 的规范去掉。
 
+## EPC
+
+`parseEpc` 按开头认写法：`urn:epc:tag:` 是 EPC Tag URI（可带控制字段 `[att=xNN][umi=B][xpc=xNNNN]`，按这个顺序）；`urn:epc:raw:` 是 EPC Raw URI；`urn:epc:id:` 是 Pure Identity URI；`urn:epc:class:` 是类 URI（lgtin）；其余按十六进制读，即读写器报的 EPC（EPC 存储区从 20h 位起）。结果给出方案、编码方案、过滤值与各种写法，GS1 标识代码的 EPC 另给 GS1 的 AI 数据与数字链接。`encodeEpc` 把 GS1 AI 数据或 Pure Identity URI 写成 EPC，选了编码方案时再写成二进制。都按 GS1 EPC Tag Data Standard（TDS）2.3：
+
+- 二进制编码方案是 TDS 2.0 以前的 22 种（表头 2C 至 41）；Pure Identity URI 另有没有二进制编码的 ginc、gsin、upui、pgln、bic、imovn。
+- 二进制补零到整数个 16 位字后给出（15.1.1）；读不成 EPC 的二进制与 Raw URI 也给出 `binary` 与 `raw_uri`，结果不合法。翻转位为 1 的 Raw URI（带 AFI）不是 EPC，报 `not_epc`。
+- 写出的 URI 是规范写法：要转义的字符写成大写的 `%XX`，别的字符不转义；控制字段只写不为 0 的。
+- 从 GS1 数据拆标识代码要给 `company_prefix_length`（7.1、7.2）；GTIN-8 的厂商识别代码固定是 `00000` 加前三位（7.3.2），读 SGTIN 时也查；7.3.3 至 7.3.7 的前缀（店内编码、受限流通、优惠券、退款凭证）不做 SGTIN，报 `company_prefix`。EPC 换成的 GS1 数据再按 `parseGs1` 检查，问题照报。
+- GRAI、GDTI、SGCN 没有序列部分时没有 EPC，报 `serial_required`。
+- usdod-96 的版式 TDS 只指向美国国防部的指南，这里照 TDS 附录 E.3 的例子：4 位过滤值、48 位的 CAGE 或 DoDAAC（8 位 ASCII，5 位的 CAGE 前加空格）、36 位序列号。
+- BIC 与 IMO 船舶号还查校验位（ISO 6346 与 IMO 号的规则；TDS 只写了格式）。
+- 附录 E.3 的 adi-var 二进制只写到整个十六进制位，这里照 15.1.1 补到整个字。
+
 ## 性能目标
 
 服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
@@ -55,6 +68,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
 
 - AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
+- EPC 二进制比自己的代码与两个只读几种 96 位方案的 Go 库（`intel/rsp-sw-toolkit-im-suite-tagcode` 只读 SGTIN，`iomz/gosstrak` 的 tdt 包读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96），比读出的 Pure Identity URI；EPC 与 GS1 数据没有可比的 Go 库。
 - UDI 没有可比的 Go 库：Go 没有解析 HIBCC、ISBT 128 或 IFA 的库；AccessGUDID 的 parse_udi 是网络服务，只用来核对用例。
 - Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
 - AI 元素串：自己写（照 Syntax Engine 1.4.1 的 C 代码移植），约 0.47 µs、295 B。Syntax Engine 约 0.51 µs，但 113 个用例里有 3 个不同（不把 `]E0`、`]E4` 的主数据读成 AI 01，`]J0` 等不带 GS1 数据的符号标识符照普通数据收下），还要 cgo；三个 Go 库都错得多：`galenzo17/gs1-go` 错 17 个，`SolaTyolo/go-gs1` 错 49 个，`adippel/gs1engine-go` 错 73 个。
