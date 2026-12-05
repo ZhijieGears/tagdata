@@ -38,9 +38,22 @@ type ndefOut struct {
 	payload []byte
 }
 
-var tnfOf = map[gen.NdefTnf]byte{
-	gen.NdefTnfEmpty: tnfEmpty, gen.NdefTnfWellKnown: tnfWellKnown, gen.NdefTnfMedia: tnfMedia,
-	gen.NdefTnfAbsoluteURI: tnfAbsoluteURI, gen.NdefTnfExternal: tnfExternal, gen.NdefTnfUnknown: tnfUnknown,
+func tnfOf(t gen.NdefTnf) byte {
+	switch t {
+	case gen.NdefTnfEmpty:
+		return tnfEmpty
+	case gen.NdefTnfWellKnown:
+		return tnfWellKnown
+	case gen.NdefTnfMedia:
+		return tnfMedia
+	case gen.NdefTnfAbsoluteURI:
+		return tnfAbsoluteURI
+	case gen.NdefTnfExternal:
+		return tnfExternal
+	case gen.NdefTnfUnknown:
+		return tnfUnknown
+	}
+	return tnfEmpty
 }
 
 func ndefRecordOf(in gen.NdefRecordInput) (ndefOut, gen.ValueProblem) {
@@ -65,7 +78,7 @@ func ndefRecordOf(in gen.NdefRecordInput) (ndefOut, gen.ValueProblem) {
 		out.typ = "Sp"
 		out.payload, p = smartPosterPayload(in.SmartPoster.Value)
 	default:
-		out.tnf, out.typ = tnfOf[in.Tnf.Value], in.Type.Value
+		out.tnf, out.typ = tnfOf(in.Tnf.Value), in.Type.Value
 		out.payload, p = hexPayload(in.Payload.Value)
 	}
 	return out, p
@@ -120,18 +133,9 @@ func writeNDEF(recs []ndefOut) ([]byte, ndefProblem) {
 	return b, ndefProblem{}
 }
 
-var byteOf = func() (t [256]byte) {
-	var c byte
-	for i := range t {
-		t[i] = c
-		c++
-	}
-	return t
-}()
-
 func appendBE(b []byte, v int64, n int) []byte {
 	for s := 8 * (n - 1); s >= 0; s -= 8 {
-		b = append(b, byteOf[v>>s&0xFF])
+		b = append(b, byte(v>>s&0xFF))
 	}
 	return b
 }
@@ -141,7 +145,7 @@ func ndefTextPayload(t gen.NdefText) ([]byte, gen.ValueProblem) {
 	if len(lang) > 63 {
 		return nil, ProblemLength
 	}
-	status := byteOf[len(lang)]
+	status := byte(len(lang) & 0x3F)
 	var body []byte
 	if t.Encoding.Or(gen.NdefTextEncodingUtf8) == gen.NdefTextEncodingUtf16 {
 		status |= 0x80
@@ -184,7 +188,7 @@ func smartPosterPayload(sp gen.NdefSmartPoster) ([]byte, gen.ValueProblem) {
 	if sp.Action.Set {
 		for i, a := range posterActions {
 			if a == sp.Action.Value {
-				recs = append(recs, ndefOut{tnf: tnfWellKnown, typ: "act", payload: []byte{byteOf[i]}})
+				recs = append(recs, ndefOut{tnf: tnfWellKnown, typ: "act", payload: []byte{byte(i)}})
 			}
 		}
 	}

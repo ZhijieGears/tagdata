@@ -57,8 +57,9 @@ func NewGS1Dictionary(release string, entries []GS1Entry, mediaTypes, packageTyp
 	for _, p := range packageTypes {
 		d.packageTypes[p] = true
 	}
+	linters := gs1Linters()
 	for _, e := range entries {
-		a, err := parseGS1Entry(e)
+		a, err := parseGS1Entry(e, linters)
 		if err != nil {
 			return nil, fmt.Errorf("AI %s: %w", e.AI, err)
 		}
@@ -105,13 +106,13 @@ func NewGS1Dictionary(release string, entries []GS1Entry, mediaTypes, packageTyp
 	return d, nil
 }
 
-func parseGS1Entry(e GS1Entry) (*gs1AI, error) {
+func parseGS1Entry(e GS1Entry, linters map[string]gs1Linter) (*gs1AI, error) {
 	if len(e.AI) < 2 || len(e.AI) > 4 || !allDigits(e.AI) {
 		return nil, fmt.Errorf("not an AI")
 	}
 	a := &gs1AI{ai: e.AI, title: e.Title, fixed: strings.Contains(e.Flags, "*"), dlAttr: strings.Contains(e.Flags, "?")}
 	for _, tok := range strings.Fields(e.Spec) {
-		c, err := parseGS1Component(tok)
+		c, err := parseGS1Component(tok, linters)
 		if err != nil {
 			return nil, err
 		}
@@ -145,9 +146,9 @@ func parseGS1Entry(e GS1Entry) (*gs1AI, error) {
 	return a, nil
 }
 
-func parseGS1Component(tok string) (gs1Component, error) {
+func parseGS1Component(tok string, linters map[string]gs1Linter) (gs1Component, error) {
 	var c gs1Component
-	typ, linters, _ := strings.Cut(tok, ",")
+	typ, names, _ := strings.Cut(tok, ",")
 	if strings.HasPrefix(typ, "[") && strings.HasSuffix(typ, "]") {
 		c.optional = true
 		typ = typ[1 : len(typ)-1]
@@ -167,11 +168,11 @@ func parseGS1Component(tok string) (gs1Component, error) {
 	}
 	cset := csetLinter(c.cset)
 	c.checks = []gs1Linter{func(_ *GS1Dictionary, s string) *lintErr { return cset(s) }}
-	c.names = []string{csetNames[c.cset]}
-	if linters != "" {
-		c.linters = strings.Split(linters, ",")
+	c.names = []string{csetName(c.cset)}
+	if names != "" {
+		c.linters = strings.Split(names, ",")
 		for _, l := range c.linters {
-			check, ok := gs1Linters[l]
+			check, ok := linters[l]
 			if !ok {
 				return c, fmt.Errorf("unknown linter %q", l)
 			}

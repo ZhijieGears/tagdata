@@ -152,11 +152,6 @@ func DictionaryEntries(text string) ([]ops.GS1Entry, error) {
 	return out, nil
 }
 
-var (
-	bitsPattern   = regexp.MustCompile(`0b([01]{8})`)
-	stringPattern = regexp.MustCompile(`"([0-9A-Z]{1,3})"`)
-)
-
 // MediaTypes reads the bit field of valid codes 00 to 99, the bits of each byte from the most significant, as
 // lint_mediatype.c of the GS1 Barcode Syntax Engine 1.4.1 writes it for C23 compilers.
 func MediaTypes(src string) ([]string, error) {
@@ -167,7 +162,7 @@ func MediaTypes(src string) ([]string, error) {
 	}
 	var out []string
 	bit := 0
-	for _, m := range bitsPattern.FindAllStringSubmatch(src[start:start+end], -1) {
+	for _, m := range regexp.MustCompile(`0b([01]{8})`).FindAllStringSubmatch(src[start:start+end], -1) {
 		for _, c := range m[1] {
 			if c == '1' {
 				out = append(out, fmt.Sprintf("%02d", bit))
@@ -189,7 +184,7 @@ func PackageTypes(src string) ([]string, error) {
 		return nil, errors.New("lint_packagetype.c: no packagetypes array")
 	}
 	var out []string
-	for _, m := range stringPattern.FindAllStringSubmatch(src[start:start+end], -1) {
+	for _, m := range regexp.MustCompile(`"([0-9A-Z]{1,3})"`).FindAllStringSubmatch(src[start:start+end], -1) {
 		out = append(out, m[1])
 	}
 	if len(out) == 0 {

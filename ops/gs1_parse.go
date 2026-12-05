@@ -72,7 +72,17 @@ func (d *GS1Dictionary) lintValue(e *gs1AI, data string) (int, *gs1Failure) {
 	return p, nil
 }
 
-var csetNames = map[byte]string{'N': "csetnumeric", 'X': "cset82", 'Y': "cset39", 'Z': "cset64"}
+func csetName(cset byte) string {
+	switch cset {
+	case 'N':
+		return "csetnumeric"
+	case 'Y':
+		return "cset39"
+	case 'Z':
+		return "cset64"
+	}
+	return "cset82"
+}
 
 // parseRaw reads AI data written without brackets, with GS standing for FNC1 (GS1 Barcode Syntax Engine 1.4.1 ai.c gs1_processAIdata).
 func (d *GS1Dictionary) parseRaw(data string) ([]gs1Value, *gs1Failure) {

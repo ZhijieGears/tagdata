@@ -183,14 +183,14 @@ func numericKey(n int) func(string) bool {
 var Parts = []Part{
 	{"AI 元素串", aiInputs, []Candidate{
 		{Own, ownParse(false), "own"},
-		{"GS1 Barcode Syntax Engine", engineParse(false), "gs1engine"},
+		{"GS1 Barcode Syntax Engine@cgo", engineParse(false), "gs1engine"},
 		{"galenzo17/gs1-go", byValue(galenzoParse), "gs1-go"},
 		{"adippel/gs1engine-go", byValue(adippelParse), "gs1engine-go"},
 		{"SolaTyolo/go-gs1", byValue(solatyoloParse), "go-gs1"},
 	}},
 	{"GS1 数字链接 URI", dlInputs, []Candidate{
 		{Own, ownParse(true), "own"},
-		{"GS1 Barcode Syntax Engine", engineParse(true), "gs1engine"},
+		{"GS1 Barcode Syntax Engine@cgo", engineParse(true), "gs1engine"},
 	}},
 	{"EPC 二进制", epcBinaryInputs, []Candidate{
 		{Own, ownEPC, "own"},
@@ -216,7 +216,7 @@ var Parts = []Part{
 	}},
 	{"GS1 标识代码", keyInputs, []Candidate{
 		{Own, ownKey, "own"},
-		{"GS1 Barcode Syntax Engine", engineKey, "gs1engine"},
+		{"GS1 Barcode Syntax Engine@cgo", engineKey, "gs1engine"},
 		{"galenzo17/gs1-go", checkedBy(map[string]func(string) bool{
 			"gtin": noError(galenzo.ValidateGTIN), "sscc": noError(galenzo.ValidateSSCC), "gln": noError(galenzo.ValidateGLN),
 			"gsin": noError(galenzo.ValidateGSIN), "gsrn": noError(galenzo.ValidateGSRN),

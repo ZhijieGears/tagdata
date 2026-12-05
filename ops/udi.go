@@ -147,18 +147,18 @@ func julian(year int, jjj string) (time.Time, bool) {
 func digits(s string) bool { return s != "" && allDigits(s) }
 
 var (
-	hibcMod43Chars = newCharset(hibcMod43)
-	hibcAlnumChars = newCharset(hibcAlnum)
-	hibcLotChars   = newCharset(hibcLotSet)
-	ppnChars       = newCharset(ppnSet)
-	isbtFINChars   = newCharset(isbtFIN)
-	isbtAlnumChars = newCharset(isbtAlnum)
-	isbtFlagsChars = newCharset(isbtFlags)
+	hibcMod43Chars = charset{0x3ffe83100000000, 0x7fffffe}
+	hibcAlnumChars = charset{0x3ff000000000000, 0x7fffffe}
+	hibcLotChars   = charset{0x3ff600000000000, 0x7fffffe}
+	ppnChars       = charset{0x3ff600000000000, 0x7fffffe}
+	isbtFINChars   = charset{0x3ff000000000000, 0x7ff7ffe}
+	isbtAlnumChars = charset{0x3ff000000000000, 0x7fffffe}
+	isbtFlagsChars = charset{0x3ff000000000000, 0x3fd7dfe}
 )
 
-func inSet(set *charset, s string) bool {
+func inSet(set charset, s string) bool {
 	for i := 0; i < len(s); i++ {
-		if !set[s[i]] {
+		if !set.has(s[i]) {
 			return false
 		}
 	}

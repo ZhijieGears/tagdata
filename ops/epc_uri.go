@@ -14,13 +14,13 @@ const (
 )
 
 var (
-	gs3a3PlainChars = newCharset(gs3a3Plain)
-	uriEscapedChars = newCharset(gs3a3Escaped + "#")
-	cset82Chars     = newCharset(gs3a3Plain + gs3a3Escaped)
+	gs3a3PlainChars = charset{0x2fff7f8200000000, 0x7fffffe87fffffe}
+	uriEscapedChars = charset{0xd000806c00000000, 0x0}
+	cset82Chars     = charset{0xffffffe600000000, 0x7fffffe87fffffe}
 	// TDS 2.3 6.3.17: CAGE codes and DODAAC use 0-9 and A-Z without I and O.
-	cageChars = newCharset("0123456789ABCDEFGHJKLMNPQRSTUVWXYZ")
+	cageChars = charset{0x3ff000000000000, 0x7ff7dfe}
 	// TDS 2.3 annex G: the 6-bit characters of CPI component/part references and ADI part and serial numbers.
-	sixBitChars = newCharset("#-/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+	sixBitChars = charset{0x3ffa00800000000, 0x7fffffe}
 )
 
 func unhex(c byte) (byte, bool) {
@@ -35,7 +35,7 @@ func unhex(c byte) (byte, bool) {
 	return 0, false
 }
 
-func uriText(s string, plain, escapable *charset) (string, bool) {
+func uriText(s string, plain, escapable charset) (string, bool) {
 	if strings.IndexByte(s, '%') < 0 {
 		return s, inSet(plain, s)
 	}
@@ -49,11 +49,11 @@ func uriText(s string, plain, escapable *charset) (string, bool) {
 			h, ok1 := unhex(s[i+1])
 			l, ok2 := unhex(s[i+2])
 			c = h<<4 | l
-			if !ok1 || !ok2 || !escapable[c] {
+			if !ok1 || !ok2 || !escapable.has(c) {
 				return "", false
 			}
 			i += 2
-		} else if !plain[c] {
+		} else if !plain.has(c) {
 			return "", false
 		}
 		b.WriteByte(c)
@@ -65,7 +65,7 @@ func uriText(s string, plain, escapable *charset) (string, bool) {
 // appear in a URN as %XX.
 func uriEscapeEPC(s string) string {
 	i := 0
-	for i < len(s) && !uriEscapedChars[s[i]] {
+	for i < len(s) && !uriEscapedChars.has(s[i]) {
 		i++
 	}
 	if i == len(s) {
@@ -74,7 +74,7 @@ func uriEscapeEPC(s string) string {
 	var b strings.Builder
 	b.WriteString(s[:i])
 	for ; i < len(s); i++ {
-		if c := s[i]; uriEscapedChars[c] {
+		if c := s[i]; uriEscapedChars.has(c) {
 			b.WriteByte('%')
 			b.WriteByte(upperHexDigits[c>>4])
 			b.WriteByte(upperHexDigits[c&15])
@@ -119,44 +119,46 @@ type epcSyntax struct {
 
 // TDS 2.3 6.3 and 6.4: the component grammar and lengths of each scheme; the maximum lengths of serial and
 // reference components are those of the GS1 AIs they stand for (GS1 General Specifications 3.2).
-var epcSyntaxes = map[string]epcSyntax{
-	"sgtin": {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 13},
-	"sscc":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
-	"sgln":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 12},
-	"grai":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 16}, keyDigits: 12},
-	"giai":  {parts: []epcPart{partPadded, partGS3A3}, max: []int{12, 0}, keyMax: 30},
-	"gsrn":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
-	"gsrnp": {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
-	"gdti":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 17}, keyDigits: 12},
-	"cpi":   {parts: []epcPart{partPadded, partCPRef, partNumeric}, max: []int{12, 0, 12}, keyMax: 30},
-	"sgcn":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partPadded}, max: []int{12, 0, 12}, keyDigits: 12},
-	"ginc":  {parts: []epcPart{partPadded, partGS3A3}, max: []int{12, 0}, keyMax: 30},
-	"gsin":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 16},
-	"itip": {
-		parts: []epcPart{partPadded, partPadded, partPadded, partPadded, partGS3A3}, max: []int{12, 0, 2, 2, 20},
-		keyDigits: 13,
-	},
-	"upui":  {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 28}, keyDigits: 13},
-	"pgln":  {parts: []epcPart{partPadded, partPaddedOrEmpty}, max: []int{12, 0}, keyDigits: 12},
-	"gid":   {parts: []epcPart{partNumeric, partNumeric, partNumeric}, max: []int{0, 0, 0}},
-	"usdod": {parts: []epcPart{partCAGE, partNumeric}, max: []int{6, 0}},
-	"adi":   {parts: []epcPart{partCAGE, partADI, partADISerial}, max: []int{6, 32, 30}},
-	"bic":   {parts: []epcPart{partBIC}, max: []int{11}},
-	"imovn": {parts: []epcPart{partIMO}, max: []int{7}},
-	"lgtin": {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 13, class: true},
+func epcSyntaxesOf() map[string]epcSyntax {
+	return map[string]epcSyntax{
+		"sgtin": {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 13},
+		"sscc":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
+		"sgln":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 12},
+		"grai":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 16}, keyDigits: 12},
+		"giai":  {parts: []epcPart{partPadded, partGS3A3}, max: []int{12, 0}, keyMax: 30},
+		"gsrn":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
+		"gsrnp": {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 17},
+		"gdti":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partGS3A3}, max: []int{12, 0, 17}, keyDigits: 12},
+		"cpi":   {parts: []epcPart{partPadded, partCPRef, partNumeric}, max: []int{12, 0, 12}, keyMax: 30},
+		"sgcn":  {parts: []epcPart{partPadded, partPaddedOrEmpty, partPadded}, max: []int{12, 0, 12}, keyDigits: 12},
+		"ginc":  {parts: []epcPart{partPadded, partGS3A3}, max: []int{12, 0}, keyMax: 30},
+		"gsin":  {parts: []epcPart{partPadded, partPadded}, max: []int{12, 0}, keyDigits: 16},
+		"itip": {
+			parts: []epcPart{partPadded, partPadded, partPadded, partPadded, partGS3A3}, max: []int{12, 0, 2, 2, 20},
+			keyDigits: 13,
+		},
+		"upui":  {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 28}, keyDigits: 13},
+		"pgln":  {parts: []epcPart{partPadded, partPaddedOrEmpty}, max: []int{12, 0}, keyDigits: 12},
+		"gid":   {parts: []epcPart{partNumeric, partNumeric, partNumeric}, max: []int{0, 0, 0}},
+		"usdod": {parts: []epcPart{partCAGE, partNumeric}, max: []int{6, 0}},
+		"adi":   {parts: []epcPart{partCAGE, partADI, partADISerial}, max: []int{6, 32, 30}},
+		"bic":   {parts: []epcPart{partBIC}, max: []int{11}},
+		"imovn": {parts: []epcPart{partIMO}, max: []int{7}},
+		"lgtin": {parts: []epcPart{partPadded, partPadded, partGS3A3}, max: []int{12, 0, 20}, keyDigits: 13, class: true},
+	}
 }
 
 var (
-	digitChars = newCharset("0123456789")
+	digitChars = charset{0x3ff000000000000, 0x0}
 	// TDS 2.3 section 5 CPRefChar and 6.3.18 ADIChar: "/" and "#" only as escapes.
-	cprefPlain = newCharset("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-")
-	adiEscapes = newCharset("/")
-	cprefEsc   = newCharset("/#")
-	noChars    = newCharset("")
+	cprefPlain = charset{0x3ff200000000000, 0x7fffffe}
+	adiEscapes = charset{0x800000000000, 0x0}
+	cprefEsc   = charset{0x800800000000, 0x0}
+	noChars    = charset{0x0, 0x0}
 )
 
 func readEPCURI(scheme, body string) (epcID, gen.ValueProblem) {
-	syn, ok := epcSyntaxes[scheme]
+	syn, ok := epc.get().syntaxes[scheme]
 	if !ok {
 		return epcID{}, ProblemNotEPC
 	}
@@ -211,7 +213,7 @@ func numericComponent(s string) bool {
 }
 
 func checkEPC(id epcID) gen.ValueProblem {
-	syn := epcSyntaxes[id.scheme]
+	syn := epc.get().syntaxes[id.scheme]
 	for i, v := range id.parts {
 		if syn.max[i] > 0 && len(v) > syn.max[i] {
 			return ProblemLength
@@ -280,7 +282,7 @@ func checkIMO(s string) gen.ValueProblem {
 
 func (id epcID) uri() string {
 	var b strings.Builder
-	if epcSyntaxes[id.scheme].class {
+	if epc.get().syntaxes[id.scheme].class {
 		b.WriteString("urn:epc:class:")
 	} else {
 		b.WriteString("urn:epc:id:")

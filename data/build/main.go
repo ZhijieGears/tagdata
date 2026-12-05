@@ -7,4 +7,4 @@ import (
 	"github.com/ZhijieGears/tagdata/data"
 )
 
-func main() { build.Main(tagdata.Manifest, data.Recipes) }
+func main() { build.Main(tagdata.Manifest, data.Recipes()) }

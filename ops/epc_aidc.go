@@ -173,56 +173,47 @@ var tableF = []struct {
 // digits in 20 bits.
 var tradeMeasures = [][2]int{{310, 316}, {320, 329}, {330, 337}, {340, 349}, {350, 357}, {360, 369}}
 
-var aiEncodings = map[string]aiEncoding{}
-
 // tableK gives, by the first two digits of an AI, its length (TDS 2.3 15.3 Table K); 0 where no AI starts so.
-var tableK [100]int8
+var tableK = [100]int8{
+	0: 2, 1: 2, 2: 2, 10: 2, 11: 2, 12: 2, 13: 2, 15: 2, 16: 2, 17: 2, 20: 2, 21: 2, 22: 2, 30: 2, 37: 2,
+	90: 2, 91: 2, 92: 2, 93: 2, 94: 2, 95: 2, 96: 2, 97: 2, 98: 2, 99: 2,
+	23: 3, 24: 3, 25: 3, 40: 3, 41: 3, 42: 3, 71: 3,
+	31: 4, 32: 4, 33: 4, 34: 4, 35: 4, 36: 4, 39: 4, 43: 4, 70: 4, 72: 4, 80: 4, 81: 4, 82: 4,
+}
 
-// intBits[L] is the bits of an L-digit number in the integer encoding: ceiling(L*log(10)/log(2)) (TDS 2.3 Table B).
-var intBits [100]int
+// intBits[L] is the bits of an L-digit number in the integer encoding: ceiling(L*log(10)/log(2)) (TDS 2.3 Table B);
+// TestIntBits checks it.
+var intBits = [100]int{
+	0, 4, 7, 10, 14, 17, 20, 24, 27, 30, 34, 37, 40, 44, 47, 50, 54, 57, 60, 64, 67, 70, 74, 77, 80, 84, 87, 90, 94,
+	97, 100, 103, 107, 110, 113, 117, 120, 123, 127, 130, 133, 137, 140, 143, 147, 150, 153, 157, 160, 163, 167, 170,
+	173, 177, 180, 183, 187, 190, 193, 196, 200, 203, 206, 210, 213, 216, 220, 223, 226, 230, 233, 236, 240, 243, 246,
+	250, 253, 256, 260, 263, 266, 270, 273, 276, 280, 283, 286, 290, 293, 296, 299, 303, 306, 309, 313, 316, 319, 323,
+	326, 329,
+}
 
-func init() {
+// aiEncodingsOf expands Table F and the trade measures to each AI's encoding (TDS 2.3 15.3).
+func aiEncodingsOf() map[string]aiEncoding {
+	out := map[string]aiEncoding{}
 	for _, row := range tableF {
 		if row.to == "" {
-			aiEncodings[row.from] = row.enc
+			out[row.from] = row.enc
 			continue
 		}
 		lo, _ := strconv.Atoi(row.from)
 		hi, _ := strconv.Atoi(row.to)
 		for n := lo; n <= hi; n++ {
 			ai := strconv.Itoa(n)
-			aiEncodings[strings.Repeat("0", len(row.from)-len(ai))+ai] = row.enc
+			out[strings.Repeat("0", len(row.from)-len(ai))+ai] = row.enc
 		}
 	}
 	for _, r := range tradeMeasures {
 		for n := r[0]; n <= r[1]; n++ {
 			for d := 0; d <= 5; d++ {
-				aiEncodings[strconv.Itoa(n*10+d)] = one(fbn(6, 20))
+				out[strconv.Itoa(n*10+d)] = one(fbn(6, 20))
 			}
 		}
 	}
-	for _, s := range []string{
-		"00", "01", "02", "10", "11", "12", "13", "15", "16", "17", "20", "21", "22", "30", "37",
-		"90", "91", "92", "93", "94", "95", "96", "97", "98", "99",
-	} {
-		tableK[atoi2(s)] = 2
-	}
-	for _, s := range []string{"23", "24", "25", "40", "41", "42", "71"} {
-		tableK[atoi2(s)] = 3
-	}
-	for _, s := range []string{"31", "32", "33", "34", "35", "36", "39", "43", "70", "72", "80", "81", "82"} {
-		tableK[atoi2(s)] = 4
-	}
-	p := big.NewInt(1)
-	two := big.NewInt(2)
-	limit := new(big.Int)
-	for l, b := 1, 0; l < len(intBits); l++ {
-		p.Mul(p, big.NewInt(10))
-		for limit.Exp(two, big.NewInt(int64(b)), nil).Cmp(p) < 0 {
-			b++
-		}
-		intBits[l] = b
-	}
+	return out
 }
 
 func atoi2(s string) int { return int(s[0]-'0')*10 + int(s[1]-'0') }
@@ -232,12 +223,12 @@ type aiValue struct{ ai, value string }
 
 // The character sets of TDS 2.3 14.5.6 Table E and 14.5.16.
 var (
-	upperHexSet = newCharset("0123456789ABCDEF")
-	lowerHexSet = newCharset("0123456789abcdef")
-	base64Set   = newCharset(base64Alphabet)
-	urn40Set    = newCharset(urn40Alphabet[1:])
+	upperHexSet = charset{0x3ff000000000000, 0x7e}
+	lowerHexSet = charset{0x3ff000000000000, 0x7e00000000}
+	base64Set   = charset{0x3ff200000000000, 0x7fffffe87fffffe}
+	urn40Set    = charset{0x7ff600000000000, 0x7fffffe}
 	// The 7-bit ASCII method takes GS1 character sets 82 and 39 (GS1 General Specifications figures 7.11-1, 7.11-2).
-	ascii7Set = newCharset(gs3a3Plain + gs3a3Escaped + "#")
+	ascii7Set = charset{0xffffffee00000000, 0x7fffffe87fffffe}
 )
 
 // Table 14-7 (file-safe URI-safe base 64) and Table 14-8 (URN Code 40, index 0 is the pad character).
@@ -246,16 +237,9 @@ const (
 	urn40Alphabet  = "\x00ABCDEFGHIJKLMNOPQRSTUVWXYZ-.:0123456789"
 )
 
-var urn40Index = func() (t [256]int) {
-	for i := 1; i < len(urn40Alphabet); i++ {
-		t[urn40Alphabet[i]] = i
-	}
-	return t
-}()
-
 // encodeAI writes the value of ai by Table F (TDS 2.3 15.3).
 func encodeAI(w *bitWriter, ai, v string) gen.ValueProblem {
-	enc, ok := aiEncodings[ai]
+	enc, ok := epc.get().aiEncodings[ai]
 	if !ok {
 		return ProblemNotEncodable
 	}
@@ -274,7 +258,7 @@ func encodeAI(w *bitWriter, ai, v string) gen.ValueProblem {
 
 // decodeAI reads the value of ai by Table F (TDS 2.3 15.3).
 func decodeAI(r *bitReader, ai string) (string, gen.ValueProblem) {
-	enc, ok := aiEncodings[ai]
+	enc, ok := epc.get().aiEncodings[ai]
 	if !ok {
 		return "", ProblemUnknownAI
 	}
@@ -542,7 +526,7 @@ func writeURN40(w *bitWriter, v string) {
 	for i := 0; i < len(v); i += 3 {
 		var idx [3]int
 		for j := 0; j < 3 && i+j < len(v); j++ {
-			idx[j] = urn40Index[v[i+j]]
+			idx[j] = strings.IndexByte(urn40Alphabet, v[i+j])
 		}
 		w.writeInt(1600*idx[0]+40*idx[1]+idx[2]+1, 16)
 	}
@@ -610,7 +594,7 @@ func decodeAlnum(r *bitReader, c aiComp) (string, gen.ValueProblem) {
 		case 3:
 			b[i] = base64Alphabet[x]
 		case 4:
-			if !ascii7Set[x] {
+			if !ascii7Set.has(x) {
 				return "", ProblemCharset
 			}
 			b[i] = x

@@ -34,14 +34,14 @@ func ParseEPC(d *GS1Dictionary, value, stem string, cp int, today time.Time) gen
 
 // EncodeEPC writes GS1 AI data or a pure identity URI as an EPC, in coding when it is not "".
 func EncodeEPC(d *GS1Dictionary, value, codingName string, filter, cp int, stem string, today time.Time) gen.EpcResult {
-	if c := plusByName[codingName]; c != nil {
+	if c := epc.get().plusByName[codingName]; c != nil {
 		e, p := encodePlusValue(d, value, c, filter, stem, today)
 		return epcResult(d, value, e, p, cp, stem, today)
 	}
 	var e epcRead
 	var p gen.ValueProblem
 	scheme := ""
-	c := codingByName[codingName]
+	c := epc.get().codingByName[codingName]
 	if c != nil {
 		scheme = c.scheme
 	}
@@ -164,7 +164,7 @@ func readEPC(v string) (epcRead, gen.ValueProblem) {
 			e.form, rest = gen.EpcResultFormClassURI, strings.TrimPrefix(v, "urn:epc:class:")
 		}
 		scheme, body, ok := strings.Cut(rest, ":")
-		if !ok || epcSyntaxes[scheme].class != (e.form == gen.EpcResultFormClassURI) {
+		if !ok || epc.get().syntaxes[scheme].class != (e.form == gen.EpcResultFormClassURI) {
 			return e, ProblemNotEPC
 		}
 		var p gen.ValueProblem
@@ -195,8 +195,8 @@ func decodeBank(e epcRead, b []byte, n int) (epcRead, gen.ValueProblem) {
 	e.bits = make([]byte, e.nbits/8)
 	copy(e.bits, b)
 	var p gen.ValueProblem
-	if n >= 8 && plusByHeader[e.bits[0]] != nil {
-		e.plus = plusByHeader[e.bits[0]]
+	if n >= 8 && epc.get().plusByHeader[e.bits[0]] != nil {
+		e.plus = epc.get().plusByHeader[e.bits[0]]
 		e.filter, e.elems, e.host, p = decodePlus(&bitReader{buf: e.bits, n: n, pos: 8}, e.plus)
 		return e, p
 	}
@@ -236,7 +236,7 @@ func controlFields(s string) (string, string, bool) {
 		default:
 			digits := map[string]int{"att": 2, "xpc": 4}[name]
 			h, isHex := strings.CutPrefix(val, "x")
-			if !isHex || len(h) != digits || !inSet(upperHexChars, h) {
+			if !isHex || len(h) != digits || !inSet(upperHexSet, h) {
 				return "", "", false
 			}
 			if strings.Trim(h, "0") != "" {
@@ -248,8 +248,6 @@ func controlFields(s string) (string, string, bool) {
 	return out.String(), rest, ok
 }
 
-var upperHexChars = newCharset("0123456789ABCDEF")
-
 func readTagURI(s string) (epcRead, gen.ValueProblem) {
 	e := epcRead{form: gen.EpcResultFormTagURI}
 	control, rest, ok := controlFields(s)
@@ -258,7 +256,7 @@ func readTagURI(s string) (epcRead, gen.ValueProblem) {
 	}
 	e.control = control
 	name, body, ok := strings.Cut(rest, ":")
-	c := codingByName[name]
+	c := epc.get().codingByName[name]
 	if !ok || c == nil {
 		return e, ProblemNotEPC
 	}
@@ -301,15 +299,15 @@ func readRawURI(s string) (epcRead, gen.ValueProblem) {
 	var v *big.Int
 	switch {
 	case hasAFI && strings.HasPrefix(payload, "x"):
-		if afi == "" || !inSet(upperHexChars, afi) || len(strings.TrimLeft(afi, "0")) > 2 {
+		if afi == "" || !inSet(upperHexSet, afi) || len(strings.TrimLeft(afi, "0")) > 2 {
 			return e, ProblemSyntax
 		}
 		v, ok = new(big.Int).SetString("0"+hexPayload, 16)
-		ok = ok && inSet(upperHexChars, hexPayload)
+		ok = ok && inSet(upperHexSet, hexPayload)
 		e.afi = strings.Repeat("0", max(0, 2-len(strings.TrimLeft(afi, "0")))) + strings.TrimLeft(afi, "0")
 	case strings.HasPrefix(payload, "x"):
 		v, ok = new(big.Int).SetString("0"+payload[1:], 16)
-		ok = ok && inSet(upperHexChars, payload[1:])
+		ok = ok && inSet(upperHexSet, payload[1:])
 	default:
 		v, ok = new(big.Int).SetString(payload, 10)
 		ok = ok && numericComponent(payload)

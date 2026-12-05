@@ -331,17 +331,17 @@ func checkNDEFFields(tnf byte, h ndefHeader, chunked bool) gen.ValueProblem {
 var (
 	// RFC 2141 section 2.2 <other> characters with letters and digits: the characters of NFC Forum RTD 1.0
 	// well-known and external type names.
-	rtdChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789()+,-.:=@;$_!*'%")
+	rtdChars = charset{0x2fff7fb200000000, 0x7fffffe87ffffff}
 	// RFC 1035 section 2.3.1: letters, digits, hyphens and the dots between labels.
-	domainChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-.")
+	domainChars = charset{0x3ff600000000000, 0x7fffffe07fffffe}
 	// RFC 2045 section 5.1: a token is printable ASCII but space and tspecials.
-	mimeTokenChars = newCharset("!#$%&'*+-.0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ^_`abcdefghijklmnopqrstuvwxyz{|}~")
+	mimeTokenChars = charset{0x3ff6cfa00000000, 0x7fffffffc7fffffe}
 	// RFC 3986 section 2: unreserved and reserved characters and "%".
-	uriChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/?#[]@!$&'()*+,;=%")
+	uriChars = charset{0xaffffffa00000000, 0x47fffffeafffffff}
 	// RFC 3986 section 3.1.
-	schemeChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-.")
+	schemeChars = charset{0x3ff680000000000, 0x7fffffe07fffffe}
 	// RFC 5646 section 2.1: subtags of letters and digits joined by "-".
-	languageChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-")
+	languageChars = charset{0x3ff200000000000, 0x7fffffe07fffffe}
 )
 
 func ndefTypeValid(tnf byte, t string) bool {

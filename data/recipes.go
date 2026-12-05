@@ -10,12 +10,12 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 )
 
-var Recipes = map[string]build.Recipe{
-	"gs1syntax": gs1syntax,
+func Recipes() map[string]build.Recipe {
+	return map[string]build.Recipe{"gs1syntax": gs1syntax}
 }
 
 func Pack(table, dir string) ([]byte, error) {
-	r, ok := Recipes[table]
+	r, ok := Recipes()[table]
 	if !ok {
 		return nil, fmt.Errorf("no recipe for %s", table)
 	}

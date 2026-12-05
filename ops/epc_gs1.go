@@ -97,21 +97,26 @@ func checkSGTIN(id epcID) gen.ValueProblem {
 	return ""
 }
 
-var gs1Keys = map[string][]struct{ scheme, with string }{
-	"01":   {{"sgtin", "21"}, {"upui", "235"}, {"lgtin", "10"}},
-	"00":   {{"sscc", ""}},
-	"414":  {{"sgln", ""}},
-	"8003": {{"grai", ""}},
-	"8004": {{"giai", ""}},
-	"8018": {{"gsrn", ""}},
-	"8017": {{"gsrnp", ""}},
-	"253":  {{"gdti", ""}},
-	"8010": {{"cpi", "8011"}},
-	"255":  {{"sgcn", ""}},
-	"8006": {{"itip", "21"}},
-	"401":  {{"ginc", ""}},
-	"402":  {{"gsin", ""}},
-	"417":  {{"pgln", ""}},
+// gs1KeyScheme is an EPC scheme that a GS1 key becomes, and the AI that must come with it (TDS 2.3 section 7).
+type gs1KeyScheme struct{ scheme, with string }
+
+func gs1KeysOf() map[string][]gs1KeyScheme {
+	return map[string][]gs1KeyScheme{
+		"01":   {{"sgtin", "21"}, {"upui", "235"}, {"lgtin", "10"}},
+		"00":   {{"sscc", ""}},
+		"414":  {{"sgln", ""}},
+		"8003": {{"grai", ""}},
+		"8004": {{"giai", ""}},
+		"8018": {{"gsrn", ""}},
+		"8017": {{"gsrnp", ""}},
+		"253":  {{"gdti", ""}},
+		"8010": {{"cpi", "8011"}},
+		"255":  {{"sgcn", ""}},
+		"8006": {{"itip", "21"}},
+		"401":  {{"ginc", ""}},
+		"402":  {{"gsin", ""}},
+		"417":  {{"pgln", ""}},
+	}
 }
 
 func epcFromGS1(elements []gen.Gs1Element, scheme string, cp int) (epcID, gen.ValueProblem) {
@@ -120,7 +125,7 @@ func epcFromGS1(elements []gen.Gs1Element, scheme string, cp int) (epcID, gen.Va
 		values[e.Ai] = e.Value
 	}
 	for _, e := range elements {
-		for _, k := range gs1Keys[e.Ai] {
+		for _, k := range epc.get().gs1Keys[e.Ai] {
 			if scheme != "" && k.scheme != scheme {
 				continue
 			}
@@ -210,7 +215,7 @@ func splitGS1Key(scheme, v string, values map[string]string, cp int) (epcID, gen
 		return id, ProblemCompanyPrefix
 	}
 	id.parts = parts
-	for i, p := range epcSyntaxes[scheme].parts {
+	for i, p := range epc.get().syntaxes[scheme].parts {
 		if (p == partGS3A3 || p == partPadded || p == partCPRef) && parts[i] == "" && i > 0 {
 			return id, missingSerial(scheme)
 		}

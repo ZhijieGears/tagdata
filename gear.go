@@ -19,93 +19,124 @@ import (
 var Manifest []byte
 
 type Gear struct {
-	now        func() time.Time
-	gs1        *ops.GS1Dictionary
-	gs1Missing error
+	now func() time.Time
+	gs1 func() (gs1Dictionary, error)
+}
+
+// gs1Dictionary is the gs1syntax load unit (launchpad docs/platform/performance.md section 2): the dictionary built
+// from the package, or why it is missing.
+type gs1Dictionary struct {
+	d       *ops.GS1Dictionary
+	missing error
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
-	if err != nil {
-		return nil, err
-	}
-	g := &Gear{now: time.Now}
-	switch p, err := s.Get("gs1syntax"); {
-	case errors.Is(err, datapack.ErrMissing):
-		g.gs1Missing = err
-	case err != nil:
-		return nil, err
-	default:
-		if g.gs1, err = data.GS1Of(p); err != nil {
-			return nil, err
-		}
-	}
-	return g, nil
-}
-
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
 	return Handler(g)
 }
 
+// New builds the Gear and its load units (launchpad docs/platform/performance.md section 2): the gs1syntax package
+// with the dictionary built from it, and the tables of the operations.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	packs, err := units.Data(dataDir, Manifest)
+	if err != nil {
+		return nil, nil, err
+	}
+	g := &Gear{now: time.Now, gs1: gearkit.Unit(units, "gs1syntax", func() (gs1Dictionary, error) {
+		p, err := packs.Get("gs1syntax")
+		if errors.Is(err, datapack.ErrMissing) {
+			return gs1Dictionary{missing: err}, nil
+		}
+		if err != nil {
+			return gs1Dictionary{}, err
+		}
+		d, err := data.GS1Of(p)
+		return gs1Dictionary{d: d}, err
+	})}
+	for _, u := range ops.Units() {
+		gearkit.Unit(units, u.Name, func() (struct{}, error) {
+			u.Load()
+			return struct{}{}, nil
+		})
+	}
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return g, units, nil
+}
+
+func (g *Gear) dictionary() (*ops.GS1Dictionary, error) {
+	d, err := g.gs1()
+	if err != nil {
+		return nil, err
+	}
+	return d.d, d.missing
+}
+
 func (g *Gear) ParseGs1(_ context.Context, req *gen.ParseGs1Request) (*gen.ParseGs1OK, error) {
-	if g.gs1 == nil {
-		return nil, g.gs1Missing
+	d, err := g.dictionary()
+	if err != nil {
+		return nil, err
 	}
 	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
 	today := g.now()
 	out := make([]gen.Gs1Result, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.ParseGS1(g.gs1, v, stem, today)
+		out[i] = ops.ParseGS1(d, v, stem, today)
 	}
 	return &gen.ParseGs1OK{Results: out}, nil
 }
 
 func (g *Gear) CheckGs1Key(_ context.Context, req *gen.CheckGs1KeyRequest) (*gen.CheckGs1KeyOK, error) {
-	if g.gs1 == nil {
-		return nil, g.gs1Missing
+	d, err := g.dictionary()
+	if err != nil {
+		return nil, err
 	}
 	out := make([]gen.Gs1KeyResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.CheckGS1Key(g.gs1, req.Key, v)
+		out[i] = ops.CheckGS1Key(d, req.Key, v)
 	}
 	return &gen.CheckGs1KeyOK{Results: out}, nil
 }
 
 func (g *Gear) ParseUdi(_ context.Context, req *gen.ParseUdiRequest) (*gen.ParseUdiOK, error) {
-	if g.gs1 == nil {
-		return nil, g.gs1Missing
+	d, err := g.dictionary()
+	if err != nil {
+		return nil, err
 	}
 	today := g.now()
 	out := make([]gen.UdiResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.ParseUDI(g.gs1, v, today)
+		out[i] = ops.ParseUDI(d, v, today)
 	}
 	return &gen.ParseUdiOK{Results: out}, nil
 }
 
 func (g *Gear) ParseEpc(_ context.Context, req *gen.ParseEpcRequest) (*gen.ParseEpcOK, error) {
-	if g.gs1 == nil {
-		return nil, g.gs1Missing
+	d, err := g.dictionary()
+	if err != nil {
+		return nil, err
 	}
 	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
 	cp := req.CompanyPrefixLength.Or(0)
 	today := g.now()
 	out := make([]gen.EpcResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.ParseEPC(g.gs1, v, stem, cp, today)
+		out[i] = ops.ParseEPC(d, v, stem, cp, today)
 	}
 	return &gen.ParseEpcOK{Results: out}, nil
 }
 
 func (g *Gear) EncodeEpc(_ context.Context, req *gen.EncodeEpcRequest) (*gen.EncodeEpcOK, error) {
-	if g.gs1 == nil {
-		return nil, g.gs1Missing
+	d, err := g.dictionary()
+	if err != nil {
+		return nil, err
 	}
 	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
 	today := g.now()
@@ -114,7 +145,7 @@ func (g *Gear) EncodeEpc(_ context.Context, req *gen.EncodeEpcRequest) (*gen.Enc
 	cp := req.CompanyPrefixLength.Or(0)
 	out := make([]gen.EpcResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.EncodeEPC(g.gs1, v, coding, filter, cp, stem, today)
+		out[i] = ops.EncodeEPC(d, v, coding, filter, cp, stem, today)
 	}
 	return &gen.EncodeEpcOK{Results: out}, nil
 }

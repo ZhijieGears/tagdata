@@ -40,7 +40,7 @@ func TestMain(m *testing.M) {
 		defer func() { _ = os.RemoveAll(dataDir) }()
 		for _, name := range packages {
 			args := []string{"build", name, filepath.Join("data", name, "sources"), dataDir}
-			if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+			if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
 				panic(err)
 			}
 		}
@@ -50,12 +50,20 @@ func TestMain(m *testing.M) {
 
 func testServer(t *testing.T) *httptest.Server {
 	t.Helper()
-	return serverWith(t, dataDir)
+	return serverWith(t, dataDir, gearkit.LoadModes()["eager"])
 }
 
-func serverWith(t *testing.T, dir string) *httptest.Server {
+// loadModes runs a test with the units loaded at start-up and on first use (launchpad docs/platform/performance.md
+// section 2).
+func loadModes(t *testing.T, test func(t *testing.T, c gearkit.Config)) {
+	for name, c := range gearkit.LoadModes() {
+		t.Run(name, func(t *testing.T) { test(t, c) })
+	}
+}
+
+func serverWith(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	g, err := New(dir)
+	g, _, err := New(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -132,7 +140,10 @@ func TestManifestListsEveryOperation(t *testing.T) {
 }
 
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t)
+	loadModes(t, func(t *testing.T, c gearkit.Config) { casesOverHTTP(t, serverWith(t, dataDir, c)) })
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	paths := paths(t)
 	files, _ := filepath.Glob(filepath.Join("tests", "cases", "*.json"))
 	if len(files) != len(paths) {
@@ -225,7 +236,10 @@ func TestRejectedRequests(t *testing.T) {
 }
 
 func TestOperationsWithoutTheirDataPackage(t *testing.T) {
-	s := serverWith(t, t.TempDir())
+	loadModes(t, func(t *testing.T, c gearkit.Config) { withoutTheirDataPackage(t, serverWith(t, t.TempDir(), c)) })
+}
+
+func withoutTheirDataPackage(t *testing.T, s *httptest.Server) {
 	for path, req := range map[string]any{
 		"/gs1/parse":     map[string]any{"values": []string{"(01)09520123456788"}},
 		"/gs1/key/check": map[string]any{"key": "gtin", "values": []string{"09520123456788"}},
@@ -252,7 +266,7 @@ func TestOperationsWithoutTheirDataPackage(t *testing.T) {
 
 func TestManifestListsTheBuiltPackages(t *testing.T) {
 	for _, name := range packages {
-		if err := build.Run(Manifest, data.Recipes, []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
+		if err := build.Run(Manifest, data.Recipes(), []string{"release", name, filepath.Join(dataDir, name+".gpk")}, io.Discard); err != nil {
 			t.Error(err)
 		}
 	}

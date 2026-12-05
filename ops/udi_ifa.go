@@ -82,7 +82,7 @@ func readIFA(fields []string) (*udi, gen.ValueProblem) {
 			switch {
 			case v == "" || len(v) > ifaMaxLot:
 				p = ProblemLength
-			case !inSet(cset82Set, v):
+			case !inSet(cset82Chars, v):
 				p = ProblemCharset
 			case id == "1T" && !u.setLot(v), id == "S" && !u.setSerial(v):
 				p = ProblemDuplicateIdentifier

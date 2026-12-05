@@ -21,10 +21,10 @@ func fail(p gen.ValueProblem, pos, n int) *lintErr { return &lintErr{p, pos, n} 
 
 type gs1Linter func(d *GS1Dictionary, s string) *lintErr
 
-var gs1Linters map[string]gs1Linter
-
-func init() {
-	gs1Linters = map[string]gs1Linter{
+// gs1Linters gives the linter of each name in the GS1 Barcode Syntax Dictionary 2026-01-27; the dictionary resolves
+// them when it is built.
+func gs1Linters() map[string]gs1Linter {
+	return map[string]gs1Linter{
 		"couponcode": lintCouponCode, "couponposoffer": lintCouponPosOffer,
 		"csum": lintCsum, "csumalpha": lintCsumAlpha, "gcppos1": lintGcpPos1, "gcppos2": lintGcpPos2,
 		"hasnondigit": lintHasNonDigit, "hh": lintHH, "hhmi": lintHHMI, "hyphen": lintHyphen, "iban": lintIban,
@@ -46,35 +46,29 @@ const (
 	cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 )
 
-type charset [256]bool
+// charset is a set of ASCII bytes as a 128-bit mask. The sets are literals, so nothing is built at package init
+// (launchpad docs/platform/performance.md section 2); TestCharsetsHoldTheirCharacters checks each against its characters.
+type charset [2]uint64
 
-func newCharset(chars string) *charset {
-	var c charset
-	for i := 0; i < len(chars); i++ {
-		c[chars[i]] = true
-	}
-	return &c
-}
+func (c charset) has(b byte) bool { return b < 128 && c[b>>6]&(1<<(b&63)) != 0 }
 
 var (
-	digitSet  = newCharset("0123456789")
-	cset82Set = newCharset(cset82)
-	cset39Set = newCharset(cset39)
-	cset64Set = newCharset(cset64)
+	cset39Set = charset{0x3ffa00800000000, 0x7fffffe}
+	cset64Set = charset{0x3ff200000000000, 0x7fffffe87fffffe}
 )
 
-func lintCharset(set *charset, s string) *lintErr {
+func lintCharset(set charset, s string) *lintErr {
 	for i := 0; i < len(s); i++ {
-		if !set[s[i]] {
+		if !set.has(s[i]) {
 			return fail(ProblemCharset, i, 1)
 		}
 	}
 	return nil
 }
 
-func lintNumeric(s string) *lintErr { return lintCharset(digitSet, s) }
+func lintNumeric(s string) *lintErr { return lintCharset(digitChars, s) }
 
-func lintCset82(s string) *lintErr { return lintCharset(cset82Set, s) }
+func lintCset82(s string) *lintErr { return lintCharset(cset82Chars, s) }
 
 func lintCset39(s string) *lintErr { return lintCharset(cset39Set, s) }
 

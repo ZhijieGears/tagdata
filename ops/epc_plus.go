@@ -44,18 +44,6 @@ var plusCodings = []*plusCoding{
 	{name: "sgtin++", scheme: "sgtin", header: 0xFD, ais: []string{"01", "21"}, host: true},
 }
 
-var (
-	plusByHeader [256]*plusCoding
-	plusByName   = map[string]*plusCoding{}
-)
-
-func init() {
-	for _, c := range plusCodings {
-		plusByHeader[c.header] = c
-		plusByName[c.name] = c
-	}
-}
-
 // dateTypes are the AIs of the 4-bit date type indicator of the prioritised date (TDS 2.3 14.5.3).
 var dateTypes = []string{"11", "13", "15", "16", "17", "7006", "7007"}
 
@@ -128,7 +116,7 @@ func encodePlus(c *plusCoding, filter int, elems []aiValue, host string) ([]byte
 	for _, ai := range c.ais {
 		v, ok := values[ai]
 		if !ok {
-			encodeAlnum(w, "", aiEncodings[ai].first)
+			encodeAlnum(w, "", epc.get().aiEncodings[ai].first)
 			continue
 		}
 		if p := encodeAI(w, ai, v); p != "" {
@@ -255,9 +243,11 @@ func indexOf(list []string, s string) int {
 // Optimisation Table A of TDS 2.3 14.5.16: the 7-bit values that stand for subdomains and top-level domains; the
 // other 7-bit values are ASCII, except 0000000 to 0000011 (Tables B1 to B4) and the reserved 0000100 to 0011101,
 // 0100100 and 1000000.
-var hostSeq7 = map[string]int{
-	"qr.": 0x1E, "www.": 0x1F, "id.": 0x20, ".com": 0x5B, ".org": 0x5C, ".net": 0x5D, ".int": 0x5E, ".edu": 0x60,
-	".gov": 0x7B, ".mil": 0x7C, ".biz": 0x7D, ".eco": 0x7E, ".med": 0x7F,
+func hostSeq7Of() map[string]int {
+	return map[string]int{
+		"qr.": 0x1E, "www.": 0x1F, "id.": 0x20, ".com": 0x5B, ".org": 0x5C, ".net": 0x5D, ".int": 0x5E, ".edu": 0x60,
+		".gov": 0x7B, ".mil": 0x7C, ".biz": 0x7D, ".eco": 0x7E, ".med": 0x7F,
+	}
 }
 
 // Optimisation Tables B1 to B4 of TDS 2.3 14.5.16, indexed by the second 7 bits after 0000000 to 0000011. B3 prints
@@ -269,28 +259,28 @@ var hostSeq14 = [4][]string{
 	{".tech"},
 }
 
-var (
-	hostText7  [128]string
-	hostCode14 = map[string]int{}
-	// The characters of a hostname: those of a host name and port (RFC 3986 3.2.2, 3.2.3) that are in GS1 character
-	// set 82 (TDS 2.3 14.5.16.1).
-	hostChars = newCharset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-.:")
-)
+// The characters of a hostname: those of a host name and port (RFC 3986 3.2.2, 3.2.3) that are in GS1 character
+// set 82 (TDS 2.3 14.5.16.1).
+var hostChars = charset{0x7ff600000000000, 0x7fffffe07fffffe}
 
-func init() {
+// hostTablesOf gives the text of each 7-bit value and the 14-bit value of each sequence of Tables B1 to B4 (TDS 2.3
+// 14.5.16).
+func hostTablesOf(seq7 map[string]int) (text7 [128]string, code14 map[string]int) {
 	for c := 0x21; c < 0x80; c++ {
 		if c != 0x24 && c != 0x40 {
-			hostText7[c] = string(rune(c))
+			text7[c] = string(rune(c))
 		}
 	}
-	for s, c := range hostSeq7 {
-		hostText7[c] = s
+	for s, c := range seq7 {
+		text7[c] = s
 	}
+	code14 = map[string]int{}
 	for t, list := range hostSeq14 {
 		for i, s := range list {
-			hostCode14[s] = t<<7 | i
+			code14[s] = t<<7 | i
 		}
 	}
+	return text7, code14
 }
 
 func validHost(h string) bool { return h != "" && len(h) <= 63 && inSet(hostChars, h) }
@@ -302,17 +292,18 @@ func encodeHost(w *bitWriter, h string) gen.ValueProblem {
 	if !validHost(h) {
 		return ProblemHostname
 	}
+	t := epc.get()
 	n := len(h)
 	units := make([]int, n+1)
 	step := make([]int, n)
 	for i := n - 1; i >= 0; i-- {
 		units[i], step[i] = units[i+1]+1, 1
-		for s := range hostSeq7 {
+		for s := range t.hostSeq7 {
 			if strings.HasPrefix(h[i:], s) && (units[i+len(s)]+1 < units[i] || (units[i+len(s)]+1 == units[i] && len(s) > step[i])) {
 				units[i], step[i] = units[i+len(s)]+1, len(s)
 			}
 		}
-		for s := range hostCode14 {
+		for s := range t.hostCode14 {
 			if strings.HasPrefix(h[i:], s) && (units[i+len(s)]+2 < units[i] || (units[i+len(s)]+2 == units[i] && len(s) > step[i])) {
 				units[i], step[i] = units[i+len(s)]+2, len(s)
 			}
@@ -331,9 +322,9 @@ func encodeHost(w *bitWriter, h string) gen.ValueProblem {
 	w.writeInt(units[0], 6)
 	for i := 0; i < n; i += step[i] {
 		s := h[i : i+step[i]]
-		if c, ok := hostCode14[s]; ok {
+		if c, ok := t.hostCode14[s]; ok {
 			w.writeInt(c, 14)
-		} else if c, ok := hostSeq7[s]; ok {
+		} else if c, ok := t.hostSeq7[s]; ok {
 			w.writeInt(c, 7)
 		} else {
 			w.writeInt(int(s[0]), 7)
@@ -343,6 +334,7 @@ func encodeHost(w *bitWriter, h string) gen.ValueProblem {
 }
 
 func decodeHost(r *bitReader) (string, gen.ValueProblem) {
+	t := epc.get()
 	if r.left() < 7 {
 		return "", ProblemLength
 	}
@@ -372,10 +364,10 @@ func decodeHost(r *bitReader) (string, gen.ValueProblem) {
 				b.WriteString(hostSeq14[c][i])
 				continue
 			}
-			if hostText7[c] == "" {
+			if t.hostText7[c] == "" {
 				return "", ProblemHostname
 			}
-			b.WriteString(hostText7[c])
+			b.WriteString(t.hostText7[c])
 		}
 		h = b.String()
 	}

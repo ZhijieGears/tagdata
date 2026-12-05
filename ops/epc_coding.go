@@ -163,24 +163,12 @@ var codings = []*coding{
 	},
 }
 
-var (
-	codingByHeader [256]*coding
-	codingByName   = map[string]*coding{}
-)
-
-func init() {
-	for _, c := range codings {
-		codingByHeader[c.header] = c
-		codingByName[c.name] = c
-	}
-}
-
 // decodeBits reads an EPC binary encoding (TDS 2.3 14.4): the coding scheme, the filter value and the EPC.
 func decodeBits(r *bitReader) (*coding, int, epcID, gen.ValueProblem) {
 	if r.left() < 8 {
 		return nil, 0, epcID{}, ProblemLength
 	}
-	c := codingByHeader[r.readByte(8)]
+	c := epc.get().codingByHeader[r.readByte(8)]
 	if c == nil {
 		return nil, 0, epcID{}, ProblemHeader
 	}
@@ -260,7 +248,7 @@ func (s segment) decode(r *bitReader, parts []string) ([]string, gen.ValueProble
 			if c < 0x20 {
 				c |= 0x40
 			}
-			if !cageChars[c] {
+			if !cageChars.has(c) {
 				return parts, ProblemCharset
 			}
 			b = append(b, c)
@@ -276,7 +264,7 @@ func (s segment) decode(r *bitReader, parts []string) ([]string, gen.ValueProble
 			if i == 0 && c == ' ' {
 				continue
 			}
-			if !cageChars[c] {
+			if !cageChars.has(c) {
 				return parts, ProblemCharset
 			}
 			b = append(b, c)
@@ -377,7 +365,7 @@ func readSevenBit(r *bitReader, bits, max int) (string, gen.ValueProblem) {
 		if c == 0 {
 			break
 		}
-		if !cset82Chars[c] {
+		if !cset82Chars.has(c) {
 			return "", ProblemCharset
 		}
 		b = append(b, c)
@@ -410,7 +398,7 @@ func readSixBit(r *bitReader, max int) (string, gen.ValueProblem) {
 		if c < 0x20 {
 			c |= 0x40
 		}
-		if !sixBitChars[c] {
+		if !sixBitChars.has(c) {
 			return "", ProblemCharset
 		}
 		b = append(b, c)
