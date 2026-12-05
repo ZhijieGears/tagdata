@@ -1,0 +1,80 @@
+package compare
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+type Input struct {
+	Value  string
+	Params map[string]any
+	Want   string
+}
+
+func root(parts ...string) string { return filepath.Join(append([]string{"..", ".."}, parts...)...) }
+
+type gs1Case struct {
+	Params        map[string]any `json:"params"`
+	Value         string         `json:"value"`
+	Valid         bool           `json:"valid"`
+	Form          string         `json:"form"`
+	Bracketed     string         `json:"bracketed"`
+	DigitalLink   string         `json:"digital_link"`
+	Normalized    string         `json:"normalized"`
+	ElementString string         `json:"element_string"`
+}
+
+func cases(file string) []gs1Case {
+	b, err := os.ReadFile(root("tests", "cases", file))
+	if err != nil {
+		panic(err)
+	}
+	var f struct {
+		Cases []gs1Case `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		panic(err)
+	}
+	return f.Cases
+}
+
+const invalid = "invalid"
+
+func aiInputs() []Input {
+	var out []Input
+	for _, c := range cases("parse-gs1.json") {
+		if c.Params == nil && !isURI(c.Value) {
+			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, c.Bracketed)})
+		}
+	}
+	return out
+}
+
+func dlInputs() []Input {
+	var out []Input
+	for _, c := range cases("parse-gs1.json") {
+		if c.Params == nil && isURI(c.Value) {
+			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, c.Bracketed+" "+c.DigitalLink)})
+		}
+	}
+	return out
+}
+
+func keyInputs() []Input {
+	var out []Input
+	for _, c := range cases("check-gs1-key.json") {
+		out = append(out, Input{Value: c.Value, Params: c.Params, Want: ifValid(c.Valid, c.Normalized)})
+	}
+	return out
+}
+
+func ifValid(valid bool, s string) string {
+	if valid {
+		return s
+	}
+	return invalid
+}
+
+func isURI(v string) bool { return strings.HasPrefix(strings.ToLower(v), "http") }

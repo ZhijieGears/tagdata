@@ -1,0 +1,1966 @@
+{
+ "operation": "parseGs1",
+ "note": "Inputs mostly from the unit tests of the GS1 Barcode Syntax Engine 1.4.1 (ai.c, dl.c, scandata.c, gs1encoders.c). Every case agrees with that engine on validity, bracketed AI data and the Digital Link URI, except where this Gear differs by design: ]E0 and ]E4 primary data is read as AI (01), plain data that is not a Digital Link URI is not_gs1, and a scheme in mixed case (HtTp://) is not a Digital Link URI. Dates are read on 2026-12-04.",
+ "cases": [
+  {
+   "value": "(00)123456789012345670",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "00",
+   "linter": "csum",
+   "markup": "(00)12345678901234567|0|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(00)123456789012345675",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "123456789012345675"
+    }
+   ],
+   "bracketed": "(00)123456789012345675",
+   "element_string": "00123456789012345675",
+   "digital_link": "https://id.gs1.org/00/123456789012345675"
+  },
+  {
+   "value": "(01)12312312312326",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    }
+   ],
+   "bracketed": "(01)12312312312326",
+   "element_string": "0112312312312326",
+   "digital_link": "https://id.gs1.org/01/12312312312326"
+  },
+  {
+   "value": "(01)12312312312326(01)12312312312326(10)ABC123(99)XYZ789",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "XYZ789"
+    }
+   ],
+   "bracketed": "(01)12312312312326(01)12312312312326(10)ABC123(99)XYZ789",
+   "element_string": "0112312312312326011231231231232610ABC123\u001d99XYZ789",
+   "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789"
+  },
+  {
+   "value": "(01)12312312312326(10)ABC123(10)ABC123(99)XYZ789",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "XYZ789"
+    }
+   ],
+   "bracketed": "(01)12312312312326(10)ABC123(10)ABC123(99)XYZ789",
+   "element_string": "011231231231232610ABC123\u001d10ABC123\u001d99XYZ789",
+   "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789"
+  },
+  {
+   "value": "(01)12312312312326(10)ABC123(99)XYZ789(99)XYZ789",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "XYZ789"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "XYZ789"
+    }
+   ],
+   "bracketed": "(01)12312312312326(10)ABC123(99)XYZ789(99)XYZ789",
+   "element_string": "011231231231232610ABC123\u001d99XYZ789\u001d99XYZ789",
+   "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789"
+  },
+  {
+   "value": "(01)12312312312326(21)abc123",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "21",
+     "title": "SERIAL",
+     "value": "abc123"
+    }
+   ],
+   "bracketed": "(01)12312312312326(21)abc123",
+   "element_string": "011231231231232621abc123",
+   "digital_link": "https://id.gs1.org/01/12312312312326/21/abc123"
+  },
+  {
+   "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "22",
+     "title": "CPV",
+     "value": "ABC"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "DEF"
+    },
+    {
+     "ai": "21",
+     "title": "SERIAL",
+     "value": "GHI"
+    }
+   ],
+   "bracketed": "(01)12312312312326(22)ABC(10)DEF(21)GHI",
+   "element_string": "011231231231232622ABC\u001d10DEF\u001d21GHI",
+   "digital_link": "https://id.gs1.org/01/12312312312326/22/ABC/10/DEF/21/GHI"
+  },
+  {
+   "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI(95)INT",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312326"
+    },
+    {
+     "ai": "22",
+     "title": "CPV",
+     "value": "ABC"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "DEF"
+    },
+    {
+     "ai": "21",
+     "title": "SERIAL",
+     "value": "GHI"
+    },
+    {
+     "ai": "95",
+     "title": "INTERNAL",
+     "value": "INT"
+    }
+   ],
+   "bracketed": "(01)12312312312326(22)ABC(10)DEF(21)GHI(95)INT",
+   "element_string": "011231231231232622ABC\u001d10DEF\u001d21GHI\u001d95INT",
+   "digital_link": "https://id.gs1.org/01/12312312312326/22/ABC/10/DEF/21/GHI?95=INT"
+  },
+  {
+   "value": "(00)A23456789012345675",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "00",
+   "linter": "csetnumeric",
+   "markup": "(00)|A|23456789012345675",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01) 12312312312333",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)123456789012312(10)12345",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(10)(11)98765",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "10",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12312312312326(99)000001(89)XXX(95)INT",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "89",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(3333)333333(3338)030333",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "3338",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(1)12345",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "1",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(02)12345678901231",
+   "valid": false,
+   "problems": [
+    "exclusive_ai"
+   ],
+   "ai": "02",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(02)12345678901231(99)ABC123",
+   "valid": false,
+   "problems": [
+    "exclusive_ai"
+   ],
+   "ai": "02",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(255)5412345000150",
+   "valid": false,
+   "problems": [
+    "exclusive_ai"
+   ],
+   "ai": "01",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(250)ABC123",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "250",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)12345678901231(3925)12599",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "3925",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(02)12345678901231",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "02",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(01)95012345678903(11)131313",
+   "valid": false,
+   "problems": [
+    "date"
+   ],
+   "ai": "11",
+   "linter": "yymmd0",
+   "markup": "(11)13|13|13",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(1",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(10)12345(11)",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "ai": "11",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(15",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(10) ",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "10",
+   "linter": "cset82",
+   "markup": "(10)| |",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(253)1234567890128(8030)ABC123",
+   "valid": false,
+   "problems": [
+    "serial_required"
+   ],
+   "ai": "253",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(3910)9870",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "3910",
+   "linter": "iso4217",
+   "markup": "(3910)|987|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(400)ABC(400)AB",
+   "valid": false,
+   "problems": [
+    "conflicting_ai"
+   ],
+   "ai": "400",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(401)123",
+   "valid": false,
+   "problems": [
+    "company_prefix"
+   ],
+   "ai": "401",
+   "linter": "gcppos1",
+   "markup": "(401)|123|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(426)987",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "426",
+   "linter": "iso3166",
+   "markup": "(426)|987|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4300)ABC%0g",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "ai": "4300",
+   "linter": "pcenc",
+   "markup": "(4300)ABC|%0g|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4307)AA",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "4307",
+   "linter": "iso3166alpha2",
+   "markup": "(4307)|AA|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4309)00000000003600000001",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "4309",
+   "linter": "longitude",
+   "markup": "(4309)0000000000|3600000001|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4309)18000000010000000000",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "4309",
+   "linter": "latitude",
+   "markup": "(4309)|1800000001|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4321)2",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "4321",
+   "linter": "yesno",
+   "markup": "(4321)|2|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4324)2012252360",
+   "valid": false,
+   "problems": [
+    "time"
+   ],
+   "ai": "4324",
+   "linter": "hhmi",
+   "markup": "(4324)20122523|60|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4326)201200",
+   "valid": false,
+   "problems": [
+    "date"
+   ],
+   "ai": "4326",
+   "linter": "yymmdd",
+   "markup": "(4326)2012|00|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(4330)000000X",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "4330",
+   "linter": "hyphen",
+   "markup": "(4330)000000|X|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(7030)987ABC",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "7030",
+   "linter": "iso3166999",
+   "markup": "(7030)|987|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(7040)1AB=",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "7040",
+   "linter": "importeridx",
+   "markup": "(7040)1AB|=|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(7252)5",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "7252",
+   "linter": "iso5218",
+   "markup": "(7252)|5|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(7258)0/3",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "7258",
+   "linter": "posinseqslash",
+   "markup": "(7258)|0|/3",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(7258)111",
+   "valid": false,
+   "problems": [
+    "format"
+   ],
+   "ai": "7258",
+   "linter": "posinseqslash",
+   "markup": "(7258)|111|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8001)12340000012311",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "8001",
+   "linter": "nonzero",
+   "markup": "(8001)1234|00000|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8001)12341234512321",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "8001",
+   "linter": "winding",
+   "markup": "(8001)123412345123|2|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8003)112345678901281234567890123456",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "8003",
+   "linter": "zero",
+   "markup": "(8003)|1|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8007)AB12345678901234",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "8007",
+   "linter": "iban",
+   "markup": "(8007)|AB|12345678901234",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8007)FR1234",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "8007",
+   "linter": "iban",
+   "markup": "(8007)|FR1234|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8007)FR12345678901234",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "8007",
+   "linter": "iban",
+   "markup": "(8007)FR|12|345678901234",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8007)FR12_45678901234",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "8007",
+   "linter": "iban",
+   "markup": "(8007)FR12|_|45678901234",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8008)201225230060",
+   "valid": false,
+   "problems": [
+    "time"
+   ],
+   "ai": "8008",
+   "linter": "ss",
+   "markup": "(8008)2012252300|60|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8010)123456_",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "8010",
+   "linter": "cset39",
+   "markup": "(8010)123456|_|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8011)023456789012",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "8011",
+   "linter": "nozeroprefix",
+   "markup": "(8011)|0|23456789012",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8013)123456ABXX",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "8013",
+   "linter": "csumalpha",
+   "markup": "(8013)123456AB|XX|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8013)A",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "8013",
+   "linter": "csumalpha",
+   "markup": "(8013)|A|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8026)123456789012310099",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "8026",
+   "linter": "pieceoftotal",
+   "markup": "(8026)12345678901231|00|99",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8030)123=",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "8030",
+   "linter": "cset64",
+   "markup": "(8030)123|=|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8110)012345",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8110",
+   "linter": "couponcode",
+   "markup": "(8110)0|12345|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8110)0123456123456",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8110",
+   "linter": "couponcode",
+   "markup": "(8110)|0123456123456|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8110)01234561234560",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8110",
+   "linter": "couponcode",
+   "markup": "(8110)0123456123456|0|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8112)0",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8112",
+   "linter": "couponposoffer",
+   "markup": "(8112)|0|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8112)00123456",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8112",
+   "linter": "couponposoffer",
+   "markup": "(8112)|00123456|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(8112)00123456123456",
+   "valid": false,
+   "problems": [
+    "coupon"
+   ],
+   "ai": "8112",
+   "linter": "couponposoffer",
+   "markup": "(8112)|00123456123456|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "HTTP://a/00/006141411234567890",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "006141411234567890"
+    }
+   ],
+   "bracketed": "(00)006141411234567890",
+   "element_string": "00006141411234567890",
+   "digital_link": "https://id.gs1.org/00/006141411234567890"
+  },
+  {
+   "value": "HTTPS://a/00/006141411234567890",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "006141411234567890"
+    }
+   ],
+   "bracketed": "(00)006141411234567890",
+   "element_string": "00006141411234567890",
+   "digital_link": "https://id.gs1.org/00/006141411234567890"
+  },
+  {
+   "value": "HTTPS://example.com/01/12312312312333?99=TEST",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "TEST"
+    }
+   ],
+   "bracketed": "(01)12312312312333(99)TEST",
+   "element_string": "011231231231233399TEST",
+   "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST"
+  },
+  {
+   "value": "http://a/00/006141411234567890",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "006141411234567890"
+    }
+   ],
+   "bracketed": "(00)006141411234567890",
+   "element_string": "00006141411234567890",
+   "digital_link": "https://id.gs1.org/00/006141411234567890"
+  },
+  {
+   "value": "https://0300.0250.01.01/01/12312312312333",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    }
+   ],
+   "bracketed": "(01)12312312312333",
+   "element_string": "0112312312312333",
+   "digital_link": "https://id.gs1.org/01/12312312312333"
+  },
+  {
+   "value": "https://0xC0.0xA8.0x01.0x01/01/12312312312333",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    }
+   ],
+   "bracketed": "(01)12312312312333",
+   "element_string": "0112312312312333",
+   "digital_link": "https://id.gs1.org/01/12312312312333"
+  },
+  {
+   "value": "https://192.0.2.1/01/12312312312333",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    }
+   ],
+   "bracketed": "(01)12312312312333",
+   "element_string": "0112312312312333",
+   "digital_link": "https://id.gs1.org/01/12312312312333"
+  },
+  {
+   "value": "https://3232235777/01/12312312312333",
+   "valid": true,
+   "problems": [],
+   "form": "digital_link",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    }
+   ],
+   "bracketed": "(01)12312312312333",
+   "element_string": "0112312312312333",
+   "digital_link": "https://id.gs1.org/01/12312312312333"
+  },
+  {
+   "value": "HtTp://a/b/00/006141411234567890",
+   "valid": false,
+   "problems": [
+    "not_gs1"
+   ],
+   "elements": []
+  },
+  {
+   "value": "http://",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "http:///",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "http://a",
+   "valid": false,
+   "problems": [
+    "syntax"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "http://a/",
+   "valid": false,
+   "problems": [
+    "no_primary_key"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "http://a/b",
+   "valid": false,
+   "problems": [
+    "no_primary_key"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "http://a/b/",
+   "valid": false,
+   "problems": [
+    "no_primary_key"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/02345673",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333/10/",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "10",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333?99=",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "99",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/1231231231233%003",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "01",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333/22/ABC%2d123?99=ABC&98=XYZ+987",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "98",
+   "linter": "cset82",
+   "markup": "(98)XYZ| |987",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333/99/ABC",
+   "valid": false,
+   "problems": [
+    "key_qualifiers"
+   ],
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333?89=TESTING&99=ABC%2d123&88=XYZ",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "89",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://a/01/12312312312333?99=ABC&999=faux",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "999",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://example.com/01/09520123456788?99=XYZ&89=ABC123",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "ai": "89",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://example.com/01/09520123456788?10=ABC123",
+   "valid": false,
+   "problems": [
+    "belongs_in_path"
+   ],
+   "ai": "10",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "https://id.gs1.org/01/09520123456788/10/ABC123?99=XYZ789&01=09520123456788",
+   "valid": false,
+   "problems": [
+    "duplicate_ai"
+   ],
+   "ai": "01",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "00006141411234567890",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "006141411234567890"
+    }
+   ],
+   "bracketed": "(00)006141411234567890",
+   "element_string": "00006141411234567890",
+   "digital_link": "https://id.gs1.org/00/006141411234567890"
+  },
+  {
+   "value": "0000614141123456789099ABC",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "006141411234567890"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "ABC"
+    }
+   ],
+   "bracketed": "(00)006141411234567890(99)ABC",
+   "element_string": "0000614141123456789099ABC",
+   "digital_link": "https://id.gs1.org/00/006141411234567890?99=ABC"
+  },
+  {
+   "value": "00952012345678912345",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "952012345678912345"
+    }
+   ],
+   "bracketed": "(00)952012345678912345",
+   "element_string": "00952012345678912345",
+   "digital_link": "https://id.gs1.org/00/952012345678912345"
+  },
+  {
+   "value": "0095201234567891234502095201234567883725\u001d10ABC123",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "952012345678912345"
+    },
+    {
+     "ai": "02",
+     "title": "CONTENT",
+     "value": "09520123456788"
+    },
+    {
+     "ai": "37",
+     "title": "COUNT",
+     "value": "25"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    }
+   ],
+   "bracketed": "(00)952012345678912345(02)09520123456788(37)25(10)ABC123",
+   "element_string": "0095201234567891234502095201234567883725\u001d10ABC123",
+   "digital_link": "https://id.gs1.org/00/952012345678912345?02=09520123456788&37=25&10=ABC123"
+  },
+  {
+   "value": "0100000002345673",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "00000002345673"
+    }
+   ],
+   "bracketed": "(01)00000002345673",
+   "element_string": "0100000002345673",
+   "digital_link": "https://id.gs1.org/01/00000002345673"
+  },
+  {
+   "value": "0100416000336108",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "00416000336108"
+    }
+   ],
+   "bracketed": "(01)00416000336108",
+   "element_string": "0100416000336108",
+   "digital_link": "https://id.gs1.org/01/00416000336108"
+  },
+  {
+   "value": "0102112345678900",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "02112345678900"
+    }
+   ],
+   "bracketed": "(01)02112345678900",
+   "element_string": "0102112345678900",
+   "digital_link": "https://id.gs1.org/01/02112345678900"
+  },
+  {
+   "value": "0109520123456788",
+   "valid": true,
+   "problems": [],
+   "form": "element_string",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    }
+   ],
+   "bracketed": "(01)09520123456788",
+   "element_string": "0109520123456788",
+   "digital_link": "https://id.gs1.org/01/09520123456788"
+  },
+  {
+   "value": "00SHORT",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "00",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "011234567890123",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "011234567890123\u001d",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "010952012345678899XYZ\u001d89ABC123",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "01123456789012312",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "236ABC123",
+   "valid": false,
+   "problems": [
+    "unknown_ai"
+   ],
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "0112312312312334",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "01",
+   "linter": "csum",
+   "markup": "(01)1231231231233|4|",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "011234567890123A",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "01",
+   "linter": "csetnumeric",
+   "markup": "(01)1234567890123|A|",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "1012345",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "10",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "1012345(",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "10",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "1012345(11)991225",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "10",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "99ABC\u001d99XYZ",
+   "valid": false,
+   "problems": [
+    "conflicting_ai"
+   ],
+   "ai": "99",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "99ABC~",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "99",
+   "linter": "cset82",
+   "markup": "(99)ABC|~|",
+   "form": "element_string",
+   "elements": []
+  },
+  {
+   "value": "]C1011231231231233310ABC123",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]C1",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    }
+   ],
+   "bracketed": "(01)12312312312333(10)ABC123",
+   "element_string": "011231231231233310ABC123",
+   "digital_link": "https://id.gs1.org/01/12312312312333/10/ABC123"
+  },
+  {
+   "value": "]C10112312312312333235XYZ",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]C1",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "235",
+     "title": "TPX",
+     "value": "XYZ"
+    }
+   ],
+   "bracketed": "(01)12312312312333(235)XYZ",
+   "element_string": "0112312312312333235XYZ",
+   "digital_link": "https://id.gs1.org/01/12312312312333/235/XYZ"
+  },
+  {
+   "value": "]C199ABC",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]C1",
+   "elements": [
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "ABC"
+    }
+   ],
+   "bracketed": "(99)ABC",
+   "element_string": "99ABC"
+  },
+  {
+   "value": "]E02112345678900",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]E0",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "02112345678900"
+    }
+   ],
+   "bracketed": "(01)02112345678900",
+   "element_string": "0102112345678900",
+   "digital_link": "https://id.gs1.org/01/02112345678900"
+  },
+  {
+   "value": "]E402345673",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]E4",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "00000002345673"
+    }
+   ],
+   "bracketed": "(01)00000002345673",
+   "element_string": "0100000002345673",
+   "digital_link": "https://id.gs1.org/01/00000002345673"
+  },
+  {
+   "value": "]J0https://example.com/01/12312312312333?99=TEST",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]J0",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "TEST"
+    }
+   ],
+   "bracketed": "(01)12312312312333(99)TEST",
+   "element_string": "011231231231233399TEST",
+   "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST"
+  },
+  {
+   "value": "]J1011231231231233310ABC123",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]J1",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC123"
+    }
+   ],
+   "bracketed": "(01)12312312312333(10)ABC123",
+   "element_string": "011231231231233310ABC123",
+   "digital_link": "https://id.gs1.org/01/12312312312333/10/ABC123"
+  },
+  {
+   "value": "]Q1HTTPS://example.com/01/12312312312333?99=TEST",
+   "valid": true,
+   "problems": [],
+   "form": "scan_data",
+   "symbology_identifier": "]Q1",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "12312312312333"
+    },
+    {
+     "ai": "99",
+     "title": "INTERNAL",
+     "value": "TEST"
+    }
+   ],
+   "bracketed": "(01)12312312312333(99)TEST",
+   "element_string": "011231231231233399TEST",
+   "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST"
+  },
+  {
+   "value": "]C101123123123133^10ABC",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "01",
+   "linter": "csetnumeric",
+   "markup": "(01)123123123133|^|1",
+   "form": "scan_data",
+   "symbology_identifier": "]C1",
+   "elements": []
+  },
+  {
+   "value": "]C12356789012345610ABC",
+   "valid": false,
+   "problems": [
+    "missing_ai"
+   ],
+   "ai": "235",
+   "form": "scan_data",
+   "symbology_identifier": "]C1",
+   "elements": []
+  },
+  {
+   "value": "]E0123456789012",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "scan_data",
+   "symbology_identifier": "]E0",
+   "elements": []
+  },
+  {
+   "value": "]E012345678901234",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "scan_data",
+   "symbology_identifier": "]E0",
+   "elements": []
+  },
+  {
+   "value": "]E41234567",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "scan_data",
+   "symbology_identifier": "]E4",
+   "elements": []
+  },
+  {
+   "value": "]E01234ABC890123",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "01",
+   "form": "scan_data",
+   "symbology_identifier": "]E0",
+   "elements": []
+  },
+  {
+   "value": "]E02112345678901",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "01",
+   "form": "scan_data",
+   "symbology_identifier": "]E0",
+   "elements": []
+  },
+  {
+   "value": "]J0TESTING",
+   "valid": false,
+   "problems": [
+    "not_gs1"
+   ],
+   "form": "scan_data",
+   "symbology_identifier": "]J0",
+   "elements": []
+  },
+  {
+   "value": "]Q1https://a/NOPRIMARYAI",
+   "valid": false,
+   "problems": [
+    "no_primary_key"
+   ],
+   "form": "scan_data",
+   "symbology_identifier": "]Q1",
+   "elements": []
+  },
+  {
+   "value": "(01)09520123456788(17)750101(11)760101",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    },
+    {
+     "ai": "17",
+     "title": "USE BY or EXPIRY",
+     "value": "750101",
+     "date": "2075-01-01"
+    },
+    {
+     "ai": "11",
+     "title": "PROD DATE",
+     "value": "760101",
+     "date": "2076-01-01"
+    }
+   ],
+   "bracketed": "(01)09520123456788(17)750101(11)760101",
+   "element_string": "01095201234567881775010111760101",
+   "digital_link": "https://id.gs1.org/01/09520123456788?17=750101&11=760101"
+  },
+  {
+   "value": "(01)09520123456788(17)251200",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    },
+    {
+     "ai": "17",
+     "title": "USE BY or EXPIRY",
+     "value": "251200",
+     "month": "2025-12"
+    }
+   ],
+   "bracketed": "(01)09520123456788(17)251200",
+   "element_string": "010952012345678817251200",
+   "digital_link": "https://id.gs1.org/01/09520123456788?17=251200"
+  },
+  {
+   "value": "(7007)251201251231(01)09520123456788",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "7007",
+     "title": "HARVEST DATE",
+     "value": "251201251231",
+     "date": "2025-12-01"
+    },
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    }
+   ],
+   "bracketed": "(7007)251201251231(01)09520123456788",
+   "element_string": "7007251201251231\u001d0109520123456788",
+   "digital_link": "https://id.gs1.org/01/09520123456788?7007=251201251231"
+  },
+  {
+   "value": "(01)09520123456788(10)A\\(B",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "A(B"
+    }
+   ],
+   "bracketed": "(01)09520123456788(10)A\\(B",
+   "element_string": "010952012345678810A(B",
+   "digital_link": "https://id.gs1.org/01/09520123456788/10/A%28B"
+  },
+  {
+   "value": "https://example.com/shop/01/9520123456788?17=251231&linkType=gs1:pip",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01",
+   "form": "digital_link",
+   "elements": []
+  },
+  {
+   "value": "(00)106141411234567897(420)1234(7041)BX",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "106141411234567897"
+    },
+    {
+     "ai": "420",
+     "title": "SHIP TO POST",
+     "value": "1234"
+    },
+    {
+     "ai": "7041",
+     "title": "UFRGT UNIT TYPE",
+     "value": "BX"
+    }
+   ],
+   "bracketed": "(00)106141411234567897(420)1234(7041)BX",
+   "element_string": "001061414112345678974201234\u001d7041BX"
+  },
+  {
+   "value": "(8030)ABC(00)106141411234567897",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "8030",
+     "title": "DIGSIG",
+     "value": "ABC"
+    },
+    {
+     "ai": "00",
+     "title": "SSCC",
+     "value": "106141411234567897"
+    }
+   ],
+   "bracketed": "(8030)ABC(00)106141411234567897",
+   "element_string": "8030ABC\u001d00106141411234567897",
+   "digital_link": "https://id.gs1.org/00/106141411234567897?8030=ABC"
+  },
+  {
+   "value": "(7241)99(8018)106141411234567897",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "7241",
+     "title": "AIDC MEDIA TYPE",
+     "value": "99"
+    },
+    {
+     "ai": "8018",
+     "title": "GSRN - RECIPIENT",
+     "value": "106141411234567897"
+    }
+   ],
+   "bracketed": "(7241)99(8018)106141411234567897",
+   "element_string": "724199\u001d8018106141411234567897",
+   "digital_link": "https://id.gs1.org/8018/106141411234567897?7241=99"
+  },
+  {
+   "value": "(7241)20(8018)106141411234567897",
+   "valid": false,
+   "problems": [
+    "code"
+   ],
+   "ai": "7241",
+   "linter": "mediatype",
+   "markup": "(7241)|20|",
+   "form": "bracketed",
+   "elements": []
+  },
+  {
+   "value": "(422)156(01)09520123456788",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "422",
+     "title": "ORIGIN",
+     "value": "156"
+    },
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    }
+   ],
+   "bracketed": "(422)156(01)09520123456788",
+   "element_string": "422156\u001d0109520123456788",
+   "digital_link": "https://id.gs1.org/01/09520123456788?422=156"
+  },
+  {
+   "value": "(3910)9561000(8020)A(415)9520123456788",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "3910",
+     "title": "AMOUNT",
+     "value": "9561000"
+    },
+    {
+     "ai": "8020",
+     "title": "REF No.",
+     "value": "A"
+    },
+    {
+     "ai": "415",
+     "title": "PAY TO",
+     "value": "9520123456788"
+    }
+   ],
+   "bracketed": "(3910)9561000(8020)A(415)9520123456788",
+   "element_string": "39109561000\u001d8020A\u001d4159520123456788",
+   "digital_link": "https://id.gs1.org/415/9520123456788/8020/A?3910=9561000"
+  },
+  {
+   "params": {
+    "digital_link_stem": "https://example.com/shop/"
+   },
+   "value": "(01)09520123456788(10)ABC",
+   "valid": true,
+   "problems": [],
+   "form": "bracketed",
+   "elements": [
+    {
+     "ai": "01",
+     "title": "GTIN",
+     "value": "09520123456788"
+    },
+    {
+     "ai": "10",
+     "title": "BATCH/LOT",
+     "value": "ABC"
+    }
+   ],
+   "bracketed": "(01)09520123456788(10)ABC",
+   "element_string": "010952012345678810ABC",
+   "digital_link": "https://example.com/shop/01/09520123456788/10/ABC"
+  }
+ ]
+}

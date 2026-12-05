@@ -1,0 +1,383 @@
+{
+ "operation": "checkGs1Key",
+ "note": "Each key is checked as the value of its AI; every case agrees with the GS1 Barcode Syntax Engine 1.4.1 given that AI in brackets (a GTIN of 8, 12 or 13 digits padded to 14). GMN example from the GS1 General Specifications (AI 8013).",
+ "cases": [
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "09520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "01",
+   "normalized": "09520123456788"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "9520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "01",
+   "normalized": "09520123456788"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "96385074",
+   "valid": true,
+   "problems": [],
+   "ai": "01",
+   "normalized": "00000096385074"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "036000291452",
+   "valid": true,
+   "problems": [],
+   "ai": "01",
+   "normalized": "00036000291452"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": " 4006381333931 ",
+   "valid": true,
+   "problems": [],
+   "ai": "01",
+   "normalized": "04006381333931"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "9520123456789",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "01",
+   "linter": "csum",
+   "markup": "(01)0952012345678|9|"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "952012345678",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "01",
+   "linter": "csum",
+   "markup": "(01)0095201234567|8|"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "95201234567A8",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "01",
+   "linter": "csetnumeric",
+   "markup": "(01)095201234567|A|8"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "",
+   "valid": false,
+   "problems": [
+    "empty"
+   ],
+   "ai": "01"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "123456789012345",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "01"
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "106141411234567897",
+   "valid": true,
+   "problems": [],
+   "ai": "00",
+   "normalized": "106141411234567897"
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "106141411234567890",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "00",
+   "linter": "csum",
+   "markup": "(00)10614141123456789|0|"
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "10614141123456789",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "00"
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "9520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "414",
+   "normalized": "9520123456788"
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "9520123456780",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "414",
+   "linter": "csum",
+   "markup": "(414)952012345678|0|"
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "952012345678",
+   "valid": false,
+   "problems": [
+    "length"
+   ],
+   "ai": "414"
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "09520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "8003",
+   "normalized": "09520123456788"
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "09520123456788ABC123",
+   "valid": true,
+   "problems": [],
+   "ai": "8003",
+   "normalized": "09520123456788ABC123"
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "19520123456788ABC",
+   "valid": false,
+   "problems": [
+    "range"
+   ],
+   "ai": "8003",
+   "linter": "zero",
+   "markup": "(8003)|1|"
+  },
+  {
+   "params": {
+    "key": "giai"
+   },
+   "value": "9520123ABC-001",
+   "valid": true,
+   "problems": [],
+   "ai": "8004",
+   "normalized": "9520123ABC-001"
+  },
+  {
+   "params": {
+    "key": "giai"
+   },
+   "value": "95X01",
+   "valid": false,
+   "problems": [
+    "company_prefix"
+   ],
+   "ai": "8004",
+   "linter": "gcppos1",
+   "markup": "(8004)95|X|01"
+  },
+  {
+   "params": {
+    "key": "gsrn"
+   },
+   "value": "952012345678901233",
+   "valid": true,
+   "problems": [],
+   "ai": "8018",
+   "normalized": "952012345678901233"
+  },
+  {
+   "params": {
+    "key": "gsrn"
+   },
+   "value": "952012345678901234",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "8018",
+   "linter": "csum",
+   "markup": "(8018)95201234567890123|4|"
+  },
+  {
+   "params": {
+    "key": "gdti"
+   },
+   "value": "9520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "253",
+   "normalized": "9520123456788"
+  },
+  {
+   "params": {
+    "key": "gdti"
+   },
+   "value": "9520123456788ABC",
+   "valid": true,
+   "problems": [],
+   "ai": "253",
+   "normalized": "9520123456788ABC"
+  },
+  {
+   "params": {
+    "key": "ginc"
+   },
+   "value": "9520123ORDER-7",
+   "valid": true,
+   "problems": [],
+   "ai": "401",
+   "normalized": "9520123ORDER-7"
+  },
+  {
+   "params": {
+    "key": "gsin"
+   },
+   "value": "95201234567890122",
+   "valid": true,
+   "problems": [],
+   "ai": "402",
+   "normalized": "95201234567890122"
+  },
+  {
+   "params": {
+    "key": "gsin"
+   },
+   "value": "95201234567890124",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "402",
+   "linter": "csum",
+   "markup": "(402)9520123456789012|4|"
+  },
+  {
+   "params": {
+    "key": "gcn"
+   },
+   "value": "9520123456788",
+   "valid": true,
+   "problems": [],
+   "ai": "255",
+   "normalized": "9520123456788"
+  },
+  {
+   "params": {
+    "key": "gcn"
+   },
+   "value": "9520123456788123456789012",
+   "valid": true,
+   "problems": [],
+   "ai": "255",
+   "normalized": "9520123456788123456789012"
+  },
+  {
+   "params": {
+    "key": "cpid"
+   },
+   "value": "9520123-PART#1",
+   "valid": true,
+   "problems": [],
+   "ai": "8010",
+   "normalized": "9520123-PART#1"
+  },
+  {
+   "params": {
+    "key": "cpid"
+   },
+   "value": "9520123-part",
+   "valid": false,
+   "problems": [
+    "charset"
+   ],
+   "ai": "8010",
+   "linter": "cset39",
+   "markup": "(8010)9520123-|p|art"
+  },
+  {
+   "params": {
+    "key": "gmn"
+   },
+   "value": "1987654Ad4X4bL5ttr2310c2K",
+   "valid": true,
+   "problems": [],
+   "ai": "8013",
+   "normalized": "1987654Ad4X4bL5ttr2310c2K"
+  },
+  {
+   "params": {
+    "key": "gmn"
+   },
+   "value": "1987654Ad4X4bL5ttr2310cXK",
+   "valid": false,
+   "problems": [
+    "checksum"
+   ],
+   "ai": "8013",
+   "linter": "csumalpha",
+   "markup": "(8013)1987654Ad4X4bL5ttr2310c|XK|"
+  }
+ ]
+}

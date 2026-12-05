@@ -1,0 +1,26 @@
+[
+ {
+  "file": "LICENSE",
+  "url": "https://raw.githubusercontent.com/gs1/gs1-syntax-dictionary/2026-01-27/LICENSE",
+  "retrieved": "2026-12-05",
+  "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+ },
+ {
+  "file": "gs1-syntax-dictionary.txt",
+  "url": "https://raw.githubusercontent.com/gs1/gs1-syntax-dictionary/2026-01-27/gs1-syntax-dictionary.txt",
+  "retrieved": "2026-12-05",
+  "sha256": "6461ece7c03420fb27a3f18163ef9a08694aa4bb2491dea25f63bcdf22451a99"
+ },
+ {
+  "file": "lint_mediatype.c",
+  "url": "https://raw.githubusercontent.com/gs1/gs1-syntax-engine/1.4.1/src/c-lib/syntax/lint_mediatype.c",
+  "retrieved": "2026-12-05",
+  "sha256": "a18eea80485f0582a31932bc433edcbe5234b6261f63529b0d22648badee976a"
+ },
+ {
+  "file": "lint_packagetype.c",
+  "url": "https://raw.githubusercontent.com/gs1/gs1-syntax-engine/1.4.1/src/c-lib/syntax/lint_packagetype.c",
+  "retrieved": "2026-12-05",
+  "sha256": "669e6e908b639e76f5e6e042e8e091ff656b2cc663f21bfef04ea12cf44d13e8"
+ }
+]

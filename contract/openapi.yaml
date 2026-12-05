@@ -2,6 +2,200 @@ openapi: 3.0.3
 info:
   title: tagdata
   version: 0.1.0
+  description: |
+    Reads and writes the data carried by identification tags: GS1 AI data and GS1 keys. Every operation takes a
+    batch of values and returns one result per value, in the same order. A value that is not valid is a normal
+    result (valid: false with the problem found), not an error; errors are only for requests that cannot be
+    processed at all. Operations that need the GS1 Barcode Syntax Dictionary answer 503 data_missing when its data
+    package gs1syntax is not installed.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /gs1/parse:
+    post:
+      operationId: parseGs1
+      summary: GS1 AI data in any written form, checked and given in every form
+      description: |
+        A value is read by its start:
+        "(" bracketed AI data, "(01)09520123456788(10)ABC", where "\(" is a "(" inside a value;
+        a digit: an element string as a scanner without symbology identifiers sends it, GS (U+001D) after each
+        variable-length AI that is not the last;
+        "http://" or "https://": a GS1 Digital Link URI;
+        "]": scan data with its AIM symbology identifier: ]C1 GS1-128, ]e0 GS1 DataBar and composite, ]d2 GS1
+        DataMatrix, ]Q3 GS1 QR Code, ]J1 GS1 DotCode (AI data with GS separators); ]E0 EAN-13 or UPC-A and ]E4
+        EAN-8 (the GTIN, read as AI 01, optionally followed by "|]e0" and a composite component); ]d1, ]Q1, ]J0
+        plain data, which must be a GS1 Digital Link URI.
+        Each AI value is checked against the GS1 Barcode Syntax Dictionary with its linters, then the AIs together:
+        mutually exclusive AIs, required associations, repeated AIs with different values, and the serial a
+        digital signature (8030) needs. The first problem found is reported.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ParseGs1Request'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/Gs1Result'}
+        default: {$ref: '#/components/responses/Problem'}
+  /gs1/key/check:
+    post:
+      operationId: checkGs1Key
+      summary: One kind of GS1 identification key, checked by the components of its AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CheckGs1KeyRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/Gs1KeyResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: The request could not be processed (RFC 9457)
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request or gear.data_missing
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    ParseGs1Request:
+      type: object
+      required: [values]
+      properties:
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 4096}
+        digital_link_stem:
+          type: string
+          default: https://id.gs1.org
+          pattern: '^https?://[^/?#]+(/[^?#]*)?$'
+          description: Scheme, domain and optional path before the AIs of the Digital Link URIs written in results
+    CheckGs1KeyRequest:
+      type: object
+      required: [key, values]
+      properties:
+        key:
+          type: string
+          enum: [gtin, sscc, gln, grai, giai, gsrn, gdti, ginc, gsin, gcn, cpid, gmn]
+          description: |
+            gtin (AI 01; 8, 12, 13 or 14 digits), sscc (00), gln (414), grai (8003), giai (8004), gsrn (8018),
+            gdti (253), ginc (401), gsin (402), gcn (255), cpid (8010), gmn (8013)
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+    ValueProblem:
+      type: string
+      description: |
+        A problem found in a value. The set grows as tag formats are added: clients treat a value they do not know as
+        "the value is not valid for another reason".
+        empty: nothing to read. syntax: the written form is broken (brackets, URI structure). not_gs1: plain data
+        that is not GS1 data. unsupported_symbology: a symbology identifier that carries no GS1 data.
+        unknown_ai: an AI the dictionary does not have. length: a value or component is too short or too long.
+        charset: a character the component does not allow. checksum: a check digit or check character pair is wrong.
+        company_prefix: no GS1 Company Prefix where one must start. date, time: not a calendar date or time of day.
+        code: not in the code list the component uses (country, currency, media type, package type, ...).
+        range: a number outside what the component allows (zero, latitude, piece of total, ...). format: a
+        component's structure is wrong (percent-encoding, position in sequence). coupon: a coupon field is wrong.
+        missing_ai: an AI whose required associations are absent. exclusive_ai: AIs that may not appear together.
+        conflicting_ai: one AI twice with different values. serial_required: a digital signature (8030) with a key
+        that has no serial component. Digital Link URIs: no_primary_key, key_qualifiers (the path's AIs are not a
+        valid key and qualifier sequence), duplicate_ai, not_attribute (an AI not allowed as a query parameter),
+        belongs_in_path (a query AI that is a qualifier of the key).
+      x-extensible-enum: [empty, syntax, not_gs1, unsupported_symbology, unknown_ai, length, charset, checksum,
+        company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
+        serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path]
+    Gs1Element:
+      type: object
+      required: [ai, title, value]
+      properties:
+        ai: {type: string}
+        title: {type: string, description: "The dictionary's short title: GTIN, BATCH/LOT, USE BY or EXPIRY, ..."}
+        value: {type: string}
+        date:
+          type: string
+          format: date
+          description: |
+            AIs whose value starts with a date (YYMMDD or YYYYMMDD): that date; a two-digit year takes the century
+            of GS1 General Specifications 7.12 (at most 49 years back and 50 ahead of today)
+        month: {type: string, description: "As date, when the day is 00 (not given): YYYY-MM"}
+    Gs1Result:
+      type: object
+      required: [value, valid, problems, elements]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        ai: {type: string, description: The AI the problem concerns, when it concerns one}
+        linter:
+          type: string
+          description: The syntax dictionary's test that failed (csum, yymmd0, iso3166, ...; cset82 and the like for characters)
+        markup: {type: string, description: "The AI value with the failing part between bars: (01)0952012345678|9|"}
+        form:
+          type: string
+          enum: [bracketed, element_string, digital_link, scan_data]
+          description: How the value was written; absent when it could not be told
+        symbology_identifier: {type: string, description: "scan_data: the AIM symbology identifier, ]C1"}
+        elements:
+          type: array
+          description: The AIs in the order given; empty when not valid
+          items: {$ref: '#/components/schemas/Gs1Element'}
+        bracketed: {type: string, description: "(01)09520123456788(10)ABC"}
+        element_string:
+          type: string
+          description: The data a barcode carries after its FNC1 in first position, GS after each variable-length AI but the last
+        digital_link:
+          type: string
+          description: |
+            A GS1 Digital Link URI with the request's stem; absent when no AI is a primary key or an AI may not be a
+            query parameter. A URI that was read keeps its path; otherwise the first primary key takes the longest
+            qualifier sequence the data has.
+    Gs1KeyResult:
+      type: object
+      required: [value, valid, problems]
+      properties:
+        value: {type: string}
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ValueProblem'}
+        normalized: {type: string, description: "Without surrounding spaces; a GTIN as 14 digits"}
+        ai: {type: string, description: The AI that carries the key}
+        linter: {type: string}
+        markup: {type: string}

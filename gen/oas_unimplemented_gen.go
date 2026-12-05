@@ -2,5 +2,48 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// CheckGs1Key implements checkGs1Key operation.
+//
+// One kind of GS1 identification key, checked by the components of its AI.
+//
+// POST /gs1/key/check
+func (UnimplementedHandler) CheckGs1Key(ctx context.Context, req *CheckGs1KeyRequest) (r *CheckGs1KeyOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// ParseGs1 implements parseGs1 operation.
+//
+// A value is read by its start: "(" bracketed AI data, "(01)09520123456788(10)ABC", where "\(" is a
+// "(" inside a value; a digit: an element string as a scanner without symbology identifiers sends it,
+// GS (U+001D) after each variable-length AI that is not the last; "http://" or "https://": a GS1
+// Digital Link URI; "]": scan data with its AIM symbology identifier: ]C1 GS1-128, ]e0 GS1 DataBar and
+// composite, ]d2 GS1 DataMatrix, ]Q3 GS1 QR Code, ]J1 GS1 DotCode (AI data with GS separators); ]E0
+// EAN-13 or UPC-A and ]E4 EAN-8 (the GTIN, read as AI 01, optionally followed by "|]e0" and a
+// composite component); ]d1, ]Q1, ]J0 plain data, which must be a GS1 Digital Link URI. Each AI value
+// is checked against the GS1 Barcode Syntax Dictionary with its linters, then the AIs together:
+// mutually exclusive AIs, required associations, repeated AIs with different values, and the serial a
+// digital signature (8030) needs. The first problem found is reported.
+//
+// POST /gs1/parse
+func (UnimplementedHandler) ParseGs1(ctx context.Context, req *ParseGs1Request) (r *ParseGs1OK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

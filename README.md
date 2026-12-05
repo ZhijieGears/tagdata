@@ -1,9 +1,11 @@
 # tagdata
 
+读写标签与条码承载的数据：GS1 的 AI 数据与 GS1 标识代码。每个操作收一批值（最多 1000 个），按顺序给出每个值的结果：`valid`、发现的问题 `problems` 与读出的内容。值不合法是正常的结果，不是错误；错误只用于整个请求无法处理的情况。`problems` 的取值随标签格式增多，调用方遇到不认识的值，按“因别的原因不合法”处理。
+
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
-- 各语言的实现都要通过的用例：`tests/cases/`。
-- Go：`github.com/ZhijieGears/tagdata`；`tagdata.New()` 实现生成的 `gen.Handler`，launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
-- 单独运行：`gear-tagdata serve --socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
+- 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
+- Go：`github.com/ZhijieGears/tagdata`；`tagdata.New(dataDir)` 读数据包目录、实现生成的 `gen.Handler`（`tagdata.Open(dataDir)` 给出 `http.Handler`），launchpad 在进程内直接调，远程调用用 `gen.Client`，签名相同。
+- 单独运行：`gear-tagdata serve --data DIR [--fetch]` 加 `--socket PATH` 或 `--port N`；`/healthz`、`/manifest` 与 `Gear-Timeout` 头来自 [gearkit](https://github.com/ZhijieGears/gearkit)。
 
 功能目录分给这个 Gear 的功能：
 
@@ -14,15 +16,40 @@
 
 每个功能做到了哪一步、依据哪些标准与法规、比过哪些候选、选了哪个：[`candidates.yaml`](candidates.yaml)。
 
+## GS1
+
+`parseGs1` 按开头认写法：`(` 是带括号的 AI 数据（值里的 `(` 写成 `\(`）；数字是扫描枪不带符号标识符时送出的元素串，GS（U+001D）作 FNC1；`http://`、`https://` 是 GS1 数字链接 URI；`]` 是带 AIM 符号标识符的扫描数据。每个 AI 的值按 GS1 条码语法词典查长度、字符集与词典给它的全部检查（linter），再查 AI 之间的关系；给出各 AI（日期 AI 另给日期，日为 00 时给年月）与括号、元素串、数字链接三种写法。`checkGs1Key` 按一种标识代码承载它的 AI 查一个值。
+
+检查的内容与顺序照 GS1 Barcode Syntax Engine 1.4.1（Apache-2.0）的 C 代码移植，用例的输入大多取自它的单元测试，结果逐个与它对过（用例文件的 `note` 写明）。与它不同的地方都是有意的：
+
+- 只报第一个问题，与它一样；`problems` 是数组，以后要报全部时不改契约。
+- `]E0`（EAN-13、UPC-A）与 `]E4`（EAN-8）的主数据读成 AI 01（补零到 14 位），后面可带 `|]e0` 与复合码；它只当作普通数据。
+- `]d1`、`]Q1`、`]J0` 等不带 GS1 数据的符号标识符，内容必须是数字链接 URI，否则报 `not_gs1`；它照普通数据收下。大小写混写的 scheme（`HtTp://`）不是 URI，报 `not_gs1`。
+- 两位数的年份按 GS1 General Specifications 7.12 节取世纪（今天往前至多 49 年、往后至多 50 年）；检查日期是否存在时与它一样按固定的 2021 年取世纪，只影响 00 年是否闰年，2050 年以前都按 2000 年。
+- 数字链接不做便利字母（`/gtin/` 这类）与零压缩，与它一样。
+
+AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Dictionary 2026-01-27 版的 `gs1-syntax-dictionary.txt`，加上 Syntax Engine 1.4.1 的 `lint_mediatype.c`、`lint_packagetype.c` 里的媒介类型（AI 7241）与包装类型（AI 7041）代码表，以及许可证原文（都是 Apache-2.0，来源与 sha256 在 `data/gs1syntax/sources/sources.json`，原文随包带上）。词典按日期发版，新增 AI 时改配方里的版本、重取来源、发新的数据包，不用发 Gear 的新版本。没有装数据包时两个 GS1 操作报 `data_missing`（503）。
+
+国家代码（ISO 3166-1 的数字与两位字母代码）与币种代码（ISO 4217 数字代码）用 Go 库 `biter777/countries` v1.7.5 与 `rmg/iso4217` v1.0.1，不放进数据包（launchpad 不转发 ISO 的整表）。与 Syntax Engine 自带的表不同：前者还认 AN、YU、XK 与 530、891，后者缺 396、924、多 931、932、694；用例不覆盖这些代码。
+
 ## 性能目标
+
+服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
+
+- 每个值的耗时 2 µs 以内，一次 1000 个值的请求 2 ms 以内；
+- 每个值分配的内存 2 KiB 以内；
+- 整个包的常驻内存 1 MiB 以内（AI 表约 0.3 MiB）。
 
 ## 候选与选择
 
-用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`。
+每个候选先跑共用的用例，只有全部用例都对的才有资格；合格的里面比实测的耗时、CPU、分配与常驻内存。用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`，对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖）。
+
+- AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
+- Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
 
 ## 版本
 
-Go 1.27.4。
+Go 1.27.4。发布打 `vX.Y.Z` 标签，数据包打 `data/<名字>/<版本>` 标签。契约按语义化版本：契约有破坏性改动就升主版本。
 
 ## 许可证
 

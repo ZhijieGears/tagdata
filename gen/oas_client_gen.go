@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,27 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// CheckGs1Key invokes checkGs1Key operation.
+	//
+	// One kind of GS1 identification key, checked by the components of its AI.
+	//
+	// POST /gs1/key/check
+	CheckGs1Key(ctx context.Context, request *CheckGs1KeyRequest) (*CheckGs1KeyOK, error)
+	// ParseGs1 invokes parseGs1 operation.
+	//
+	// A value is read by its start: "(" bracketed AI data, "(01)09520123456788(10)ABC", where "\(" is a
+	// "(" inside a value; a digit: an element string as a scanner without symbology identifiers sends it,
+	// GS (U+001D) after each variable-length AI that is not the last; "http://" or "https://": a GS1
+	// Digital Link URI; "]": scan data with its AIM symbology identifier: ]C1 GS1-128, ]e0 GS1 DataBar and
+	// composite, ]d2 GS1 DataMatrix, ]Q3 GS1 QR Code, ]J1 GS1 DotCode (AI data with GS separators); ]E0
+	// EAN-13 or UPC-A and ]E4 EAN-8 (the GTIN, read as AI 01, optionally followed by "|]e0" and a
+	// composite component); ]d1, ]Q1, ]J0 plain data, which must be a GS1 Digital Link URI. Each AI value
+	// is checked against the GS1 Barcode Syntax Dictionary with its linters, then the AIs together:
+	// mutually exclusive AIs, required associations, repeated AIs with different values, and the serial a
+	// digital signature (8030) needs. The first problem found is reported.
+	//
+	// POST /gs1/parse
+	ParseGs1(ctx context.Context, request *ParseGs1Request) (*ParseGs1OK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +87,179 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// CheckGs1Key invokes checkGs1Key operation.
+//
+// One kind of GS1 identification key, checked by the components of its AI.
+//
+// POST /gs1/key/check
+func (c *Client) CheckGs1Key(ctx context.Context, request *CheckGs1KeyRequest) (*CheckGs1KeyOK, error) {
+	res, err := c.sendCheckGs1Key(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCheckGs1Key(ctx context.Context, request *CheckGs1KeyRequest) (res *CheckGs1KeyOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("checkGs1Key"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/gs1/key/check"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, CheckGs1KeyOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/gs1/key/check"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCheckGs1KeyRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeCheckGs1KeyResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ParseGs1 invokes parseGs1 operation.
+//
+// A value is read by its start: "(" bracketed AI data, "(01)09520123456788(10)ABC", where "\(" is a
+// "(" inside a value; a digit: an element string as a scanner without symbology identifiers sends it,
+// GS (U+001D) after each variable-length AI that is not the last; "http://" or "https://": a GS1
+// Digital Link URI; "]": scan data with its AIM symbology identifier: ]C1 GS1-128, ]e0 GS1 DataBar and
+// composite, ]d2 GS1 DataMatrix, ]Q3 GS1 QR Code, ]J1 GS1 DotCode (AI data with GS separators); ]E0
+// EAN-13 or UPC-A and ]E4 EAN-8 (the GTIN, read as AI 01, optionally followed by "|]e0" and a
+// composite component); ]d1, ]Q1, ]J0 plain data, which must be a GS1 Digital Link URI. Each AI value
+// is checked against the GS1 Barcode Syntax Dictionary with its linters, then the AIs together:
+// mutually exclusive AIs, required associations, repeated AIs with different values, and the serial a
+// digital signature (8030) needs. The first problem found is reported.
+//
+// POST /gs1/parse
+func (c *Client) ParseGs1(ctx context.Context, request *ParseGs1Request) (*ParseGs1OK, error) {
+	res, err := c.sendParseGs1(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendParseGs1(ctx context.Context, request *ParseGs1Request) (res *ParseGs1OK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("parseGs1"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/gs1/parse"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ParseGs1Operation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/gs1/parse"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeParseGs1Request(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeParseGs1Response(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

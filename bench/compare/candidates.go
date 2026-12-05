@@ -1,0 +1,220 @@
+package compare
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+	"sync"
+	"time"
+
+	solatyolo "github.com/SolaTyolo/go-gs1"
+	adippel "github.com/adippel/gs1engine-go"
+	galenzo "github.com/galenzo17/gs1-go"
+
+	"github.com/ZhijieGears/tagdata/gen"
+	"github.com/ZhijieGears/tagdata/ops"
+
+	"github.com/ZhijieGears/tagdata/bench/gs1engine"
+	"github.com/ZhijieGears/tagdata/bench/packs"
+)
+
+type Candidate struct {
+	Name      string
+	Prepare   func(in Input) func() string
+	Footprint string
+}
+
+const Own = "自己写"
+
+type Part struct {
+	Name       string
+	Inputs     func() []Input
+	Candidates []Candidate
+}
+
+func byValue(f func(v string) string) func(Input) func() string {
+	return func(in Input) func() string { return func() string { return f(in.Value) } }
+}
+
+var dictionary = sync.OnceValue(func() *ops.GS1Dictionary { return packs.GS1(root()) })
+
+var today = time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC)
+
+func ownParse(dl bool) func(Input) func() string {
+	return func(in Input) func() string {
+		d := dictionary()
+		return func() string {
+			r := ops.ParseGS1(d, in.Value, ops.CanonicalStem, today)
+			if !r.Valid {
+				return invalid
+			}
+			if dl {
+				return r.Bracketed.Value + " " + r.DigitalLink.Value
+			}
+			return r.Bracketed.Value
+		}
+	}
+}
+
+func engineParse(dl bool) func(Input) func() string {
+	return func(in Input) func() string {
+		e := gs1engine.New()
+		return func() string {
+			b, uri, ok := e.Read(in.Value)
+			if !ok {
+				return invalid
+			}
+			if dl {
+				return b + " " + uri
+			}
+			return b
+		}
+	}
+}
+
+func bracketed(pairs [][2]string) string {
+	var b strings.Builder
+	for _, p := range pairs {
+		b.WriteString("(" + p[0] + ")" + strings.ReplaceAll(p[1], "(", `\(`))
+	}
+	return b.String()
+}
+
+// galenzo17/gs1-go v0.1.1-0.20261113204946-298cecd512e1 checks AI associations and check digits only when asked (ParseOptions).
+func galenzoParse(v string) string {
+	b, err := galenzo.ParseWithOptions(v, galenzo.ParseOptions{ValidateAssociations: true, ValidateCheckDigits: true})
+	if err != nil {
+		return invalid
+	}
+	pairs := make([][2]string, len(b.Elements))
+	for i, e := range b.Elements {
+		pairs[i] = [2]string{e.AI, e.Value}
+	}
+	return bracketed(pairs)
+}
+
+func adippelParse(v string) string {
+	m, err := adippel.ParseMessage(v)
+	if err != nil {
+		return invalid
+	}
+	pairs := make([][2]string, len(m.Elements))
+	for i, e := range m.Elements {
+		pairs[i] = [2]string{e.AI, e.DataField}
+	}
+	return bracketed(pairs)
+}
+
+// SolaTyolo/go-gs1 v0.0.0-20260624061613-461d776e8c02 checks the check digits of GTIN, SSCC and GSIN only when asked (ValidateCheckDigits).
+func solatyoloParse(v string) string {
+	p, err := solatyolo.Parse(v)
+	if err != nil || solatyolo.ValidateCheckDigits(p) != nil {
+		return invalid
+	}
+	pairs := make([][2]string, len(p.Elements))
+	for i, e := range p.Elements {
+		pairs[i] = [2]string{e.AI, e.Value}
+	}
+	return bracketed(pairs)
+}
+
+var keyAIs = map[string]string{
+	"gtin": "01", "sscc": "00", "gln": "414", "grai": "8003", "giai": "8004", "gsrn": "8018",
+	"gdti": "253", "ginc": "401", "gsin": "402", "gcn": "255", "cpid": "8010", "gmn": "8013",
+}
+
+func key(in Input) string { return fmt.Sprint(in.Params["key"]) }
+
+func normalized(in Input) string {
+	v := strings.TrimSpace(in.Value)
+	if key(in) == "gtin" && slices.Contains([]int{8, 12, 13}, len(v)) {
+		v = strings.Repeat("0", 14-len(v)) + v
+	}
+	return v
+}
+
+func ownKey(in Input) func() string {
+	d := dictionary()
+	k := gen.CheckGs1KeyRequestKey(key(in))
+	return func() string {
+		r := ops.CheckGS1Key(d, k, in.Value)
+		return ifValid(r.Valid, r.Normalized.Value)
+	}
+}
+
+func engineKey(in Input) func() string {
+	e := gs1engine.New()
+	ai := keyAIs[key(in)]
+	return func() string {
+		v := normalized(in)
+		if v == "" {
+			return invalid
+		}
+		_, _, ok := e.Read("(" + ai + ")" + v)
+		return ifValid(ok, v)
+	}
+}
+
+func checkedBy(checks map[string]func(string) bool) func(Input) func() string {
+	return func(in Input) func() string {
+		check, ok := checks[key(in)]
+		return func() string {
+			if !ok {
+				return "unsupported"
+			}
+			v := normalized(in)
+			return ifValid(check(v), v)
+		}
+	}
+}
+
+func noError(f func(string) error) func(string) bool {
+	return func(v string) bool { return f(v) == nil }
+}
+
+func numericKey(n int) func(string) bool {
+	return func(v string) bool { return len(v) == n && solatyolo.IsNumericKey(v) }
+}
+
+var Parts = []Part{
+	{"AI 元素串", aiInputs, []Candidate{
+		{Own, ownParse(false), "own"},
+		{"GS1 Barcode Syntax Engine", engineParse(false), "gs1engine"},
+		{"galenzo17/gs1-go", byValue(galenzoParse), "gs1-go"},
+		{"adippel/gs1engine-go", byValue(adippelParse), "gs1engine-go"},
+		{"SolaTyolo/go-gs1", byValue(solatyoloParse), "go-gs1"},
+	}},
+	{"GS1 数字链接 URI", dlInputs, []Candidate{
+		{Own, ownParse(true), "own"},
+		{"GS1 Barcode Syntax Engine", engineParse(true), "gs1engine"},
+	}},
+	{"GS1 标识代码", keyInputs, []Candidate{
+		{Own, ownKey, "own"},
+		{"GS1 Barcode Syntax Engine", engineKey, "gs1engine"},
+		{"galenzo17/gs1-go", checkedBy(map[string]func(string) bool{
+			"gtin": noError(galenzo.ValidateGTIN), "sscc": noError(galenzo.ValidateSSCC), "gln": noError(galenzo.ValidateGLN),
+			"gsin": noError(galenzo.ValidateGSIN), "gsrn": noError(galenzo.ValidateGSRN),
+		}), "gs1-go"},
+		{"SolaTyolo/go-gs1", checkedBy(map[string]func(string) bool{
+			"gtin": solatyolo.IsGTIN, "sscc": solatyolo.IsSSCC, "gsin": solatyolo.IsGSIN,
+			"gln": numericKey(13), "gsrn": numericKey(18),
+		}), "go-gs1"},
+	}},
+}
+
+func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
+
+func Find(names []string) ([]Part, error) {
+	if len(names) == 0 {
+		return Parts, nil
+	}
+	var out []Part
+	for _, n := range names {
+		i := slices.IndexFunc(Parts, func(p Part) bool { return p.Name == n })
+		if i < 0 {
+			return nil, fmt.Errorf("no part named %q", n)
+		}
+		out = append(out, Parts[i])
+	}
+	return out, nil
+}

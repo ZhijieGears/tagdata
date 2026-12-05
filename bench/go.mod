@@ -4,9 +4,16 @@ go 1.27.4
 
 replace github.com/ZhijieGears/tagdata => ../
 
-require github.com/ZhijieGears/tagdata v0.0.0
+require (
+	github.com/SolaTyolo/go-gs1 v0.0.0-20260624061613-461d776e8c02
+	github.com/ZhijieGears/gearkit/go v0.2.1
+	github.com/ZhijieGears/tagdata v0.0.0
+	github.com/adippel/gs1engine-go v0.0.0-20250728075934-6f3a29a836d6
+	github.com/galenzo17/gs1-go v0.1.1-0.20261113204946-298cecd512e1
+)
 
 require (
+	github.com/biter777/countries v1.7.5 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.13.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
@@ -19,6 +26,7 @@ require (
 	github.com/mattn/go-colorable v0.1.14 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ogen-go/ogen v1.27.0 // indirect
+	github.com/rmg/iso4217 v1.0.1 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect

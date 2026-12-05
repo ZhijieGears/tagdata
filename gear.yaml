@@ -3,11 +3,21 @@ category: A5
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  parseGs1: {call: request}
+  checkGs1Key: {call: request}
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: gs1syntax
+    format: 1
+    version: "2026.12.05"
+    release: https://github.com/ZhijieGears/tagdata/releases/download/data/gs1syntax/2026.12.05/gs1syntax.gpk
+    size: 61758
+    sha256: 1fa855873edf57b494ffe6279c9750f68c58ff5eb3c62fc6c2729dd657ff903b
+    license: Apache-2.0
+    attribution: GS1 Barcode Syntax Dictionary 2026-01-27 and the code lists of the GS1 Barcode Syntax Engine 1.4.1 (lint_mediatype.c, lint_packagetype.c), Copyright GS1 AISBL, the BWIPP project and the Zint project, licensed under the Apache License 2.0, whose text is included in the package (https://github.com/gs1/gs1-syntax-dictionary, https://github.com/gs1/gs1-syntax-engine)
 provided: []
 services: []
 needs: []
