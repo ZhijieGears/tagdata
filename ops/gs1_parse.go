@@ -58,32 +58,21 @@ func (d *GS1Dictionary) lintValue(e *gs1AI, data string) (int, *gs1Failure) {
 			return 0, failAI(ProblemLength, e.ai)
 		}
 		comp := data[p : p+n]
-		names := append([]string{"cset" + string(part.cset)}, part.linters...)
-		for i, name := range names {
-			var err *lintErr
-			if i == 0 {
-				err = csetLinter(part.cset)(comp)
-			} else {
-				err = gs1Linters[name](d, comp)
-			}
+		for i, check := range part.checks {
+			err := check(d, comp)
 			if err == nil {
 				continue
 			}
 			at := p + err.pos
 			markup := "(" + e.ai + ")" + data[:at] + "|" + data[at:at+err.n] + "|" + data[at+err.n:p+n]
-			return 0, &gs1Failure{problem: err.problem, ai: e.ai, linter: lintName(part, i), markup: markup}
+			return 0, &gs1Failure{problem: err.problem, ai: e.ai, linter: part.names[i], markup: markup}
 		}
 		p += n
 	}
 	return p, nil
 }
 
-func lintName(part gs1Component, i int) string {
-	if i == 0 {
-		return map[byte]string{'N': "csetnumeric", 'X': "cset82", 'Y': "cset39", 'Z': "cset64"}[part.cset]
-	}
-	return part.linters[i-1]
-}
+var csetNames = map[byte]string{'N': "csetnumeric", 'X': "cset82", 'Y': "cset39", 'Z': "cset64"}
 
 // parseRaw reads AI data written without brackets, with GS standing for FNC1 (GS1 Barcode Syntax Engine 1.4.1 ai.c gs1_processAIdata).
 func (d *GS1Dictionary) parseRaw(data string) ([]gs1Value, *gs1Failure) {
@@ -138,30 +127,40 @@ func (d *GS1Dictionary) parseBracketed(data string) ([]gs1Value, *gs1Failure) {
 		if data == "" {
 			return nil, failAI(ProblemSyntax, ai)
 		}
-		var v strings.Builder
-		for {
-			i := strings.IndexByte(data, '(')
-			if i < 0 {
-				v.WriteString(data)
-				data = ""
-				break
-			}
-			if i > 0 && data[i-1] == '\\' {
-				v.WriteString(data[:i-1])
-				v.WriteByte('(')
-				data = data[i+1:]
-				continue
-			}
-			v.WriteString(data[:i])
-			data = data[i:]
-			break
-		}
-		if f := lengthCheck(e, v.String()); f != nil {
+		var v string
+		v, data = bracketedValue(data)
+		if f := lengthCheck(e, v); f != nil {
 			return nil, f
 		}
-		out = append(out, gs1Value{entry: e, value: v.String(), pathOrder: attribute})
+		out = append(out, gs1Value{entry: e, value: v, pathOrder: attribute})
 	}
 	return out, d.lintAll(out)
+}
+
+func bracketedValue(data string) (value, rest string) {
+	i := strings.IndexByte(data, '(')
+	if i < 0 {
+		return data, ""
+	}
+	if i == 0 || data[i-1] != '\\' {
+		return data[:i], data[i:]
+	}
+	var v strings.Builder
+	for {
+		if i < 0 {
+			v.WriteString(data)
+			return v.String(), ""
+		}
+		if i > 0 && data[i-1] == '\\' {
+			v.WriteString(data[:i-1])
+			v.WriteByte('(')
+			data = data[i+1:]
+			i = strings.IndexByte(data, '(')
+			continue
+		}
+		v.WriteString(data[:i])
+		return v.String(), data[i:]
+	}
 }
 
 func (d *GS1Dictionary) lintAll(values []gs1Value) *gs1Failure {
@@ -340,7 +339,14 @@ func ParseGS1(d *GS1Dictionary, value, stem string, today time.Time) gen.Gs1Resu
 		return r
 	}
 	r.Valid = true
+	size := 0
+	for _, v := range m.values {
+		size += len(v.entry.ai) + len(v.value) + 2
+	}
 	var bracketed, element strings.Builder
+	bracketed.Grow(size)
+	element.Grow(size)
+	r.Elements = make([]gen.Gs1Element, 0, len(m.values))
 	for i, v := range m.values {
 		el := gen.Gs1Element{Ai: v.entry.ai, Title: v.entry.title, Value: v.value}
 		dateOf(v, today, &el)
