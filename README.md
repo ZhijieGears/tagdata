@@ -85,15 +85,9 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 - 读写器常给出标签的原始内容，用 `container` 指明：`tlv` 是 Type 1、2、5 标签的数据区（Type 2 从第 4 块起，能力容器之后），由 TLV 组成，取第一个 NDEF Message TLV 里的消息；`nlen`、`enlen` 是 Type 4 标签的 NDEF 文件，前面是 2 或 4 字节的长度（哪一种由能力容器的文件控制 TLV 决定）。结果另给取出的 `message`；TLV 或长度不对报 `container`。读法照 Android 14 的 NFC 协议栈（`rw_t2t_ndef.cc`、`rw_t4t.cc`）：Lock、Memory Control TLV 的值必须是 3 字节，Terminator 出现在 NDEF Message TLV 之前就是没有消息，未定义的 TLV 类型报错，NDEF Message TLV 之后的内容不读。Lock、Memory Control TLV 在消息中间划出的保留区不剔除：要按绝对地址算，值里没有块号；NTAG21x 等常见标签的保留区都在用户区之外。
 - Smart Poster：里面是一条完整的 NDEF 消息，必须恰好一个 URI 记录；标题同一种语言只能一个，动作、大小、类型记录各至多一个（ndeflib 只查 URI 记录的个数）；图标是 `image/`、`video/` 的媒体记录，别的记录不读。写出时的顺序照 ndeflib：URI、标题、动作、图标、大小、类型。
 
-## 性能目标
-
-服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。
-
-- 每个值的耗时 2 µs 以内，一次 1000 个值的请求 2 ms 以内；
-- 每个值分配的内存 2 KiB 以内；
-- 整个包的常驻内存 1 MiB 以内（`gs1syntax` 单位的 AI 表约 0.35 MiB，`epc` 单位约 0.15 MiB）。
-
 ## 候选与选择
+
+服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。`gs1syntax` 单位的 AI 表常驻约 0.35 MiB，`epc` 单位约 0.15 MiB。
 
 每个部分比过哪些候选、读数、用途与为什么选了自己的实现，都在 [`candidates.yaml`](candidates.yaml)；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖），原始输出在 `bench/results/`，用 devkit 的 `gearbench` 量。跑 bench 要 C 编译器：Syntax Engine 的 C 源码原样放在 `bench/gs1engine/`，经 cgo 调用。[`bench/epcpy/`](bench/epcpy/) 是 EPC 两个部分以 epcpy 为差分参照的脚本，要 Python 与 `epcpy==0.1.8`。
 
