@@ -601,50 +601,98 @@ func (s *EncodeEpcRequestCoding) Decode(d *jx.Decoder) error {
 	}
 	// Try to use constant string.
 	switch EncodeEpcRequestCoding(v) {
-	case EncodeEpcRequestCodingSgtin96:
-		*s = EncodeEpcRequestCodingSgtin96
-	case EncodeEpcRequestCodingSgtin198:
-		*s = EncodeEpcRequestCodingSgtin198
-	case EncodeEpcRequestCodingSscc96:
-		*s = EncodeEpcRequestCodingSscc96
-	case EncodeEpcRequestCodingSgln96:
-		*s = EncodeEpcRequestCodingSgln96
-	case EncodeEpcRequestCodingSgln195:
-		*s = EncodeEpcRequestCodingSgln195
-	case EncodeEpcRequestCodingGrai96:
-		*s = EncodeEpcRequestCodingGrai96
-	case EncodeEpcRequestCodingGrai170:
-		*s = EncodeEpcRequestCodingGrai170
-	case EncodeEpcRequestCodingGiai96:
-		*s = EncodeEpcRequestCodingGiai96
-	case EncodeEpcRequestCodingGiai202:
-		*s = EncodeEpcRequestCodingGiai202
-	case EncodeEpcRequestCodingGsrn96:
-		*s = EncodeEpcRequestCodingGsrn96
-	case EncodeEpcRequestCodingGsrnp96:
-		*s = EncodeEpcRequestCodingGsrnp96
-	case EncodeEpcRequestCodingGdti96:
-		*s = EncodeEpcRequestCodingGdti96
-	case EncodeEpcRequestCodingGdti113:
-		*s = EncodeEpcRequestCodingGdti113
-	case EncodeEpcRequestCodingGdti174:
-		*s = EncodeEpcRequestCodingGdti174
-	case EncodeEpcRequestCodingCpi96:
-		*s = EncodeEpcRequestCodingCpi96
-	case EncodeEpcRequestCodingCpiVar:
-		*s = EncodeEpcRequestCodingCpiVar
-	case EncodeEpcRequestCodingSgcn96:
-		*s = EncodeEpcRequestCodingSgcn96
-	case EncodeEpcRequestCodingItip110:
-		*s = EncodeEpcRequestCodingItip110
-	case EncodeEpcRequestCodingItip212:
-		*s = EncodeEpcRequestCodingItip212
-	case EncodeEpcRequestCodingGid96:
-		*s = EncodeEpcRequestCodingGid96
-	case EncodeEpcRequestCodingUsdod96:
-		*s = EncodeEpcRequestCodingUsdod96
-	case EncodeEpcRequestCodingAdiVar:
-		*s = EncodeEpcRequestCodingAdiVar
+	case EncodeEpcRequestCodingSgtinMinus96:
+		*s = EncodeEpcRequestCodingSgtinMinus96
+	case EncodeEpcRequestCodingSgtinMinus198:
+		*s = EncodeEpcRequestCodingSgtinMinus198
+	case EncodeEpcRequestCodingSsccMinus96:
+		*s = EncodeEpcRequestCodingSsccMinus96
+	case EncodeEpcRequestCodingSglnMinus96:
+		*s = EncodeEpcRequestCodingSglnMinus96
+	case EncodeEpcRequestCodingSglnMinus195:
+		*s = EncodeEpcRequestCodingSglnMinus195
+	case EncodeEpcRequestCodingGraiMinus96:
+		*s = EncodeEpcRequestCodingGraiMinus96
+	case EncodeEpcRequestCodingGraiMinus170:
+		*s = EncodeEpcRequestCodingGraiMinus170
+	case EncodeEpcRequestCodingGiaiMinus96:
+		*s = EncodeEpcRequestCodingGiaiMinus96
+	case EncodeEpcRequestCodingGiaiMinus202:
+		*s = EncodeEpcRequestCodingGiaiMinus202
+	case EncodeEpcRequestCodingGsrnMinus96:
+		*s = EncodeEpcRequestCodingGsrnMinus96
+	case EncodeEpcRequestCodingGsrnpMinus96:
+		*s = EncodeEpcRequestCodingGsrnpMinus96
+	case EncodeEpcRequestCodingGdtiMinus96:
+		*s = EncodeEpcRequestCodingGdtiMinus96
+	case EncodeEpcRequestCodingGdtiMinus113:
+		*s = EncodeEpcRequestCodingGdtiMinus113
+	case EncodeEpcRequestCodingGdtiMinus174:
+		*s = EncodeEpcRequestCodingGdtiMinus174
+	case EncodeEpcRequestCodingCpiMinus96:
+		*s = EncodeEpcRequestCodingCpiMinus96
+	case EncodeEpcRequestCodingCpiMinusVar:
+		*s = EncodeEpcRequestCodingCpiMinusVar
+	case EncodeEpcRequestCodingSgcnMinus96:
+		*s = EncodeEpcRequestCodingSgcnMinus96
+	case EncodeEpcRequestCodingItipMinus110:
+		*s = EncodeEpcRequestCodingItipMinus110
+	case EncodeEpcRequestCodingItipMinus212:
+		*s = EncodeEpcRequestCodingItipMinus212
+	case EncodeEpcRequestCodingGidMinus96:
+		*s = EncodeEpcRequestCodingGidMinus96
+	case EncodeEpcRequestCodingUsdodMinus96:
+		*s = EncodeEpcRequestCodingUsdodMinus96
+	case EncodeEpcRequestCodingAdiMinusVar:
+		*s = EncodeEpcRequestCodingAdiMinusVar
+	case EncodeEpcRequestCodingSgtinPlus:
+		*s = EncodeEpcRequestCodingSgtinPlus
+	case EncodeEpcRequestCodingDsgtinPlus:
+		*s = EncodeEpcRequestCodingDsgtinPlus
+	case EncodeEpcRequestCodingSsccPlus:
+		*s = EncodeEpcRequestCodingSsccPlus
+	case EncodeEpcRequestCodingSglnPlus:
+		*s = EncodeEpcRequestCodingSglnPlus
+	case EncodeEpcRequestCodingGraiPlus:
+		*s = EncodeEpcRequestCodingGraiPlus
+	case EncodeEpcRequestCodingGiaiPlus:
+		*s = EncodeEpcRequestCodingGiaiPlus
+	case EncodeEpcRequestCodingGsrnPlus:
+		*s = EncodeEpcRequestCodingGsrnPlus
+	case EncodeEpcRequestCodingGsrnpPlus:
+		*s = EncodeEpcRequestCodingGsrnpPlus
+	case EncodeEpcRequestCodingGdtiPlus:
+		*s = EncodeEpcRequestCodingGdtiPlus
+	case EncodeEpcRequestCodingCpiPlus:
+		*s = EncodeEpcRequestCodingCpiPlus
+	case EncodeEpcRequestCodingSgcnPlus:
+		*s = EncodeEpcRequestCodingSgcnPlus
+	case EncodeEpcRequestCodingItipPlus:
+		*s = EncodeEpcRequestCodingItipPlus
+	case EncodeEpcRequestCodingSgtinPlusPlus:
+		*s = EncodeEpcRequestCodingSgtinPlusPlus
+	case EncodeEpcRequestCodingDsgtinPlusPlus:
+		*s = EncodeEpcRequestCodingDsgtinPlusPlus
+	case EncodeEpcRequestCodingSsccPlusPlus:
+		*s = EncodeEpcRequestCodingSsccPlusPlus
+	case EncodeEpcRequestCodingSglnPlusPlus:
+		*s = EncodeEpcRequestCodingSglnPlusPlus
+	case EncodeEpcRequestCodingGraiPlusPlus:
+		*s = EncodeEpcRequestCodingGraiPlusPlus
+	case EncodeEpcRequestCodingGiaiPlusPlus:
+		*s = EncodeEpcRequestCodingGiaiPlusPlus
+	case EncodeEpcRequestCodingGsrnPlusPlus:
+		*s = EncodeEpcRequestCodingGsrnPlusPlus
+	case EncodeEpcRequestCodingGsrnpPlusPlus:
+		*s = EncodeEpcRequestCodingGsrnpPlusPlus
+	case EncodeEpcRequestCodingGdtiPlusPlus:
+		*s = EncodeEpcRequestCodingGdtiPlusPlus
+	case EncodeEpcRequestCodingCpiPlusPlus:
+		*s = EncodeEpcRequestCodingCpiPlusPlus
+	case EncodeEpcRequestCodingSgcnPlusPlus:
+		*s = EncodeEpcRequestCodingSgcnPlusPlus
+	case EncodeEpcRequestCodingItipPlusPlus:
+		*s = EncodeEpcRequestCodingItipPlusPlus
 	default:
 		*s = EncodeEpcRequestCoding(v)
 	}
@@ -939,6 +987,12 @@ func (s *EpcResult) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
+		if s.Hostname.Set {
+			e.FieldStart("hostname")
+			s.Hostname.Encode(e)
+		}
+	}
+	{
 		if s.Binary.Set {
 			e.FieldStart("binary")
 			s.Binary.Encode(e)
@@ -970,7 +1024,7 @@ func (s *EpcResult) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfEpcResult = [14]string{
+var jsonFieldsNameOfEpcResult = [15]string{
 	0:  "value",
 	1:  "valid",
 	2:  "problems",
@@ -980,11 +1034,12 @@ var jsonFieldsNameOfEpcResult = [14]string{
 	6:  "filter",
 	7:  "pure_identity",
 	8:  "tag_uri",
-	9:  "binary",
-	10: "raw_uri",
-	11: "bracketed",
-	12: "element_string",
-	13: "digital_link",
+	9:  "hostname",
+	10: "binary",
+	11: "raw_uri",
+	12: "bracketed",
+	13: "element_string",
+	14: "digital_link",
 }
 
 // Decode decodes EpcResult from json.
@@ -1097,6 +1152,16 @@ func (s *EpcResult) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"tag_uri\"")
+			}
+		case "hostname":
+			if err := func() error {
+				s.Hostname.Reset()
+				if err := s.Hostname.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"hostname\"")
 			}
 		case "binary":
 			if err := func() error {
@@ -4131,11 +4196,18 @@ func (s *ParseEpcRequest) encodeFields(e *jx.Encoder) {
 			s.DigitalLinkStem.Encode(e)
 		}
 	}
+	{
+		if s.CompanyPrefixLength.Set {
+			e.FieldStart("company_prefix_length")
+			s.CompanyPrefixLength.Encode(e)
+		}
+	}
 }
 
-var jsonFieldsNameOfParseEpcRequest = [2]string{
+var jsonFieldsNameOfParseEpcRequest = [3]string{
 	0: "values",
 	1: "digital_link_stem",
+	2: "company_prefix_length",
 }
 
 // Decode decodes ParseEpcRequest from json.
@@ -4177,6 +4249,16 @@ func (s *ParseEpcRequest) Decode(d *jx.Decoder) error {
 				return nil
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"digital_link_stem\"")
+			}
+		case "company_prefix_length":
+			if err := func() error {
+				s.CompanyPrefixLength.Reset()
+				if err := s.CompanyPrefixLength.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"company_prefix_length\"")
 			}
 		default:
 			return d.Skip()

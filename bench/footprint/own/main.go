@@ -17,7 +17,7 @@ func main() {
 		ops.ParseGS1(d, v, ops.CanonicalStem, today)
 		ops.CheckGS1Key(d, gen.CheckGs1KeyRequestKeyGtin, v)
 		ops.ParseUDI(d, v, today)
-		ops.ParseEPC(d, v, ops.CanonicalStem, today)
+		ops.ParseEPC(d, v, ops.CanonicalStem, 0, today)
 		ops.EncodeEPC(d, v, "sgtin-96", 0, 7, ops.CanonicalStem, today)
 		ops.ParseNDEF(v, gen.ParseNdefRequestContainerMessage)
 	})

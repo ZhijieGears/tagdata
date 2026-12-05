@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: tagdata
-  version: 0.1.0
+  version: 0.2.0
   description: |
     Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys, medical device UDIs, RFID EPCs and
     NFC NDEF messages. Every operation takes a
@@ -115,6 +115,11 @@ paths:
         cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96, adi-var. A pure identity URI may also be one of the
         schemes without a binary encoding: ginc, gsin, upui, pgln, bic, imovn. An EPC of a GS1 key is also given as GS1
         AI data, checked as parseGs1 checks it. The first problem found is reported.
+        The binary coding schemes introduced in TDS 2.x (headers E6 to FD: sgtin+, dsgtin+, sscc+, sgln+, grai+,
+        giai+, gsrn+, gsrnp+, gdti+, cpi+, sgcn+, itip+ and their "++" forms) hold the values of the key's AIs by TDS
+        Table F, and the +AIDC data after them when the toggle bit is 1 (TDS 15.3); a "++" scheme also holds a hostname,
+        on which its Digital Link URI is written. TDS defines no EPC Tag URI for them; their pure identity URI is given
+        when company_prefix_length is given or the GTIN is a GTIN-8.
       requestBody:
         required: true
         content:
@@ -146,6 +151,11 @@ paths:
         the EPC. Splitting a GS1 key needs the length of its GS1 Company Prefix (TDS 7): company_prefix_length, except
         for a GTIN-8, whose EPC company prefix is always 8 digits (TDS 7.3.2). With a coding scheme the result also
         has the EPC Tag URI, the binary encoding and the EPC Raw URI.
+        A coding scheme introduced in TDS 2.x needs no company_prefix_length (given, the pure identity URI is also
+        given). Its EPC holds the values of the key's AIs; dsgtin+ and dsgtin++ also the first of the AIs 11, 13, 15,
+        16, 17, 7006, 7007 with a 6-digit date; every other AI follows as +AIDC data, in the order given. sgln+ and
+        sgln++ hold an absent GLN extension (254) as an empty value. A "++" scheme holds the hostname of the value when
+        it is a GS1 Digital Link URI, otherwise that of digital_link_stem: https:// only, no path before the AIs.
       requestBody:
         required: true
         content:
@@ -303,6 +313,13 @@ components:
           default: https://id.gs1.org
           pattern: '^https?://[^/?#]+(/[^?#]*)?$'
           description: Scheme, domain and optional path before the AIs of the Digital Link URIs written in results
+        company_prefix_length:
+          type: integer
+          minimum: 6
+          maximum: 12
+          description: |
+            Digits of the GS1 Company Prefix, to give the pure identity URI of an EPC of a coding scheme introduced in
+            TDS 2.x (a 4 or 5 digit prefix counts as 6, TDS 7.1)
     EncodeEpcRequest:
       type: object
       required: [values]
@@ -316,7 +333,8 @@ components:
           type: string
           enum: [sgtin-96, sgtin-198, sscc-96, sgln-96, sgln-195, grai-96, grai-170, giai-96, giai-202, gsrn-96,
             gsrnp-96, gdti-96, gdti-113, gdti-174, cpi-96, cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96,
-            adi-var]
+            adi-var, sgtin+, dsgtin+, sscc+, sgln+, grai+, giai+, gsrn+, gsrnp+, gdti+, cpi+, sgcn+, itip+, sgtin++,
+            dsgtin++, sscc++, sgln++, grai++, giai++, gsrn++, gsrnp++, gdti++, cpi++, sgcn++, itip++]
           description: The binary coding scheme to write; without it only the pure identity URI and GS1 data are given
         filter:
           type: integer
@@ -396,11 +414,15 @@ components:
         belongs_in_path (a query AI that is a qualifier of the key). UDIs: not_udi (no issuing agency's format),
         missing_di (no device identifier), missing_pi (a production identifier the agency requires is absent),
         duplicate_identifier (a data identifier or field given twice). EPCs: not_epc (no EPC form, an unknown scheme,
-        or GS1 AI data without a key an EPC represents), header (a binary header no coding scheme of TDS before 2.0
-        has), partition (a partition value or a company prefix length the partition table does not have), filter (a
+        or GS1 AI data without a key an EPC represents), header (a binary header no coding scheme of TDS 2.3 has), partition (a partition value or a company prefix length the partition table does not have), filter (a
         filter value outside what the coding scheme allows), not_encodable (a valid EPC the chosen coding scheme
         cannot hold, such as a serial with leading zeros in a 96-bit scheme); company_prefix also when no company
         prefix length is given or the key is too short for it, or a GS1 prefix TDS 7.3 excludes from SGTINs.
+        Coding schemes introduced in TDS 2.x: hostname (a "++" scheme without a hostname it can hold: not https://, a
+        path before the AIs, more than 63 characters or 63 7-bit sequences, characters other than letters, digits,
+        "-", "." and ":", or a reserved code); unknown_ai for +AIDC data of an AI Table F does not have; format for a
+        toggle bit of 1 without +AIDC data; code for a reserved date type or encoding indicator; not_encodable also
+        for an AI Table F does not have or a value its method cannot hold, or more than 31 words.
         NDEF: flags (MB or ME missing or misplaced), chunk (a chunked record broken), tnf (TNF 7, TNF 6 outside a
         chunked record, or a type, ID or payload the TNF does not allow), record_type (a type not of the form its TNF
         requires), container (no NDEF Message TLV before the Terminator or the end, a TLV of an undefined type, a
@@ -413,8 +435,8 @@ components:
       x-extensible-enum: [empty, syntax, not_gs1, unsupported_symbology, unknown_ai, length, charset, checksum,
         company_prefix, date, time, code, range, format, coupon, missing_ai, exclusive_ai, conflicting_ai,
         serial_required, no_primary_key, key_qualifiers, duplicate_ai, not_attribute, belongs_in_path, not_udi,
-        missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable, flags, chunk, tnf,
-        record_type, container]
+        missing_di, missing_pi, duplicate_identifier, not_epc, header, partition, filter, not_encodable, hostname,
+        flags, chunk, tnf, record_type, container]
     Gs1Element:
       type: object
       required: [ai, title, value]
@@ -519,7 +541,8 @@ components:
         coding: {type: string, description: "The binary coding scheme: sgtin-96, ..."}
         filter: {type: integer}
         pure_identity: {type: string, description: "urn:epc:id:... (urn:epc:class:lgtin:... for a class)"}
-        tag_uri: {type: string, description: "urn:epc:tag:..., with the non-zero control fields read"}
+        tag_uri: {type: string, description: "urn:epc:tag:..., with the non-zero control fields read; none for coding schemes introduced in TDS 2.x"}
+        hostname: {type: string, description: "The hostname a \"++\" coding scheme holds"}
         binary:
           type: string
           description: |

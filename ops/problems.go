@@ -37,6 +37,7 @@ const (
 	ProblemPartition            gen.ValueProblem = "partition"
 	ProblemFilter               gen.ValueProblem = "filter"
 	ProblemNotEncodable         gen.ValueProblem = "not_encodable"
+	ProblemHostname             gen.ValueProblem = "hostname"
 	ProblemFlags                gen.ValueProblem = "flags"
 	ProblemChunk                gen.ValueProblem = "chunk"
 	ProblemTNF                  gen.ValueProblem = "tnf"
@@ -45,5 +46,5 @@ const (
 )
 
 var Problems = []gen.ValueProblem{
-	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath, ProblemNotUDI, ProblemMissingDI, ProblemMissingPI, ProblemDuplicateIdentifier, ProblemNotEPC, ProblemHeader, ProblemPartition, ProblemFilter, ProblemNotEncodable, ProblemFlags, ProblemChunk, ProblemTNF, ProblemRecordType, ProblemContainer,
+	ProblemEmpty, ProblemSyntax, ProblemNotGS1, ProblemUnsupportedSymbology, ProblemUnknownAI, ProblemLength, ProblemCharset, ProblemChecksum, ProblemCompanyPrefix, ProblemDate, ProblemTime, ProblemCode, ProblemRange, ProblemFormat, ProblemCoupon, ProblemMissingAI, ProblemExclusiveAI, ProblemConflictingAI, ProblemSerialRequired, ProblemNoPrimaryKey, ProblemKeyQualifiers, ProblemDuplicateAI, ProblemNotAttribute, ProblemBelongsInPath, ProblemNotUDI, ProblemMissingDI, ProblemMissingPI, ProblemDuplicateIdentifier, ProblemNotEPC, ProblemHeader, ProblemPartition, ProblemFilter, ProblemNotEncodable, ProblemHostname, ProblemFlags, ProblemChunk, ProblemTNF, ProblemRecordType, ProblemContainer,
 }

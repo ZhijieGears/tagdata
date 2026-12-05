@@ -197,6 +197,9 @@ var Parts = []Part{
 		{"intel/rsp-sw-toolkit-im-suite-tagcode", byValue(intelEPC), "tagcode"},
 		{"iomz/gosstrak", byValue(gosstrakEPC), "gosstrak"},
 	}},
+	{"EPC 二进制（TDS 2.x 的“+”与“++”方案）", epcPlusInputs, []Candidate{
+		{Own, ownEPCPlus, "own"},
+	}},
 	{"EPC 与 GS1 数据", epcGS1Inputs, []Candidate{
 		{Own, ownGS1EPC, "own"},
 	}},
@@ -245,8 +248,16 @@ func ownUDI(in Input) func() string {
 func ownEPC(in Input) func() string {
 	d := dictionary()
 	return func() string {
-		r := ops.ParseEPC(d, in.Value, ops.CanonicalStem, today)
+		r := ops.ParseEPC(d, in.Value, ops.CanonicalStem, 0, today)
 		return ifValid(r.Valid, r.PureIdentity.Value)
+	}
+}
+
+func ownEPCPlus(in Input) func() string {
+	d := dictionary()
+	return func() string {
+		r := ops.ParseEPC(d, in.Value, ops.CanonicalStem, 0, today)
+		return ifValid(r.Valid, r.DigitalLink.Value)
 	}
 }
 

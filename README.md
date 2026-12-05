@@ -46,7 +46,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 
 `parseEpc` 按开头认写法：`urn:epc:tag:` 是 EPC Tag URI（可带控制字段 `[att=xNN][umi=B][xpc=xNNNN]`，按这个顺序）；`urn:epc:raw:` 是 EPC Raw URI；`urn:epc:id:` 是 Pure Identity URI；`urn:epc:class:` 是类 URI（lgtin）；其余按十六进制读，即读写器报的 EPC（EPC 存储区从 20h 位起）。结果给出方案、编码方案、过滤值与各种写法，GS1 标识代码的 EPC 另给 GS1 的 AI 数据与数字链接。`encodeEpc` 把 GS1 AI 数据或 Pure Identity URI 写成 EPC，选了编码方案时再写成二进制。都按 GS1 EPC Tag Data Standard（TDS）2.3：
 
-- 二进制编码方案是 TDS 2.0 以前的 22 种（表头 2C 至 41）；Pure Identity URI 另有没有二进制编码的 ginc、gsin、upui、pgln、bic、imovn。
+- 二进制编码方案是 TDS 2.0 以前的 22 种（表头 2C 至 41）与 TDS 2.x 的 24 种“+”“++”方案（表头 E6 至 FD，见下一节）；Pure Identity URI 另有没有二进制编码的 ginc、gsin、upui、pgln、bic、imovn。
 - 二进制补零到整数个 16 位字后给出（15.1.1）；读不成 EPC 的二进制与 Raw URI 也给出 `binary` 与 `raw_uri`，结果不合法。翻转位为 1 的 Raw URI（带 AFI）不是 EPC，报 `not_epc`。
 - 写出的 URI 是规范写法：要转义的字符写成大写的 `%XX`，别的字符不转义；控制字段只写不为 0 的。
 - 从 GS1 数据拆标识代码要给 `company_prefix_length`（7.1、7.2）；GTIN-8 的厂商识别代码固定是 `00000` 加前三位（7.3.2），读 SGTIN 时也查；7.3.3 至 7.3.7 的前缀（店内编码、受限流通、优惠券、退款凭证）不做 SGTIN，报 `company_prefix`。EPC 换成的 GS1 数据再按 `parseGs1` 检查，问题照报。
@@ -54,6 +54,20 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 - usdod-96 的版式 TDS 只指向美国国防部的指南，这里照 TDS 附录 E.3 的例子：4 位过滤值、48 位的 CAGE 或 DoDAAC（8 位 ASCII，5 位的 CAGE 前加空格）、36 位序列号。
 - BIC 与 IMO 船舶号还查校验位（ISO 6346 与 IMO 号的规则；TDS 只写了格式）。
 - 附录 E.3 的 adi-var 二进制只写到整个十六进制位，这里照 15.1.1 补到整个字。
+
+### TDS 2.x 的“+”与“++”方案
+
+SGTIN+、DSGTIN+、SSCC+、SGLN+、GRAI+、GIAI+、GSRN+、GSRNP+、GDTI+、CPI+、SGCN+、ITIP+ 与它们的“++”：表头之后是 +AIDC 数据切换位、3 位过滤值，DSGTIN 再接优先日期（14.5.3），然后按 15.3 的 Table F 逐个写 EPC 的 AI 的值，“++”方案再接主机名（14.5.16），切换位为 1 时后接 +AIDC 数据。不用分区表，读写都不需要厂商识别代码长度。
+
+- TDS 没有为它们定义 EPC Tag URI 与 Pure Identity URI（12.3.1；GS1 TDT 2.2 也没有这两层）：结果不给 `tag_uri`，`urn:epc:tag:sgtin+:…` 报 `not_epc`。12.3.1 说它们与同一 GTIN 与序列号的 SGTIN-96 等是同一个 EPC，所以请求给了 `company_prefix_length`（或 GTIN 是 GTIN-8）时给出这个 Pure Identity URI；`parseEpc` 为此也收 `company_prefix_length`。
+- 读：切换位为 1 时照 15.3 读 +AIDC 数据，剩不到 8 位、或 8 位全 0 而其后不到 72 位就停；切换位为 1 却没有 +AIDC 数据报 `format`。切换位为 0 时 EPC 之后的位不读，与别的方案一样当作填充。读出的 AI 按顺序是 EPC 的 AI、优先日期、+AIDC 数据，再按 `parseGs1` 检查（15.3 要求 +AIDC 数据守 AI 之间的规则）。
+- 写：从 GS1 数据写时，EPC 的 AI 之外的全部 AI 按给的顺序写成 +AIDC 数据，切换位随之设置；DSGTIN 的优先日期取第一个在日期类型表里、值为 6 位的 AI（7007 的日期区间不能作优先日期）。
+- sgln+、sgln++ 没有 254 时写空值（长度 0），读到空值当作没有 254：TDS 没写，GS1 TDT 2.2 的 SGLN+ 让 254 可省。GRAI、GDTI、SGCN 没有序列部分报 `serial_required`，与 TDS 2.0 以前的方案一样（6.3.4、6.3.8、6.3.10）。
+- 编码的选择：变长字母数字照图 14-5 的判定树，URN Code 40 与 base64 都能用时只在 base64 位数更少时用 base64；主机名在 URN Code 40 与带优化序列的 7 位 ASCII 中取位数少的（相等取 URN Code 40），7 位 ASCII 取序列数最少的切分（相同则在每个位置取较长的优化序列）。附录 E.3 的 24 个例子这样写出来与 E.3 逐位相同。
+- 超过 31 个字（496 位：PC 的长度只有 5 位，14.6.1.3 的注）报 `not_encodable`。Table F 没有的 AI——03、8014 是 TDS 有意不收的，3954、3955、717、8040 至 8043 是语法词典后来加的——写时报 `not_encodable`，在 +AIDC 数据里读到报 `unknown_ai`。
+- “++”的主机名：写时取值本身的数字链接 URI 的主机，不是数字链接 URI 时取 `digital_link_stem` 的主机；只收 `https://`、主机之后不能有 AI 以外的路径（14.5.16），否则报 `hostname`。主机名只用字母、数字、`-`、`.`、`:`：TDS 只要求 82 字符集，别的字符不能出现在 URI 的主机部分，数字链接也读不了。读出的数字链接 URI 用方案里的主机名，不用 `digital_link_stem`。
+- Table F 照 TDS 2.3 写进代码，与 GS1 TDT 2.2 的 `TDT_TableF.json` 逐行对过，只有 7254 不同：TDS 印的最长 30 个字符（长度位却是 6 位），TDT 与语法词典（an..40）都是 40，取 40。优化表 B3 里 `.org.cn`、`.net.cn` 的前 7 位印成了 B1 的 0000000，按顺序归入 B3。
+- 附录 E.3 有错，用例按对的写（TagDataTranslation 的 `docs/TDS-2.3-Errata.md` 列的相同）：SSCC++、ITIP++ 的例子用了 SSCC+、ITIP+ 的表头 F9、F3，照原样读就是那两个“+”方案，用例两种都有；SGTIN++、DSGTIN++ 的例子里的主机名是 `id.example.com`，不是 E.3 写的 `example.com`。
 
 ## NDEF
 
@@ -96,6 +110,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
   - 代价是常驻内存从约 309 KB 增到约 369 KB（编好的每个分量的检查），仍在 1 MiB 的目标以内。
 - UDI：自己写，约 0.51 µs、283 B。没有解析 HIBCC、ISBT 128 或 IFA 的 Go 库；AccessGUDID 的 Parse UDI API 是网络服务，只作核对的参照（它不读 IFA 与 ICCBBA 的复合消息头，HIBCC 把校验字符留在批号与序列号里）。量了两次（原始输出在 [`bench/results/2026-12-05-1ee5316/`](bench/results/2026-12-05-1ee5316/) 与 [`bench/results/2026-12-05-37a38a7/`](bench/results/2026-12-05-37a38a7/)；第二次另一个会话的程序约占 1.1–1.3 个核）：提交 1ee5316 约 0.75 µs、350 B；提交 37a38a7 把 HIBCC、ISBT 128、IFA 的字符集检查改为按字节查表、IFA 的数据标识符不再用正则表达式读，并用上 AI 元素串的优化，降到 0.51 µs，用例结果不变。
 - EPC 二进制：自己写，约 1.6 µs、902 B，是唯一读全 22 种二进制编码方案、28 个用例全对的；两个 Go 库更快（`intel/rsp-sw-toolkit-im-suite-tagcode` 约 0.91 µs，`iomz/gosstrak` 约 0.13 µs），但只读一种或四种方案，28 个用例分别错 23 个与 20 个，`tagcode` 还把过滤值 3 当作不合法、SGTIN-198 只收正好 25 字节。量了两次（原始输出在 [`bench/results/2026-12-05-036734a/`](bench/results/2026-12-05-036734a/) 与 [`bench/results/2026-12-05-532a76d/`](bench/results/2026-12-05-532a76d/)；两次另一个会话的程序约占 1.1–1.2 个核）：提交 036734a 约 2.0 µs、984 B，剖析显示十六进制先写成小写再整串转大写、每次转义都现场处理字符集合、按位逐个读二进制；提交 532a76d 一次写出大写十六进制、转义按字节查表、按字节成段读位，降到 1.6 µs，用例结果不变。
+- EPC 二进制（TDS 2.x 的“+”“++”方案）：自己写，还没有测。没有读写这些方案的 Go 库（上面两个 Go 库只读 TDS 2.0 以前的几种）；TagDataTranslation 4.0.0（C#）读写全部方案，但是 Business Source License 1.1，生产使用要买商业许可；GS1 自己的 EPC Translator 是商业库。用例与附录 E.3、图 15-1、15-4 的例子对过。
 - EPC 与 GS1 数据：自己写，约 2.0 µs、1154 B（两次相同）；没有从 GS1 数据写 EPC 的 Go 库。约一半时间是两次 `parseGs1` 的检查：一次读请求里的 GS1 数据，一次检查 EPC 换成的 GS1 数据并给出它的括号、元素串与数字链接写法（请求里 EPC 装不下的 AI，如有效期，不在其中）；第二次省掉就要另写一套生成这些写法的代码，同一件事两份实现，所以保留。
 - NDEF 消息：自己写，约 0.41 µs、597 B，70 个用例全对；`ZaparooProject/go-pn532` 约 0.37 µs，快约 10%，但 70 个用例错 31 个（不接分块的记录，不查 MB、ME 与 TNF 对类型的要求）。NDEF 记录类型：自己写，约 0.49 µs，40 个用例全对；go-pn532 约 0.26 µs，但没有 Smart Poster，UTF-16 的文本不转换，40 个用例错 23 个。它快出的部分正是没做的检查与转换。量了两次，原始输出在 [`bench/results/2026-12-05-e8e11c2/`](bench/results/2026-12-05-e8e11c2/)（另一个会话的程序约占 1.3–1.7 个核）；之后加的标签容器只在 `container` 不是 `message` 时才走，量过的路径没有变。
 

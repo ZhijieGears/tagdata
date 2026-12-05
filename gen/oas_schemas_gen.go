@@ -250,104 +250,200 @@ func (s *EncodeEpcRequest) SetDigitalLinkStem(val OptString) {
 type EncodeEpcRequestCoding string
 
 const (
-	EncodeEpcRequestCodingSgtin96  EncodeEpcRequestCoding = "sgtin-96"
-	EncodeEpcRequestCodingSgtin198 EncodeEpcRequestCoding = "sgtin-198"
-	EncodeEpcRequestCodingSscc96   EncodeEpcRequestCoding = "sscc-96"
-	EncodeEpcRequestCodingSgln96   EncodeEpcRequestCoding = "sgln-96"
-	EncodeEpcRequestCodingSgln195  EncodeEpcRequestCoding = "sgln-195"
-	EncodeEpcRequestCodingGrai96   EncodeEpcRequestCoding = "grai-96"
-	EncodeEpcRequestCodingGrai170  EncodeEpcRequestCoding = "grai-170"
-	EncodeEpcRequestCodingGiai96   EncodeEpcRequestCoding = "giai-96"
-	EncodeEpcRequestCodingGiai202  EncodeEpcRequestCoding = "giai-202"
-	EncodeEpcRequestCodingGsrn96   EncodeEpcRequestCoding = "gsrn-96"
-	EncodeEpcRequestCodingGsrnp96  EncodeEpcRequestCoding = "gsrnp-96"
-	EncodeEpcRequestCodingGdti96   EncodeEpcRequestCoding = "gdti-96"
-	EncodeEpcRequestCodingGdti113  EncodeEpcRequestCoding = "gdti-113"
-	EncodeEpcRequestCodingGdti174  EncodeEpcRequestCoding = "gdti-174"
-	EncodeEpcRequestCodingCpi96    EncodeEpcRequestCoding = "cpi-96"
-	EncodeEpcRequestCodingCpiVar   EncodeEpcRequestCoding = "cpi-var"
-	EncodeEpcRequestCodingSgcn96   EncodeEpcRequestCoding = "sgcn-96"
-	EncodeEpcRequestCodingItip110  EncodeEpcRequestCoding = "itip-110"
-	EncodeEpcRequestCodingItip212  EncodeEpcRequestCoding = "itip-212"
-	EncodeEpcRequestCodingGid96    EncodeEpcRequestCoding = "gid-96"
-	EncodeEpcRequestCodingUsdod96  EncodeEpcRequestCoding = "usdod-96"
-	EncodeEpcRequestCodingAdiVar   EncodeEpcRequestCoding = "adi-var"
+	EncodeEpcRequestCodingSgtinMinus96   EncodeEpcRequestCoding = "sgtin-96"
+	EncodeEpcRequestCodingSgtinMinus198  EncodeEpcRequestCoding = "sgtin-198"
+	EncodeEpcRequestCodingSsccMinus96    EncodeEpcRequestCoding = "sscc-96"
+	EncodeEpcRequestCodingSglnMinus96    EncodeEpcRequestCoding = "sgln-96"
+	EncodeEpcRequestCodingSglnMinus195   EncodeEpcRequestCoding = "sgln-195"
+	EncodeEpcRequestCodingGraiMinus96    EncodeEpcRequestCoding = "grai-96"
+	EncodeEpcRequestCodingGraiMinus170   EncodeEpcRequestCoding = "grai-170"
+	EncodeEpcRequestCodingGiaiMinus96    EncodeEpcRequestCoding = "giai-96"
+	EncodeEpcRequestCodingGiaiMinus202   EncodeEpcRequestCoding = "giai-202"
+	EncodeEpcRequestCodingGsrnMinus96    EncodeEpcRequestCoding = "gsrn-96"
+	EncodeEpcRequestCodingGsrnpMinus96   EncodeEpcRequestCoding = "gsrnp-96"
+	EncodeEpcRequestCodingGdtiMinus96    EncodeEpcRequestCoding = "gdti-96"
+	EncodeEpcRequestCodingGdtiMinus113   EncodeEpcRequestCoding = "gdti-113"
+	EncodeEpcRequestCodingGdtiMinus174   EncodeEpcRequestCoding = "gdti-174"
+	EncodeEpcRequestCodingCpiMinus96     EncodeEpcRequestCoding = "cpi-96"
+	EncodeEpcRequestCodingCpiMinusVar    EncodeEpcRequestCoding = "cpi-var"
+	EncodeEpcRequestCodingSgcnMinus96    EncodeEpcRequestCoding = "sgcn-96"
+	EncodeEpcRequestCodingItipMinus110   EncodeEpcRequestCoding = "itip-110"
+	EncodeEpcRequestCodingItipMinus212   EncodeEpcRequestCoding = "itip-212"
+	EncodeEpcRequestCodingGidMinus96     EncodeEpcRequestCoding = "gid-96"
+	EncodeEpcRequestCodingUsdodMinus96   EncodeEpcRequestCoding = "usdod-96"
+	EncodeEpcRequestCodingAdiMinusVar    EncodeEpcRequestCoding = "adi-var"
+	EncodeEpcRequestCodingSgtinPlus      EncodeEpcRequestCoding = "sgtin+"
+	EncodeEpcRequestCodingDsgtinPlus     EncodeEpcRequestCoding = "dsgtin+"
+	EncodeEpcRequestCodingSsccPlus       EncodeEpcRequestCoding = "sscc+"
+	EncodeEpcRequestCodingSglnPlus       EncodeEpcRequestCoding = "sgln+"
+	EncodeEpcRequestCodingGraiPlus       EncodeEpcRequestCoding = "grai+"
+	EncodeEpcRequestCodingGiaiPlus       EncodeEpcRequestCoding = "giai+"
+	EncodeEpcRequestCodingGsrnPlus       EncodeEpcRequestCoding = "gsrn+"
+	EncodeEpcRequestCodingGsrnpPlus      EncodeEpcRequestCoding = "gsrnp+"
+	EncodeEpcRequestCodingGdtiPlus       EncodeEpcRequestCoding = "gdti+"
+	EncodeEpcRequestCodingCpiPlus        EncodeEpcRequestCoding = "cpi+"
+	EncodeEpcRequestCodingSgcnPlus       EncodeEpcRequestCoding = "sgcn+"
+	EncodeEpcRequestCodingItipPlus       EncodeEpcRequestCoding = "itip+"
+	EncodeEpcRequestCodingSgtinPlusPlus  EncodeEpcRequestCoding = "sgtin++"
+	EncodeEpcRequestCodingDsgtinPlusPlus EncodeEpcRequestCoding = "dsgtin++"
+	EncodeEpcRequestCodingSsccPlusPlus   EncodeEpcRequestCoding = "sscc++"
+	EncodeEpcRequestCodingSglnPlusPlus   EncodeEpcRequestCoding = "sgln++"
+	EncodeEpcRequestCodingGraiPlusPlus   EncodeEpcRequestCoding = "grai++"
+	EncodeEpcRequestCodingGiaiPlusPlus   EncodeEpcRequestCoding = "giai++"
+	EncodeEpcRequestCodingGsrnPlusPlus   EncodeEpcRequestCoding = "gsrn++"
+	EncodeEpcRequestCodingGsrnpPlusPlus  EncodeEpcRequestCoding = "gsrnp++"
+	EncodeEpcRequestCodingGdtiPlusPlus   EncodeEpcRequestCoding = "gdti++"
+	EncodeEpcRequestCodingCpiPlusPlus    EncodeEpcRequestCoding = "cpi++"
+	EncodeEpcRequestCodingSgcnPlusPlus   EncodeEpcRequestCoding = "sgcn++"
+	EncodeEpcRequestCodingItipPlusPlus   EncodeEpcRequestCoding = "itip++"
 )
 
 // AllValues returns all EncodeEpcRequestCoding values.
 func (EncodeEpcRequestCoding) AllValues() []EncodeEpcRequestCoding {
 	return []EncodeEpcRequestCoding{
-		EncodeEpcRequestCodingSgtin96,
-		EncodeEpcRequestCodingSgtin198,
-		EncodeEpcRequestCodingSscc96,
-		EncodeEpcRequestCodingSgln96,
-		EncodeEpcRequestCodingSgln195,
-		EncodeEpcRequestCodingGrai96,
-		EncodeEpcRequestCodingGrai170,
-		EncodeEpcRequestCodingGiai96,
-		EncodeEpcRequestCodingGiai202,
-		EncodeEpcRequestCodingGsrn96,
-		EncodeEpcRequestCodingGsrnp96,
-		EncodeEpcRequestCodingGdti96,
-		EncodeEpcRequestCodingGdti113,
-		EncodeEpcRequestCodingGdti174,
-		EncodeEpcRequestCodingCpi96,
-		EncodeEpcRequestCodingCpiVar,
-		EncodeEpcRequestCodingSgcn96,
-		EncodeEpcRequestCodingItip110,
-		EncodeEpcRequestCodingItip212,
-		EncodeEpcRequestCodingGid96,
-		EncodeEpcRequestCodingUsdod96,
-		EncodeEpcRequestCodingAdiVar,
+		EncodeEpcRequestCodingSgtinMinus96,
+		EncodeEpcRequestCodingSgtinMinus198,
+		EncodeEpcRequestCodingSsccMinus96,
+		EncodeEpcRequestCodingSglnMinus96,
+		EncodeEpcRequestCodingSglnMinus195,
+		EncodeEpcRequestCodingGraiMinus96,
+		EncodeEpcRequestCodingGraiMinus170,
+		EncodeEpcRequestCodingGiaiMinus96,
+		EncodeEpcRequestCodingGiaiMinus202,
+		EncodeEpcRequestCodingGsrnMinus96,
+		EncodeEpcRequestCodingGsrnpMinus96,
+		EncodeEpcRequestCodingGdtiMinus96,
+		EncodeEpcRequestCodingGdtiMinus113,
+		EncodeEpcRequestCodingGdtiMinus174,
+		EncodeEpcRequestCodingCpiMinus96,
+		EncodeEpcRequestCodingCpiMinusVar,
+		EncodeEpcRequestCodingSgcnMinus96,
+		EncodeEpcRequestCodingItipMinus110,
+		EncodeEpcRequestCodingItipMinus212,
+		EncodeEpcRequestCodingGidMinus96,
+		EncodeEpcRequestCodingUsdodMinus96,
+		EncodeEpcRequestCodingAdiMinusVar,
+		EncodeEpcRequestCodingSgtinPlus,
+		EncodeEpcRequestCodingDsgtinPlus,
+		EncodeEpcRequestCodingSsccPlus,
+		EncodeEpcRequestCodingSglnPlus,
+		EncodeEpcRequestCodingGraiPlus,
+		EncodeEpcRequestCodingGiaiPlus,
+		EncodeEpcRequestCodingGsrnPlus,
+		EncodeEpcRequestCodingGsrnpPlus,
+		EncodeEpcRequestCodingGdtiPlus,
+		EncodeEpcRequestCodingCpiPlus,
+		EncodeEpcRequestCodingSgcnPlus,
+		EncodeEpcRequestCodingItipPlus,
+		EncodeEpcRequestCodingSgtinPlusPlus,
+		EncodeEpcRequestCodingDsgtinPlusPlus,
+		EncodeEpcRequestCodingSsccPlusPlus,
+		EncodeEpcRequestCodingSglnPlusPlus,
+		EncodeEpcRequestCodingGraiPlusPlus,
+		EncodeEpcRequestCodingGiaiPlusPlus,
+		EncodeEpcRequestCodingGsrnPlusPlus,
+		EncodeEpcRequestCodingGsrnpPlusPlus,
+		EncodeEpcRequestCodingGdtiPlusPlus,
+		EncodeEpcRequestCodingCpiPlusPlus,
+		EncodeEpcRequestCodingSgcnPlusPlus,
+		EncodeEpcRequestCodingItipPlusPlus,
 	}
 }
 
 // MarshalText implements encoding.TextMarshaler.
 func (s EncodeEpcRequestCoding) MarshalText() ([]byte, error) {
 	switch s {
-	case EncodeEpcRequestCodingSgtin96:
+	case EncodeEpcRequestCodingSgtinMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingSgtin198:
+	case EncodeEpcRequestCodingSgtinMinus198:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingSscc96:
+	case EncodeEpcRequestCodingSsccMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingSgln96:
+	case EncodeEpcRequestCodingSglnMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingSgln195:
+	case EncodeEpcRequestCodingSglnMinus195:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGrai96:
+	case EncodeEpcRequestCodingGraiMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGrai170:
+	case EncodeEpcRequestCodingGraiMinus170:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGiai96:
+	case EncodeEpcRequestCodingGiaiMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGiai202:
+	case EncodeEpcRequestCodingGiaiMinus202:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGsrn96:
+	case EncodeEpcRequestCodingGsrnMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGsrnp96:
+	case EncodeEpcRequestCodingGsrnpMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGdti96:
+	case EncodeEpcRequestCodingGdtiMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGdti113:
+	case EncodeEpcRequestCodingGdtiMinus113:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGdti174:
+	case EncodeEpcRequestCodingGdtiMinus174:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingCpi96:
+	case EncodeEpcRequestCodingCpiMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingCpiVar:
+	case EncodeEpcRequestCodingCpiMinusVar:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingSgcn96:
+	case EncodeEpcRequestCodingSgcnMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingItip110:
+	case EncodeEpcRequestCodingItipMinus110:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingItip212:
+	case EncodeEpcRequestCodingItipMinus212:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingGid96:
+	case EncodeEpcRequestCodingGidMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingUsdod96:
+	case EncodeEpcRequestCodingUsdodMinus96:
 		return []byte(s), nil
-	case EncodeEpcRequestCodingAdiVar:
+	case EncodeEpcRequestCodingAdiMinusVar:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgtinPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingDsgtinPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSsccPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSglnPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGraiPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGiaiPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrnPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrnpPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGdtiPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingCpiPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgcnPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingItipPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgtinPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingDsgtinPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSsccPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSglnPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGraiPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGiaiPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrnPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGsrnpPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingGdtiPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingCpiPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingSgcnPlusPlus:
+		return []byte(s), nil
+	case EncodeEpcRequestCodingItipPlusPlus:
 		return []byte(s), nil
 	default:
 		return nil, errors.Errorf("invalid value: %q", s)
@@ -357,71 +453,143 @@ func (s EncodeEpcRequestCoding) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *EncodeEpcRequestCoding) UnmarshalText(data []byte) error {
 	switch EncodeEpcRequestCoding(data) {
-	case EncodeEpcRequestCodingSgtin96:
-		*s = EncodeEpcRequestCodingSgtin96
+	case EncodeEpcRequestCodingSgtinMinus96:
+		*s = EncodeEpcRequestCodingSgtinMinus96
 		return nil
-	case EncodeEpcRequestCodingSgtin198:
-		*s = EncodeEpcRequestCodingSgtin198
+	case EncodeEpcRequestCodingSgtinMinus198:
+		*s = EncodeEpcRequestCodingSgtinMinus198
 		return nil
-	case EncodeEpcRequestCodingSscc96:
-		*s = EncodeEpcRequestCodingSscc96
+	case EncodeEpcRequestCodingSsccMinus96:
+		*s = EncodeEpcRequestCodingSsccMinus96
 		return nil
-	case EncodeEpcRequestCodingSgln96:
-		*s = EncodeEpcRequestCodingSgln96
+	case EncodeEpcRequestCodingSglnMinus96:
+		*s = EncodeEpcRequestCodingSglnMinus96
 		return nil
-	case EncodeEpcRequestCodingSgln195:
-		*s = EncodeEpcRequestCodingSgln195
+	case EncodeEpcRequestCodingSglnMinus195:
+		*s = EncodeEpcRequestCodingSglnMinus195
 		return nil
-	case EncodeEpcRequestCodingGrai96:
-		*s = EncodeEpcRequestCodingGrai96
+	case EncodeEpcRequestCodingGraiMinus96:
+		*s = EncodeEpcRequestCodingGraiMinus96
 		return nil
-	case EncodeEpcRequestCodingGrai170:
-		*s = EncodeEpcRequestCodingGrai170
+	case EncodeEpcRequestCodingGraiMinus170:
+		*s = EncodeEpcRequestCodingGraiMinus170
 		return nil
-	case EncodeEpcRequestCodingGiai96:
-		*s = EncodeEpcRequestCodingGiai96
+	case EncodeEpcRequestCodingGiaiMinus96:
+		*s = EncodeEpcRequestCodingGiaiMinus96
 		return nil
-	case EncodeEpcRequestCodingGiai202:
-		*s = EncodeEpcRequestCodingGiai202
+	case EncodeEpcRequestCodingGiaiMinus202:
+		*s = EncodeEpcRequestCodingGiaiMinus202
 		return nil
-	case EncodeEpcRequestCodingGsrn96:
-		*s = EncodeEpcRequestCodingGsrn96
+	case EncodeEpcRequestCodingGsrnMinus96:
+		*s = EncodeEpcRequestCodingGsrnMinus96
 		return nil
-	case EncodeEpcRequestCodingGsrnp96:
-		*s = EncodeEpcRequestCodingGsrnp96
+	case EncodeEpcRequestCodingGsrnpMinus96:
+		*s = EncodeEpcRequestCodingGsrnpMinus96
 		return nil
-	case EncodeEpcRequestCodingGdti96:
-		*s = EncodeEpcRequestCodingGdti96
+	case EncodeEpcRequestCodingGdtiMinus96:
+		*s = EncodeEpcRequestCodingGdtiMinus96
 		return nil
-	case EncodeEpcRequestCodingGdti113:
-		*s = EncodeEpcRequestCodingGdti113
+	case EncodeEpcRequestCodingGdtiMinus113:
+		*s = EncodeEpcRequestCodingGdtiMinus113
 		return nil
-	case EncodeEpcRequestCodingGdti174:
-		*s = EncodeEpcRequestCodingGdti174
+	case EncodeEpcRequestCodingGdtiMinus174:
+		*s = EncodeEpcRequestCodingGdtiMinus174
 		return nil
-	case EncodeEpcRequestCodingCpi96:
-		*s = EncodeEpcRequestCodingCpi96
+	case EncodeEpcRequestCodingCpiMinus96:
+		*s = EncodeEpcRequestCodingCpiMinus96
 		return nil
-	case EncodeEpcRequestCodingCpiVar:
-		*s = EncodeEpcRequestCodingCpiVar
+	case EncodeEpcRequestCodingCpiMinusVar:
+		*s = EncodeEpcRequestCodingCpiMinusVar
 		return nil
-	case EncodeEpcRequestCodingSgcn96:
-		*s = EncodeEpcRequestCodingSgcn96
+	case EncodeEpcRequestCodingSgcnMinus96:
+		*s = EncodeEpcRequestCodingSgcnMinus96
 		return nil
-	case EncodeEpcRequestCodingItip110:
-		*s = EncodeEpcRequestCodingItip110
+	case EncodeEpcRequestCodingItipMinus110:
+		*s = EncodeEpcRequestCodingItipMinus110
 		return nil
-	case EncodeEpcRequestCodingItip212:
-		*s = EncodeEpcRequestCodingItip212
+	case EncodeEpcRequestCodingItipMinus212:
+		*s = EncodeEpcRequestCodingItipMinus212
 		return nil
-	case EncodeEpcRequestCodingGid96:
-		*s = EncodeEpcRequestCodingGid96
+	case EncodeEpcRequestCodingGidMinus96:
+		*s = EncodeEpcRequestCodingGidMinus96
 		return nil
-	case EncodeEpcRequestCodingUsdod96:
-		*s = EncodeEpcRequestCodingUsdod96
+	case EncodeEpcRequestCodingUsdodMinus96:
+		*s = EncodeEpcRequestCodingUsdodMinus96
 		return nil
-	case EncodeEpcRequestCodingAdiVar:
-		*s = EncodeEpcRequestCodingAdiVar
+	case EncodeEpcRequestCodingAdiMinusVar:
+		*s = EncodeEpcRequestCodingAdiMinusVar
+		return nil
+	case EncodeEpcRequestCodingSgtinPlus:
+		*s = EncodeEpcRequestCodingSgtinPlus
+		return nil
+	case EncodeEpcRequestCodingDsgtinPlus:
+		*s = EncodeEpcRequestCodingDsgtinPlus
+		return nil
+	case EncodeEpcRequestCodingSsccPlus:
+		*s = EncodeEpcRequestCodingSsccPlus
+		return nil
+	case EncodeEpcRequestCodingSglnPlus:
+		*s = EncodeEpcRequestCodingSglnPlus
+		return nil
+	case EncodeEpcRequestCodingGraiPlus:
+		*s = EncodeEpcRequestCodingGraiPlus
+		return nil
+	case EncodeEpcRequestCodingGiaiPlus:
+		*s = EncodeEpcRequestCodingGiaiPlus
+		return nil
+	case EncodeEpcRequestCodingGsrnPlus:
+		*s = EncodeEpcRequestCodingGsrnPlus
+		return nil
+	case EncodeEpcRequestCodingGsrnpPlus:
+		*s = EncodeEpcRequestCodingGsrnpPlus
+		return nil
+	case EncodeEpcRequestCodingGdtiPlus:
+		*s = EncodeEpcRequestCodingGdtiPlus
+		return nil
+	case EncodeEpcRequestCodingCpiPlus:
+		*s = EncodeEpcRequestCodingCpiPlus
+		return nil
+	case EncodeEpcRequestCodingSgcnPlus:
+		*s = EncodeEpcRequestCodingSgcnPlus
+		return nil
+	case EncodeEpcRequestCodingItipPlus:
+		*s = EncodeEpcRequestCodingItipPlus
+		return nil
+	case EncodeEpcRequestCodingSgtinPlusPlus:
+		*s = EncodeEpcRequestCodingSgtinPlusPlus
+		return nil
+	case EncodeEpcRequestCodingDsgtinPlusPlus:
+		*s = EncodeEpcRequestCodingDsgtinPlusPlus
+		return nil
+	case EncodeEpcRequestCodingSsccPlusPlus:
+		*s = EncodeEpcRequestCodingSsccPlusPlus
+		return nil
+	case EncodeEpcRequestCodingSglnPlusPlus:
+		*s = EncodeEpcRequestCodingSglnPlusPlus
+		return nil
+	case EncodeEpcRequestCodingGraiPlusPlus:
+		*s = EncodeEpcRequestCodingGraiPlusPlus
+		return nil
+	case EncodeEpcRequestCodingGiaiPlusPlus:
+		*s = EncodeEpcRequestCodingGiaiPlusPlus
+		return nil
+	case EncodeEpcRequestCodingGsrnPlusPlus:
+		*s = EncodeEpcRequestCodingGsrnPlusPlus
+		return nil
+	case EncodeEpcRequestCodingGsrnpPlusPlus:
+		*s = EncodeEpcRequestCodingGsrnpPlusPlus
+		return nil
+	case EncodeEpcRequestCodingGdtiPlusPlus:
+		*s = EncodeEpcRequestCodingGdtiPlusPlus
+		return nil
+	case EncodeEpcRequestCodingCpiPlusPlus:
+		*s = EncodeEpcRequestCodingCpiPlusPlus
+		return nil
+	case EncodeEpcRequestCodingSgcnPlusPlus:
+		*s = EncodeEpcRequestCodingSgcnPlusPlus
+		return nil
+	case EncodeEpcRequestCodingItipPlusPlus:
+		*s = EncodeEpcRequestCodingItipPlusPlus
 		return nil
 	default:
 		return errors.Errorf("invalid value: %q", data)
@@ -471,8 +639,11 @@ type EpcResult struct {
 	Filter OptInt    `json:"filter"`
 	// Urn:epc:id:... (urn:epc:class:lgtin:... for a class).
 	PureIdentity OptString `json:"pure_identity"`
-	// Urn:epc:tag:..., with the non-zero control fields read.
+	// Urn:epc:tag:..., with the non-zero control fields read; none for coding schemes introduced in TDS
+	// 2.x.
 	TagURI OptString `json:"tag_uri"`
+	// The hostname a "++" coding scheme holds.
+	Hostname OptString `json:"hostname"`
 	// The EPC memory bank from bit 20h in uppercase hexadecimal, zero bits added to a whole number of
 	// 16-bit words (TDS 15.1.1); also given when the bits read are not a valid EPC.
 	Binary OptString `json:"binary"`
@@ -527,6 +698,11 @@ func (s *EpcResult) GetPureIdentity() OptString {
 // GetTagURI returns the value of TagURI.
 func (s *EpcResult) GetTagURI() OptString {
 	return s.TagURI
+}
+
+// GetHostname returns the value of Hostname.
+func (s *EpcResult) GetHostname() OptString {
+	return s.Hostname
 }
 
 // GetBinary returns the value of Binary.
@@ -597,6 +773,11 @@ func (s *EpcResult) SetPureIdentity(val OptString) {
 // SetTagURI sets the value of TagURI.
 func (s *EpcResult) SetTagURI(val OptString) {
 	s.TagURI = val
+}
+
+// SetHostname sets the value of Hostname.
+func (s *EpcResult) SetHostname(val OptString) {
+	s.Hostname = val
 }
 
 // SetBinary sets the value of Binary.
@@ -2349,6 +2530,9 @@ type ParseEpcRequest struct {
 	Values []string `json:"values"`
 	// Scheme, domain and optional path before the AIs of the Digital Link URIs written in results.
 	DigitalLinkStem OptString `json:"digital_link_stem"`
+	// Digits of the GS1 Company Prefix, to give the pure identity URI of an EPC of a coding scheme
+	// introduced in TDS 2.x (a 4 or 5 digit prefix counts as 6, TDS 7.1).
+	CompanyPrefixLength OptInt `json:"company_prefix_length"`
 }
 
 // GetValues returns the value of Values.
@@ -2361,6 +2545,11 @@ func (s *ParseEpcRequest) GetDigitalLinkStem() OptString {
 	return s.DigitalLinkStem
 }
 
+// GetCompanyPrefixLength returns the value of CompanyPrefixLength.
+func (s *ParseEpcRequest) GetCompanyPrefixLength() OptInt {
+	return s.CompanyPrefixLength
+}
+
 // SetValues sets the value of Values.
 func (s *ParseEpcRequest) SetValues(val []string) {
 	s.Values = val
@@ -2369,6 +2558,11 @@ func (s *ParseEpcRequest) SetValues(val []string) {
 // SetDigitalLinkStem sets the value of DigitalLinkStem.
 func (s *ParseEpcRequest) SetDigitalLinkStem(val OptString) {
 	s.DigitalLinkStem = val
+}
+
+// SetCompanyPrefixLength sets the value of CompanyPrefixLength.
+func (s *ParseEpcRequest) SetCompanyPrefixLength(val OptInt) {
+	s.CompanyPrefixLength = val
 }
 
 type ParseGs1OK struct {

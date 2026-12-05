@@ -401,6 +401,54 @@ func (s EncodeEpcRequestCoding) Validate() error {
 		return nil
 	case "adi-var":
 		return nil
+	case "sgtin+":
+		return nil
+	case "dsgtin+":
+		return nil
+	case "sscc+":
+		return nil
+	case "sgln+":
+		return nil
+	case "grai+":
+		return nil
+	case "giai+":
+		return nil
+	case "gsrn+":
+		return nil
+	case "gsrnp+":
+		return nil
+	case "gdti+":
+		return nil
+	case "cpi+":
+		return nil
+	case "sgcn+":
+		return nil
+	case "itip+":
+		return nil
+	case "sgtin++":
+		return nil
+	case "dsgtin++":
+		return nil
+	case "sscc++":
+		return nil
+	case "sgln++":
+		return nil
+	case "grai++":
+		return nil
+	case "giai++":
+		return nil
+	case "gsrn++":
+		return nil
+	case "gsrnp++":
+		return nil
+	case "gdti++":
+		return nil
+	case "cpi++":
+		return nil
+	case "sgcn++":
+		return nil
+	case "itip++":
+		return nil
 	default:
 		return errors.Errorf("invalid value: %v", s)
 	}
@@ -1538,6 +1586,34 @@ func (s *ParseEpcRequest) Validate() error {
 	}(); err != nil {
 		failures = append(failures, validate.FieldError{
 			Name:  "digital_link_stem",
+			Error: err,
+		})
+	}
+	if err := func() error {
+		if value, ok := s.CompanyPrefixLength.Get(); ok {
+			if err := func() error {
+				if err := (validate.Int{
+					MinSet:        true,
+					Min:           6,
+					MaxSet:        true,
+					Max:           12,
+					MinExclusive:  false,
+					MaxExclusive:  false,
+					MultipleOfSet: false,
+					MultipleOf:    0,
+					Pattern:       nil,
+				}).Validate(int64(value)); err != nil {
+					return errors.Wrap(err, "int")
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		failures = append(failures, validate.FieldError{
+			Name:  "company_prefix_length",
 			Error: err,
 		})
 	}

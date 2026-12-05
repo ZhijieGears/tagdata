@@ -20,16 +20,24 @@ type epcRead struct {
 	bits    []byte
 	nbits   int
 	afi     string
+	plus    *plusCoding
+	elems   []aiValue
+	host    string
 }
 
-// ParseEPC reads a value in any EPC form (TDS 2.3).
-func ParseEPC(d *GS1Dictionary, value, stem string, today time.Time) gen.EpcResult {
+// ParseEPC reads a value in any EPC form (TDS 2.3); cp, when not 0, splits the GS1 key of an EPC of a coding scheme
+// introduced in TDS 2.x into its pure identity URI.
+func ParseEPC(d *GS1Dictionary, value, stem string, cp int, today time.Time) gen.EpcResult {
 	e, p := readEPC(value)
-	return epcResult(d, value, e, p, stem, today)
+	return epcResult(d, value, e, p, cp, stem, today)
 }
 
 // EncodeEPC writes GS1 AI data or a pure identity URI as an EPC, in coding when it is not "".
 func EncodeEPC(d *GS1Dictionary, value, codingName string, filter, cp int, stem string, today time.Time) gen.EpcResult {
+	if c := plusByName[codingName]; c != nil {
+		e, p := encodePlusValue(d, value, c, filter, stem, today)
+		return epcResult(d, value, e, p, cp, stem, today)
+	}
 	var e epcRead
 	var p gen.ValueProblem
 	scheme := ""
@@ -64,10 +72,10 @@ func EncodeEPC(d *GS1Dictionary, value, codingName string, filter, cp int, stem 
 			e.coding, e.filter, e.bits, e.nbits = c, filter, w.words(), len(w.words())*8
 		}
 	}
-	return epcResult(d, value, e, p, stem, today)
+	return epcResult(d, value, e, p, cp, stem, today)
 }
 
-func epcResult(d *GS1Dictionary, value string, e epcRead, p gen.ValueProblem, stem string, today time.Time) gen.EpcResult {
+func epcResult(d *GS1Dictionary, value string, e epcRead, p gen.ValueProblem, cp int, stem string, today time.Time) gen.EpcResult {
 	r := gen.EpcResult{Value: value, Problems: []gen.ValueProblem{}}
 	if e.form != "" {
 		r.Form = gen.NewOptEpcResultForm(e.form)
@@ -75,6 +83,9 @@ func epcResult(d *GS1Dictionary, value string, e epcRead, p gen.ValueProblem, st
 	if e.bits != nil {
 		r.Binary = gen.NewOptString(upperHex(e.bits))
 		r.RawURI = gen.NewOptString(rawURI(e))
+	}
+	if e.plus != nil {
+		return plusResult(d, r, e, p, cp, stem, today)
 	}
 	if p == "" && e.hasID {
 		p = checkSGTIN(e.id)
@@ -184,6 +195,11 @@ func decodeBank(e epcRead, b []byte, n int) (epcRead, gen.ValueProblem) {
 	e.bits = make([]byte, e.nbits/8)
 	copy(e.bits, b)
 	var p gen.ValueProblem
+	if n >= 8 && plusByHeader[e.bits[0]] != nil {
+		e.plus = plusByHeader[e.bits[0]]
+		e.filter, e.elems, e.host, p = decodePlus(&bitReader{buf: e.bits, n: n, pos: 8}, e.plus)
+		return e, p
+	}
 	e.coding, e.filter, e.id, p = decodeBits(&bitReader{buf: e.bits, n: n})
 	e.hasID = p == ""
 	return e, p

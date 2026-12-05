@@ -114,6 +114,7 @@ type epcCase struct {
 	Valid        bool           `json:"valid"`
 	Form         string         `json:"form"`
 	PureIdentity string         `json:"pure_identity"`
+	DigitalLink  string         `json:"digital_link"`
 }
 
 func epcCases(file string) []epcCase {
@@ -130,11 +131,28 @@ func epcCases(file string) []epcCase {
 	return f.Cases
 }
 
+// plusHeader tells the binary encodings of the coding schemes introduced in TDS 2.x (headers E6 to FD, TDS 2.3
+// table 14-1).
+func plusHeader(v string) bool {
+	h := strings.ToUpper(v[:min(2, len(v))])
+	return h >= "E6" && h <= "FD"
+}
+
 func epcBinaryInputs() []Input {
 	var out []Input
 	for _, c := range epcCases("parse-epc.json") {
-		if c.Value != "" && !strings.HasPrefix(c.Value, "urn:") {
+		if c.Value != "" && !strings.HasPrefix(c.Value, "urn:") && !plusHeader(c.Value) {
 			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, c.PureIdentity)})
+		}
+	}
+	return out
+}
+
+func epcPlusInputs() []Input {
+	var out []Input
+	for _, c := range epcCases("parse-epc.json") {
+		if len(c.Params) == 0 && plusHeader(c.Value) {
+			out = append(out, Input{Value: c.Value, Want: ifValid(c.Valid, c.DigitalLink)})
 		}
 	}
 	return out

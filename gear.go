@@ -94,10 +94,11 @@ func (g *Gear) ParseEpc(_ context.Context, req *gen.ParseEpcRequest) (*gen.Parse
 		return nil, g.gs1Missing
 	}
 	stem := req.DigitalLinkStem.Or(ops.CanonicalStem)
+	cp := req.CompanyPrefixLength.Or(0)
 	today := g.now()
 	out := make([]gen.EpcResult, len(req.Values))
 	for i, v := range req.Values {
-		out[i] = ops.ParseEPC(g.gs1, v, stem, today)
+		out[i] = ops.ParseEPC(g.gs1, v, stem, cp, today)
 	}
 	return &gen.ParseEpcOK{Results: out}, nil
 }

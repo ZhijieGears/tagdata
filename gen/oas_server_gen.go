@@ -24,7 +24,12 @@ type Handler interface {
 	// of that scheme is taken. Other AIs are not part of the EPC. Splitting a GS1 key needs the length of
 	// its GS1 Company Prefix (TDS 7): company_prefix_length, except for a GTIN-8, whose EPC company prefix
 	// is always 8 digits (TDS 7.3.2). With a coding scheme the result also has the EPC Tag URI, the binary
-	// encoding and the EPC Raw URI.
+	// encoding and the EPC Raw URI. A coding scheme introduced in TDS 2.x needs no company_prefix_length
+	// (given, the pure identity URI is also given). Its EPC holds the values of the key's AIs; dsgtin+ and
+	// dsgtin++ also the first of the AIs 11, 13, 15, 16, 17, 7006, 7007 with a 6-digit date; every other
+	// AI follows as +AIDC data, in the order given. sgln+ and sgln++ hold an absent GLN extension (254) as
+	// an empty value. A "++" scheme holds the hostname of the value when it is a GS1 Digital Link URI,
+	// otherwise that of digital_link_stem: https:// only, no path before the AIs.
 	//
 	// POST /epc/encode
 	EncodeEpc(ctx context.Context, req *EncodeEpcRequest) (*EncodeEpcOK, error)
@@ -51,7 +56,12 @@ type Handler interface {
 	// gdti-174, cpi-96, cpi-var, sgcn-96, itip-110, itip-212, gid-96, usdod-96, adi-var. A pure identity
 	// URI may also be one of the schemes without a binary encoding: ginc, gsin, upui, pgln, bic, imovn. An
 	// EPC of a GS1 key is also given as GS1 AI data, checked as parseGs1 checks it. The first problem
-	// found is reported.
+	// found is reported. The binary coding schemes introduced in TDS 2.x (headers E6 to FD: sgtin+,
+	// dsgtin+, sscc+, sgln+, grai+, giai+, gsrn+, gsrnp+, gdti+, cpi+, sgcn+, itip+ and their "++" forms)
+	// hold the values of the key's AIs by TDS Table F, and the +AIDC data after them when the toggle bit
+	// is 1 (TDS 15.3); a "++" scheme also holds a hostname, on which its Digital Link URI is written. TDS
+	// defines no EPC Tag URI for them; their pure identity URI is given when company_prefix_length is
+	// given or the GTIN is a GTIN-8.
 	//
 	// POST /epc/parse
 	ParseEpc(ctx context.Context, req *ParseEpcRequest) (*ParseEpcOK, error)
