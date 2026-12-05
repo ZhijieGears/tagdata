@@ -1,0 +1,35 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 036734a; 2026-12-05T06:16:34Z
+# parts: EPC 二进制, EPC 与 GS1 数据; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/EPC_二进制/c0-12            	   21620	       984.3 B/value	        27.39 allocs/value	      2419 cpu-ns/value	      1974 ns/value
+BenchmarkCheck/EPC_二进制/c0-12            	   21800	       984.3 B/value	        27.39 allocs/value	      2429 cpu-ns/value	      1970 ns/value
+BenchmarkCheck/EPC_二进制/c0-12            	   20978	       984.3 B/value	        27.39 allocs/value	      2551 cpu-ns/value	      2067 ns/value
+BenchmarkCheck/EPC_二进制/c0-12            	   21696	       984.3 B/value	        27.39 allocs/value	      2420 cpu-ns/value	      1956 ns/value
+BenchmarkCheck/EPC_二进制/c0-12            	   21883	       984.3 B/value	        27.39 allocs/value	      2438 cpu-ns/value	      1972 ns/value
+BenchmarkCheck/EPC_二进制/c1-12            	   46363	       376.9 B/value	         5.466 allocs/value	      1093 cpu-ns/value	       913.0 ns/value
+BenchmarkCheck/EPC_二进制/c1-12            	   46149	       376.9 B/value	         5.466 allocs/value	      1105 cpu-ns/value	       926.4 ns/value
+BenchmarkCheck/EPC_二进制/c1-12            	   46334	       376.9 B/value	         5.466 allocs/value	      1090 cpu-ns/value	       910.0 ns/value
+BenchmarkCheck/EPC_二进制/c1-12            	   46322	       376.9 B/value	         5.466 allocs/value	      1098 cpu-ns/value	       918.2 ns/value
+BenchmarkCheck/EPC_二进制/c1-12            	   46836	       376.9 B/value	         5.466 allocs/value	      1096 cpu-ns/value	       919.2 ns/value
+BenchmarkCheck/EPC_二进制/c2-12            	  342848	        51.71 B/value	         2.893 allocs/value	       157.3 cpu-ns/value	       134.1 ns/value
+BenchmarkCheck/EPC_二进制/c2-12            	  343477	        51.71 B/value	         2.893 allocs/value	       156.4 cpu-ns/value	       133.2 ns/value
+BenchmarkCheck/EPC_二进制/c2-12            	  270146	        51.71 B/value	         2.893 allocs/value	       162.3 cpu-ns/value	       138.7 ns/value
+BenchmarkCheck/EPC_二进制/c2-12            	  312450	        51.71 B/value	         2.893 allocs/value	       155.7 cpu-ns/value	       133.1 ns/value
+BenchmarkCheck/EPC_二进制/c2-12            	  323480	        51.71 B/value	         2.893 allocs/value	       155.0 cpu-ns/value	       132.6 ns/value
+BenchmarkCheck/EPC_与_GS1_数据/c0-12       	   20838	      1154 B/value	        22.21 allocs/value	      2575 cpu-ns/value	      2028 ns/value
+BenchmarkCheck/EPC_与_GS1_数据/c0-12       	   20623	      1154 B/value	        22.21 allocs/value	      2574 cpu-ns/value	      2020 ns/value
+BenchmarkCheck/EPC_与_GS1_数据/c0-12       	   21128	      1154 B/value	        22.21 allocs/value	      2592 cpu-ns/value	      2033 ns/value
+BenchmarkCheck/EPC_与_GS1_数据/c0-12       	   20938	      1154 B/value	        22.21 allocs/value	      2573 cpu-ns/value	      2023 ns/value
+BenchmarkCheck/EPC_与_GS1_数据/c0-12       	   21319	      1154 B/value	        22.21 allocs/value	      2566 cpu-ns/value	      2026 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	23.933s
+footprint baseline heap_bytes 555832
+footprint own heap_bytes 935720
+footprint tagcode heap_bytes 556440
+footprint gosstrak heap_bytes 590800
+# other programs used 1.12 cores during the round (limit 12.00)
