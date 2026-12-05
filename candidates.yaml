@@ -1,0 +1,6 @@
+lang: go
+functions:
+  "GS1 应用标识符解析与生成：GTIN、批号、有效期；SSCC、GLN 校验": []
+  "医疗器械 UDI 解析": []
+  "RFID 标签编码：EPC（SGTIN-96 等）": []
+  "NFC 的 NDEF 编解码": []
