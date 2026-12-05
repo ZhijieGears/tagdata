@@ -34,6 +34,9 @@ func hexNibble(c byte) (byte, bool) {
 // As GS1 Barcode Syntax Engine 1.4.1 dl.c URIunescape: a "%" not followed by two hex digits stays, and a decoded
 // NUL fails.
 func uriUnescape(in string, query bool) (string, bool) {
+	if strings.IndexByte(in, '%') < 0 && (!query || strings.IndexByte(in, '+') < 0) {
+		return in, true
+	}
 	var b strings.Builder
 	for i := 0; i < len(in); i++ {
 		if i < len(in)-2 && in[i] == '%' {
@@ -60,6 +63,13 @@ func uriUnescape(in string, query bool) (string, bool) {
 
 func uriEscape(in string, query bool) string {
 	const hex = "0123456789ABCDEF"
+	plain := true
+	for i := 0; i < len(in) && plain; i++ {
+		plain = unreserved(in[i])
+	}
+	if plain {
+		return in
+	}
 	var b strings.Builder
 	for i := 0; i < len(in); i++ {
 		c := in[i]
@@ -120,14 +130,19 @@ func (d *GS1Dictionary) parseDL(uri string) ([]gs1Value, *gs1Failure) {
 	if dp < 0 {
 		return nil, failAI(ProblemNoPrimaryKey, "")
 	}
-	var values []gs1Value
-	segments := strings.Split(path[dp+1:], "/")
-	for i := 0; i+1 < len(segments); i += 2 {
-		e := d.exactAI(segments[i])
-		if segments[i+1] == "" {
+	values := make([]gs1Value, 0, strings.Count(path[dp:], "/")/2+strings.Count(query, "&")+1)
+	for rest := path[dp+1:]; ; {
+		ai, after, ok := strings.Cut(rest, "/")
+		if !ok {
+			break
+		}
+		segment, next, _ := strings.Cut(after, "/")
+		rest = next
+		e := d.exactAI(ai)
+		if segment == "" {
 			return nil, failAI(ProblemLength, e.ai)
 		}
-		v, ok := uriUnescape(segments[i+1], false)
+		v, ok := uriUnescape(segment, false)
 		if !ok {
 			return nil, failAI(ProblemCharset, e.ai)
 		}
@@ -137,7 +152,9 @@ func (d *GS1Dictionary) parseDL(uri string) ([]gs1Value, *gs1Failure) {
 		values = append(values, gs1Value{entry: e, value: v, pathOrder: len(values)})
 	}
 	numPath := len(values)
-	for _, param := range strings.Split(query, "&") {
+	for rest := query; rest != ""; {
+		var param string
+		param, rest, _ = strings.Cut(rest, "&")
 		k, v, ok := strings.Cut(param, "=")
 		if !ok || !allDigits(k) {
 			continue
@@ -214,10 +231,8 @@ func (d *GS1Dictionary) digitalLink(values []gs1Value, stem string) (string, boo
 		if key == "" {
 			return "", false
 		}
-		seqs := slices.Clone(d.dlSeqsOfKey[key])
-		slices.SortFunc(seqs, func(a, b []string) int { return strings.Compare(strings.Join(a, " "), strings.Join(b, " ")) })
 		best := []string{key}
-		for _, seq := range seqs {
+		for _, seq := range d.dlSeqsOfKey[key] {
 			all := true
 			for _, ai := range seq[1:] {
 				if patternExists(values, ai, "") == nil {
@@ -234,6 +249,7 @@ func (d *GS1Dictionary) digitalLink(values []gs1Value, stem string) (string, boo
 		}
 	}
 	var b strings.Builder
+	b.Grow(len(stem) + 64)
 	b.WriteString(strings.TrimSuffix(stem, "/"))
 	emitted := map[string]bool{}
 	for _, v := range path {

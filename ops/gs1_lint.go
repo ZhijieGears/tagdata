@@ -46,16 +46,37 @@ const (
 	cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 )
 
-func lintCharset(set string, s string) *lintErr {
+type charset [256]bool
+
+func newCharset(chars string) *charset {
+	var c charset
+	for i := 0; i < len(chars); i++ {
+		c[chars[i]] = true
+	}
+	return &c
+}
+
+var (
+	digitSet  = newCharset("0123456789")
+	cset82Set = newCharset(cset82)
+	cset39Set = newCharset(cset39)
+	cset64Set = newCharset(cset64)
+)
+
+func lintCharset(set *charset, s string) *lintErr {
 	for i := 0; i < len(s); i++ {
-		if strings.IndexByte(set, s[i]) < 0 {
+		if !set[s[i]] {
 			return fail(ProblemCharset, i, 1)
 		}
 	}
 	return nil
 }
 
-func lintNumeric(s string) *lintErr { return lintCharset("0123456789", s) }
+func lintNumeric(s string) *lintErr { return lintCharset(digitSet, s) }
+
+func lintCset82(s string) *lintErr { return lintCharset(cset82Set, s) }
+
+func lintCset39(s string) *lintErr { return lintCharset(cset39Set, s) }
 
 func lintCset64(s string) *lintErr {
 	pads := 0
@@ -65,7 +86,7 @@ func lintCset64(s string) *lintErr {
 	if pads > 2 || (pads > 0 && len(s)%3 != 0) {
 		return fail(ProblemCharset, len(s)-pads, pads)
 	}
-	return lintCharset(cset64, s[:len(s)-pads])
+	return lintCharset(cset64Set, s[:len(s)-pads])
 }
 
 func csetLinter(cset byte) func(string) *lintErr {
@@ -73,11 +94,11 @@ func csetLinter(cset byte) func(string) *lintErr {
 	case 'N':
 		return lintNumeric
 	case 'Y':
-		return func(s string) *lintErr { return lintCharset(cset39, s) }
+		return lintCset39
 	case 'Z':
 		return lintCset64
 	}
-	return func(s string) *lintErr { return lintCharset(cset82, s) }
+	return lintCset82
 }
 
 // gs1CheckDigit is the GS1 mod 10 check digit of the digits before the last (GS1 General Specifications 7.9.1).
@@ -244,7 +265,7 @@ func lintImporterIdx(_ *GS1Dictionary, s string) *lintErr {
 	if len(s) != 1 {
 		return fail(ProblemLength, 0, len(s))
 	}
-	return lintCharset(cset64, s)
+	return lintCharset(cset64Set, s)
 }
 
 func numeric3(s string) (int, bool) {

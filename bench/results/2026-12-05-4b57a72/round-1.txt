@@ -1,0 +1,72 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 4b57a72; 2026-12-05T05:46:14Z
+# parts: AI 元素串, GS1 数字链接 URI, GS1 标识代码; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/AI_元素串/c0-12            	   10000	       523.9 B/value	        16.93 allocs/value	      1201 cpu-ns/value	       987.0 ns/value
+BenchmarkCheck/AI_元素串/c0-12            	   10000	       523.9 B/value	        16.93 allocs/value	      1179 cpu-ns/value	       967.5 ns/value
+BenchmarkCheck/AI_元素串/c0-12            	    9919	       523.9 B/value	        16.93 allocs/value	      1155 cpu-ns/value	       945.7 ns/value
+BenchmarkCheck/AI_元素串/c0-12            	   10000	       523.9 B/value	        16.93 allocs/value	      1169 cpu-ns/value	       953.3 ns/value
+BenchmarkCheck/AI_元素串/c0-12            	   10000	       523.9 B/value	        16.93 allocs/value	      1182 cpu-ns/value	       965.3 ns/value
+BenchmarkCheck/AI_元素串/c1-12            	   20965	        27.12 B/value	         0.6460 allocs/value	       519.0 cpu-ns/value	       504.4 ns/value
+BenchmarkCheck/AI_元素串/c1-12            	   20950	        27.12 B/value	         0.6460 allocs/value	       520.5 cpu-ns/value	       506.4 ns/value
+BenchmarkCheck/AI_元素串/c1-12            	   20672	        27.12 B/value	         0.6460 allocs/value	       533.6 cpu-ns/value	       516.9 ns/value
+BenchmarkCheck/AI_元素串/c1-12            	   21032	        27.12 B/value	         0.6460 allocs/value	       524.2 cpu-ns/value	       508.8 ns/value
+BenchmarkCheck/AI_元素串/c1-12            	   20768	        27.12 B/value	         0.6460 allocs/value	       526.0 cpu-ns/value	       511.3 ns/value
+BenchmarkCheck/AI_元素串/c2-12            	   16684	       446.2 B/value	         7.302 allocs/value	       807.9 cpu-ns/value	       636.2 ns/value
+BenchmarkCheck/AI_元素串/c2-12            	   16642	       446.2 B/value	         7.302 allocs/value	       813.9 cpu-ns/value	       638.0 ns/value
+BenchmarkCheck/AI_元素串/c2-12            	   16407	       446.2 B/value	         7.302 allocs/value	       825.1 cpu-ns/value	       646.6 ns/value
+BenchmarkCheck/AI_元素串/c2-12            	   16238	       446.2 B/value	         7.302 allocs/value	       830.6 cpu-ns/value	       653.5 ns/value
+BenchmarkCheck/AI_元素串/c2-12            	   16686	       446.2 B/value	         7.302 allocs/value	       808.5 cpu-ns/value	       631.0 ns/value
+BenchmarkCheck/AI_元素串/c3-12            	   45057	       249.3 B/value	         2.903 allocs/value	       356.6 cpu-ns/value	       240.9 ns/value
+BenchmarkCheck/AI_元素串/c3-12            	   43215	       249.3 B/value	         2.903 allocs/value	       355.2 cpu-ns/value	       242.8 ns/value
+BenchmarkCheck/AI_元素串/c3-12            	   44078	       249.3 B/value	         2.903 allocs/value	       359.1 cpu-ns/value	       244.6 ns/value
+BenchmarkCheck/AI_元素串/c3-12            	   43171	       249.3 B/value	         2.903 allocs/value	       357.7 cpu-ns/value	       245.7 ns/value
+BenchmarkCheck/AI_元素串/c3-12            	   45271	       249.3 B/value	         2.903 allocs/value	       356.2 cpu-ns/value	       238.0 ns/value
+BenchmarkCheck/AI_元素串/c4-12            	   25045	       477.1 B/value	         5.391 allocs/value	       658.4 cpu-ns/value	       422.1 ns/value
+BenchmarkCheck/AI_元素串/c4-12            	   25648	       477.1 B/value	         5.391 allocs/value	       660.7 cpu-ns/value	       421.6 ns/value
+BenchmarkCheck/AI_元素串/c4-12            	   24512	       477.1 B/value	         5.391 allocs/value	       656.0 cpu-ns/value	       426.7 ns/value
+BenchmarkCheck/AI_元素串/c4-12            	   26252	       477.1 B/value	         5.391 allocs/value	       637.6 cpu-ns/value	       412.1 ns/value
+BenchmarkCheck/AI_元素串/c4-12            	   25260	       477.1 B/value	         5.391 allocs/value	       646.7 cpu-ns/value	       416.9 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c0-12                 	   62247	       343.7 B/value	        10.48 allocs/value	       844.7 cpu-ns/value	       712.6 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c0-12                 	   60234	       343.7 B/value	        10.48 allocs/value	       854.7 cpu-ns/value	       722.4 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c0-12                 	   62169	       343.7 B/value	        10.48 allocs/value	       864.0 cpu-ns/value	       733.7 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c0-12                 	   60562	       343.7 B/value	        10.48 allocs/value	       850.7 cpu-ns/value	       720.1 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c0-12                 	   60226	       343.7 B/value	        10.48 allocs/value	       853.1 cpu-ns/value	       721.1 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c1-12                 	   74676	        66.67 B/value	         1.370 allocs/value	       621.0 cpu-ns/value	       591.8 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c1-12                 	   74319	        66.67 B/value	         1.370 allocs/value	       627.0 cpu-ns/value	       596.0 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c1-12                 	   73423	        66.67 B/value	         1.370 allocs/value	       637.1 cpu-ns/value	       605.6 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c1-12                 	   73720	        66.67 B/value	         1.370 allocs/value	       621.2 cpu-ns/value	       590.3 ns/value
+BenchmarkCheck/GS1_数字链接_URI/c1-12                 	   74616	        66.67 B/value	         1.370 allocs/value	       622.6 cpu-ns/value	       593.2 ns/value
+BenchmarkCheck/GS1_标识代码/c0-12                     	  137938	        96.47 B/value	         3.588 allocs/value	       283.5 cpu-ns/value	       244.4 ns/value
+BenchmarkCheck/GS1_标识代码/c0-12                     	  139610	        96.47 B/value	         3.588 allocs/value	       280.1 cpu-ns/value	       242.5 ns/value
+BenchmarkCheck/GS1_标识代码/c0-12                     	  142099	        96.47 B/value	         3.588 allocs/value	       278.3 cpu-ns/value	       242.4 ns/value
+BenchmarkCheck/GS1_标识代码/c0-12                     	  141430	        96.47 B/value	         3.588 allocs/value	       277.9 cpu-ns/value	       241.7 ns/value
+BenchmarkCheck/GS1_标识代码/c0-12                     	  154660	        96.47 B/value	         3.588 allocs/value	       276.2 cpu-ns/value	       239.0 ns/value
+BenchmarkCheck/GS1_标识代码/c1-12                     	   61944	        48.74 B/value	         2.324 allocs/value	       591.5 cpu-ns/value	       567.9 ns/value
+BenchmarkCheck/GS1_标识代码/c1-12                     	   61894	        48.74 B/value	         2.324 allocs/value	       584.8 cpu-ns/value	       560.5 ns/value
+BenchmarkCheck/GS1_标识代码/c1-12                     	   63147	        48.74 B/value	         2.324 allocs/value	       591.9 cpu-ns/value	       566.9 ns/value
+BenchmarkCheck/GS1_标识代码/c1-12                     	   62300	        48.74 B/value	         2.324 allocs/value	       602.1 cpu-ns/value	       578.9 ns/value
+BenchmarkCheck/GS1_标识代码/c1-12                     	   61018	        48.74 B/value	         2.324 allocs/value	       609.1 cpu-ns/value	       585.3 ns/value
+BenchmarkCheck/GS1_标识代码/c2-12                     	  307447	        35.32 B/value	         1.500 allocs/value	       130.0 cpu-ns/value	       116.1 ns/value
+BenchmarkCheck/GS1_标识代码/c2-12                     	  314190	        35.32 B/value	         1.500 allocs/value	       128.6 cpu-ns/value	       115.0 ns/value
+BenchmarkCheck/GS1_标识代码/c2-12                     	  265062	        35.32 B/value	         1.500 allocs/value	       130.8 cpu-ns/value	       117.3 ns/value
+BenchmarkCheck/GS1_标识代码/c2-12                     	  306798	        35.32 B/value	         1.500 allocs/value	       129.8 cpu-ns/value	       116.5 ns/value
+BenchmarkCheck/GS1_标识代码/c2-12                     	  297014	        35.32 B/value	         1.500 allocs/value	       133.3 cpu-ns/value	       118.7 ns/value
+BenchmarkCheck/GS1_标识代码/c3-12                     	  800911	         5.651 B/value	         0.7941 allocs/value	        45.37 cpu-ns/value	        43.15 ns/value
+BenchmarkCheck/GS1_标识代码/c3-12                     	  809596	         5.651 B/value	         0.7941 allocs/value	        46.02 cpu-ns/value	        43.77 ns/value
+BenchmarkCheck/GS1_标识代码/c3-12                     	  814333	         5.651 B/value	         0.7941 allocs/value	        46.15 cpu-ns/value	        43.81 ns/value
+BenchmarkCheck/GS1_标识代码/c3-12                     	  816658	         5.651 B/value	         0.7941 allocs/value	        45.55 cpu-ns/value	        43.24 ns/value
+BenchmarkCheck/GS1_标识代码/c3-12                     	  823598	         5.651 B/value	         0.7941 allocs/value	        45.48 cpu-ns/value	        43.18 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	65.322s
+footprint baseline heap_bytes 554808
+footprint own heap_bytes 863744
+footprint gs1engine heap_bytes 554968
+footprint gs1-go heap_bytes 751736
+footprint gs1engine-go heap_bytes 677616
+footprint go-gs1 heap_bytes 571280
+# other programs used 1.12 cores during the round (limit 12.00)

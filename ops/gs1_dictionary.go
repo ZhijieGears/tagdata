@@ -18,6 +18,8 @@ type gs1Component struct {
 	min, max int
 	optional bool
 	linters  []string
+	checks   []gs1Linter
+	names    []string
 }
 
 type gs1AI struct {
@@ -97,6 +99,9 @@ func NewGS1Dictionary(release string, entries []GS1Entry, mediaTypes, packageTyp
 	if len(d.ais) == 0 {
 		return nil, fmt.Errorf("the dictionary has no AIs")
 	}
+	for _, seqs := range d.dlSeqsOfKey {
+		slices.SortFunc(seqs, func(a, b []string) int { return strings.Compare(strings.Join(a, " "), strings.Join(b, " ")) })
+	}
 	return d, nil
 }
 
@@ -160,12 +165,18 @@ func parseGS1Component(tok string) (gs1Component, error) {
 	if variable {
 		c.min = 1
 	}
+	cset := csetLinter(c.cset)
+	c.checks = []gs1Linter{func(_ *GS1Dictionary, s string) *lintErr { return cset(s) }}
+	c.names = []string{csetNames[c.cset]}
 	if linters != "" {
 		c.linters = strings.Split(linters, ",")
 		for _, l := range c.linters {
-			if _, ok := gs1Linters[l]; !ok {
+			check, ok := gs1Linters[l]
+			if !ok {
 				return c, fmt.Errorf("unknown linter %q", l)
 			}
+			c.checks = append(c.checks, check)
+			c.names = append(c.names, l)
 		}
 	}
 	return c, nil
