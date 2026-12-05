@@ -45,7 +45,7 @@ func readISO15434(d *GS1Dictionary, s string, today time.Time) (*udi, gen.ValueP
 func readIFAHRI(s string) (*udi, gen.ValueProblem) {
 	var fields []string
 	for s != "" {
-		m := ifaHRI.FindString(s)
+		m := s[:ifaHRIPrefix(s)]
 		if m == "" {
 			return &udi{agency: gen.UdiResultAgencyIfa}, ProblemSyntax
 		}
@@ -82,7 +82,7 @@ func readIFA(fields []string) (*udi, gen.ValueProblem) {
 			switch {
 			case v == "" || len(v) > ifaMaxLot:
 				p = ProblemLength
-			case !inSet(cset82, v):
+			case !inSet(cset82Set, v):
 				p = ProblemCharset
 			case id == "1T" && !u.setLot(v), id == "S" && !u.setSerial(v):
 				p = ProblemDuplicateIdentifier
@@ -140,7 +140,7 @@ func ppn(v string) gen.ValueProblem {
 	switch {
 	case len(v) < ppnMin || len(v) > ppnMax:
 		return ProblemLength
-	case !inSet(ppnSet, v) || !digits(v[len(v)-2:]):
+	case !inSet(ppnChars, v) || !digits(v[len(v)-2:]):
 		return ProblemCharset
 	}
 	sum := 0

@@ -24,7 +24,7 @@ func readHIBC(s string) (*udi, gen.ValueProblem) {
 	if len(s) < 3 {
 		return u, ProblemLength
 	}
-	if !inSet(hibcMod43, s) {
+	if !inSet(hibcMod43Chars, s) {
 		return u, ProblemCharset
 	}
 	body := s[:len(s)-1]
@@ -43,7 +43,7 @@ func readHIBC(s string) (*udi, gen.ValueProblem) {
 	if len(primary) < hibcLICSize+2 || len(primary) > hibcLICSize+hibcMaxPCN+1 {
 		return u, ProblemLength
 	}
-	if !inSet(hibcAlnum, primary[:len(primary)-1]) || !isDigit(primary[len(primary)-1]) {
+	if !inSet(hibcAlnumChars, primary[:len(primary)-1]) || !isDigit(primary[len(primary)-1]) {
 		return u, ProblemCharset
 	}
 	u.di = primary
@@ -183,7 +183,7 @@ func hibcLotOrSerial(u *udi, s string, lot bool) gen.ValueProblem {
 	if len(s) > hibcMaxLot {
 		return ProblemLength
 	}
-	if !inSet(hibcLotSet, s) {
+	if !inSet(hibcLotChars, s) {
 		return ProblemCharset
 	}
 	if lot {
@@ -214,7 +214,7 @@ func hibcSupplemental(u *udi, f string) gen.ValueProblem {
 		if f[1:] == "" || len(f[1:]) > hibcMaxLot {
 			return ProblemLength
 		}
-		if !inSet(hibcLotSet, f[1:]) {
+		if !inSet(hibcLotChars, f[1:]) {
 			return ProblemCharset
 		}
 		if !u.setSerial(f[1:]) {

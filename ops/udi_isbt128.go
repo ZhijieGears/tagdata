@@ -64,7 +64,7 @@ func readISBT128(s string) (*udi, gen.ValueProblem) {
 			pos = end
 			continue
 		case strings.HasPrefix(s[pos:], "=/"):
-			if v, p = fixed(2, 16); p == "" && (!inSet(isbtFIN, v[:5]) || !inSet(isbtAlnum, v[5:])) {
+			if v, p = fixed(2, 16); p == "" && (!inSet(isbtFINChars, v[:5]) || !inSet(isbtAlnumChars, v[5:])) {
 				p = ProblemCharset
 			}
 			if p == "" && structures != 0 {
@@ -72,7 +72,7 @@ func readISBT128(s string) (*udi, gen.ValueProblem) {
 			}
 			u.di, hasDI = v, true
 		case strings.HasPrefix(s[pos:], "=,"):
-			if v, p = fixed(2, 6); p == "" && !inSet(isbtAlnum, v) {
+			if v, p = fixed(2, 6); p == "" && !inSet(isbtAlnumChars, v) {
 				p = ProblemCharset
 			}
 			if p == "" && v == "000000" {
@@ -99,13 +99,13 @@ func readISBT128(s string) (*udi, gen.ValueProblem) {
 			switch {
 			case v == "" || len(v) > isbtMaxLot:
 				p = ProblemLength
-			case !inSet(isbtAlnum, v):
+			case !inSet(isbtAlnumChars, v):
 				p = ProblemCharset
 			case !u.setLot(v):
 				p = ProblemDuplicateIdentifier
 			}
 		case s[pos] == '=' && pos+1 < len(s) && strings.IndexByte(isbtDINLead, s[pos+1]) >= 0:
-			if v, p = fixed(1, 15); p == "" && (!inSet(isbtFIN, v[:3]) || !digits(v[3:13]) || !inSet(isbtFlags, v[13:])) {
+			if v, p = fixed(1, 15); p == "" && (!inSet(isbtFINChars, v[:3]) || !digits(v[3:13]) || !inSet(isbtFlagsChars, v[13:])) {
 				p = ProblemCharset
 			}
 			if p == "" && hasDonation {

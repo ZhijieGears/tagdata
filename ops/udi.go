@@ -1,7 +1,6 @@
 package ops
 
 import (
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -47,8 +46,6 @@ func (u *udi) setManufactured(t time.Time) bool {
 	u.manufactured, u.hasManufactured = t, true
 	return true
 }
-
-var ifaHRI = regexp.MustCompile(`^\([0-9]{0,3}[A-Z]\)`)
 
 func ParseUDI(d *GS1Dictionary, value string, today time.Time) gen.UdiResult {
 	r := gen.UdiResult{Value: value, Problems: []gen.ValueProblem{}}
@@ -97,7 +94,7 @@ func readUDI(d *GS1Dictionary, v string, today time.Time) (*udi, gen.ValueProble
 		return readISBT128(v)
 	case strings.HasPrefix(v, "[)>"):
 		return readISO15434(d, v, today)
-	case ifaHRI.MatchString(v):
+	case ifaHRIPrefix(v) > 0:
 		return readIFAHRI(v)
 	case v[0] == '(' || v[0] == ']' || isDigit(v[0]) || strings.HasPrefix(strings.ToLower(v), "http"):
 		return readGS1UDI(d, v, today)
@@ -149,11 +146,37 @@ func julian(year int, jjj string) (time.Time, bool) {
 
 func digits(s string) bool { return s != "" && allDigits(s) }
 
-func inSet(set, s string) bool {
+var (
+	hibcMod43Chars = newCharset(hibcMod43)
+	hibcAlnumChars = newCharset(hibcAlnum)
+	hibcLotChars   = newCharset(hibcLotSet)
+	ppnChars       = newCharset(ppnSet)
+	isbtFINChars   = newCharset(isbtFIN)
+	isbtAlnumChars = newCharset(isbtAlnum)
+	isbtFlagsChars = newCharset(isbtFlags)
+)
+
+func inSet(set *charset, s string) bool {
 	for i := 0; i < len(s); i++ {
-		if strings.IndexByte(set, s[i]) < 0 {
+		if !set[s[i]] {
 			return false
 		}
 	}
 	return true
+}
+
+// ifaHRIPrefix is the length of a leading "(DI)", a data identifier of up to three digits and a letter (ANSI
+// MH10.8.2 as the IFA Coding System for medical devices v2.5 4.3.2 writes it), or 0.
+func ifaHRIPrefix(s string) int {
+	i := 1
+	if s == "" || s[0] != '(' {
+		return 0
+	}
+	for i < len(s) && i <= 3 && isDigit(s[i]) {
+		i++
+	}
+	if i+1 < len(s) && s[i] >= 'A' && s[i] <= 'Z' && s[i+1] == ')' {
+		return i + 2
+	}
+	return 0
 }
