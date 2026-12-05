@@ -1,0 +1,18 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 37a38a7; 2026-12-05T05:55:45Z
+# parts: UDI; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/UDI/c0-12      	   37885	       282.6 B/value	         4.574 allocs/value	       666.2 cpu-ns/value	       531.6 ns/value
+BenchmarkCheck/UDI/c0-12      	   38854	       282.6 B/value	         4.574 allocs/value	       638.2 cpu-ns/value	       506.9 ns/value
+BenchmarkCheck/UDI/c0-12      	   36919	       282.6 B/value	         4.574 allocs/value	       644.5 cpu-ns/value	       510.5 ns/value
+BenchmarkCheck/UDI/c0-12      	   39944	       282.6 B/value	         4.574 allocs/value	       642.8 cpu-ns/value	       509.3 ns/value
+BenchmarkCheck/UDI/c0-12      	   36630	       282.6 B/value	         4.574 allocs/value	       655.9 cpu-ns/value	       522.8 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	6.004s
+footprint baseline heap_bytes 549904
+footprint own heap_bytes 926528
+# other programs used 1.12 cores during the round (limit 12.00)
