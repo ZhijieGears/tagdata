@@ -1,0 +1,18 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit b1784fd; 2026-12-05T07:02:22Z
+# parts: EPC 二进制（TDS 2.x 的“+”与“++”方案）; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/EPC_二进制（TDS_2.x_的“+”与“++”方案）/c0-12                                	   10000	       987.3 B/value	        21.81 allocs/value	      2510 cpu-ns/value	      1933 ns/value
+BenchmarkCheck/EPC_二进制（TDS_2.x_的“+”与“++”方案）/c0-12                                	   10000	       987.2 B/value	        21.81 allocs/value	      2517 cpu-ns/value	      1937 ns/value
+BenchmarkCheck/EPC_二进制（TDS_2.x_的“+”与“++”方案）/c0-12                                	   10000	       987.2 B/value	        21.81 allocs/value	      2571 cpu-ns/value	      1982 ns/value
+BenchmarkCheck/EPC_二进制（TDS_2.x_的“+”与“++”方案）/c0-12                                	   10000	       987.2 B/value	        21.81 allocs/value	      2610 cpu-ns/value	      1993 ns/value
+BenchmarkCheck/EPC_二进制（TDS_2.x_的“+”与“++”方案）/c0-12                                	   10000	       987.2 B/value	        21.81 allocs/value	      2739 cpu-ns/value	      2119 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	5.199s
+footprint baseline heap_bytes 556600
+footprint own heap_bytes 1073240
+# other programs used 1.56 cores during the round (limit 12.00)
