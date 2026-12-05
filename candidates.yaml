@@ -42,9 +42,9 @@ functions:
       note: parseEpc 读 TDS 2.0 以前的全部二进制编码方案（表头 2C 至 41：SGTIN-96/198、SSCC-96、SGLN-96/195、GRAI-96/170、GIAI-96/202、GSRN-96、GSRNP-96、GDTI-96/113/174、CPI-96/var、SGCN-96、ITIP-110/212、GID-96、USDOD-96、ADI-var）、EPC Tag URI（含控制字段）、EPC Raw URI、Pure Identity URI 与类 URI，给出各种写法与过滤值；encodeEpc 按选定的方案写成二进制。比较时各候选读同一批十六进制的二进制编码，比合不合法与读出的 Pure Identity URI
       refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
       candidates:
-        - {own: true, lang: go, cases: 28/28, ns: [1972, 2017], cpu: [2429, 2484], alloc: [984, 984], mem: [379888, 390944]}
-        - {name: intel/rsp-sw-toolkit-im-suite-tagcode, project: https://github.com/intel/rsp-sw-toolkit-im-suite-tagcode, version: v1.2.1, lang: go, license: Apache-2.0, cases: 5/28, ns: [918, 916], cpu: [1096, 1096], alloc: [377, 377], mem: [608, 6408], note: 只读 SGTIN-96 与 SGTIN-198；把过滤值 3 当作不合法，SGTIN-198 只收正好 25 字节}
-        - {name: iomz/gosstrak, project: https://github.com/iomz/gosstrak, version: v0.0.0-20260819013107-ac7b683c7c9f, lang: go, license: MIT, cases: 8/28, ns: [133, 136], cpu: [156, 157], alloc: [52, 52], mem: [34968, 34072], note: 用它的 tdt 包，只读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96}
+        - {own: true, lang: go, cases: 28/28, ns: [1581, 1610], cpu: [2002, 2028], alloc: [902, 902], mem: [380432, 374536]}
+        - {name: intel/rsp-sw-toolkit-im-suite-tagcode, project: https://github.com/intel/rsp-sw-toolkit-im-suite-tagcode, version: v1.2.1, lang: go, license: Apache-2.0, cases: 5/28, ns: [913, 916], cpu: [1088, 1087], alloc: [377, 377], mem: [1104, 6680], note: 只读 SGTIN-96 与 SGTIN-198；把过滤值 3 当作不合法，SGTIN-198 只收正好 25 字节}
+        - {name: iomz/gosstrak, project: https://github.com/iomz/gosstrak, version: v0.0.0-20260819013107-ac7b683c7c9f, lang: go, license: MIT, cases: 8/28, ns: [134, 135], cpu: [156, 157], alloc: [52, 52], mem: [39760, 33704], note: 用它的 tdt 包，只读 SGTIN-96、SSCC-96、GRAI-96、GIAI-96}
         - {name: machine-w/libepc, project: https://github.com/machine-w/libepc, version: v0.0.0-20181115011529-5cf879d03d21, lang: go, license: Apache-2.0, why: 是它自己定的 64 位编码，不是 TDS 的方案}
         - {name: mokhae/epcSGTIN, project: https://github.com/mokhae/epcSGTIN, version: v0.1.5, lang: go, license: 无, why: 没有许可证，不能用}
     - part: EPC 与 GS1 数据
@@ -52,7 +52,7 @@ functions:
       note: GS1 的 AI 数据（parseGs1 读的各种写法）与 EPC 互转（TDS 7）：拆 GS1 标识代码要请求给出厂商识别代码长度，GTIN-8 固定 8 位；按 TDS 7.3 不让受限流通、店内编码、优惠券等前缀做 SGTIN；EPC 给出的 GS1 数据再按 parseGs1 检查。比较时各候选读同一批 GS1 数据，比合不合法与写出的 Pure Identity URI
       refs: [{title: GS1 EPC Tag Data Standard 2.3, url: https://ref.gs1.org/standards/tds/}]
       candidates:
-        - {own: true, lang: go, cases: 28/28, ns: [2026, 2021], cpu: [2574, 2576], alloc: [1154, 1154], mem: [379888, 390944], note: 与 AI 元素串共用 AI 的检查；没有从 GS1 数据写 EPC 的 Go 库，intel/rsp-sw-toolkit-im-suite-tagcode 只能从 SGTIN 的二进制求 GTIN}
+        - {own: true, lang: go, cases: 28/28, ns: [1977, 1967], cpu: [2535, 2524], alloc: [1154, 1154], mem: [380432, 374536], note: 与 AI 元素串共用 AI 的检查；没有从 GS1 数据写 EPC 的 Go 库，intel/rsp-sw-toolkit-im-suite-tagcode 只能从 SGTIN 的二进制求 GTIN}
     - part: EPC 二进制（TDS 2.x 的“+”与“++”方案）
       status: 未开始
       note: TDS 2.0 起的 SGTIN+、DSGTIN+ 等与 2.3 的“++”方案（表头 E6 至 FD）：不用分区表，直接带 AI 的值，可在 EPC 后接“+AIDC 数据”（按 TDS 15.3 的表 F 逐个 AI 编码），“++”方案还带自定义域名
