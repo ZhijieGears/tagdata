@@ -1,0 +1,34 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit e8e11c2; 2026-12-05T06:37:01Z
+# parts: NDEF 消息, NDEF 记录类型; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCheck/NDEF_消息/c0-12          	   40772	       596.6 B/value	         6.571 allocs/value	       633.7 cpu-ns/value	       417.3 ns/value
+BenchmarkCheck/NDEF_消息/c0-12          	   41352	       596.6 B/value	         6.571 allocs/value	       678.5 cpu-ns/value	       445.7 ns/value
+BenchmarkCheck/NDEF_消息/c0-12          	   42315	       596.6 B/value	         6.571 allocs/value	       632.5 cpu-ns/value	       408.1 ns/value
+BenchmarkCheck/NDEF_消息/c0-12          	   42784	       596.6 B/value	         6.571 allocs/value	       627.0 cpu-ns/value	       402.8 ns/value
+BenchmarkCheck/NDEF_消息/c0-12          	   39831	       596.6 B/value	         6.571 allocs/value	       693.7 cpu-ns/value	       455.6 ns/value
+BenchmarkCheck/NDEF_消息/c1-12          	   46192	       483.3 B/value	         6.816 allocs/value	       557.5 cpu-ns/value	       372.3 ns/value
+BenchmarkCheck/NDEF_消息/c1-12          	   44973	       483.3 B/value	         6.816 allocs/value	       557.4 cpu-ns/value	       372.6 ns/value
+BenchmarkCheck/NDEF_消息/c1-12          	   47744	       483.3 B/value	         6.816 allocs/value	       542.9 cpu-ns/value	       363.3 ns/value
+BenchmarkCheck/NDEF_消息/c1-12          	   45981	       483.3 B/value	         6.816 allocs/value	       546.1 cpu-ns/value	       365.9 ns/value
+BenchmarkCheck/NDEF_消息/c1-12          	   46617	       483.3 B/value	         6.816 allocs/value	       538.8 cpu-ns/value	       361.4 ns/value
+BenchmarkCheck/NDEF_记录类型/c0-12                 	   62342	       773.0 B/value	         8.400 allocs/value	       870.7 cpu-ns/value	       562.9 ns/value
+BenchmarkCheck/NDEF_记录类型/c0-12                 	   60517	       773.0 B/value	         8.400 allocs/value	       804.8 cpu-ns/value	       497.2 ns/value
+BenchmarkCheck/NDEF_记录类型/c0-12                 	   57613	       773.0 B/value	         8.400 allocs/value	       800.1 cpu-ns/value	       496.6 ns/value
+BenchmarkCheck/NDEF_记录类型/c0-12                 	   61561	       773.0 B/value	         8.400 allocs/value	       794.0 cpu-ns/value	       491.3 ns/value
+BenchmarkCheck/NDEF_记录类型/c0-12                 	   60061	       773.0 B/value	         8.400 allocs/value	       795.3 cpu-ns/value	       491.0 ns/value
+BenchmarkCheck/NDEF_记录类型/c1-12                 	  117304	       433.6 B/value	         6.451 allocs/value	       427.8 cpu-ns/value	       259.3 ns/value
+BenchmarkCheck/NDEF_记录类型/c1-12                 	  116431	       433.6 B/value	         6.451 allocs/value	       438.1 cpu-ns/value	       266.4 ns/value
+BenchmarkCheck/NDEF_记录类型/c1-12                 	   97712	       433.6 B/value	         6.451 allocs/value	       548.5 cpu-ns/value	       352.8 ns/value
+BenchmarkCheck/NDEF_记录类型/c1-12                 	  109436	       433.6 B/value	         6.451 allocs/value	       444.4 cpu-ns/value	       274.5 ns/value
+BenchmarkCheck/NDEF_记录类型/c1-12                 	  116510	       433.6 B/value	         6.451 allocs/value	       414.7 cpu-ns/value	       251.4 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	24.491s
+footprint baseline heap_bytes 556328
+footprint own heap_bytes 934272
+footprint go-pn532 heap_bytes 556648
+# other programs used 1.66 cores during the round (limit 12.00)

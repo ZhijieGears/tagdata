@@ -65,8 +65,8 @@ functions:
       note: NDEF 消息与记录的二进制编解码：MB、ME、CF（分块，接成一个记录）、SR、IL 标志，TNF，类型（按 TNF 查写法）、ID 与负载；查长度、标志的位置与分块的规则。比较时各候选读同一批十六进制的消息，比合不合法与读出的每个记录的 TNF、类型、ID 与负载
       refs: [{title: NFC Forum NDEF Technical Specification 1.0, url: https://nfc-forum.org/build/specifications}, {title: ndeflib 0.3.3（核对用例的参照）, url: https://github.com/nfcpy/ndeflib/tree/v0.3.3}, {title: android.nfc.NdefRecord（Android 14，核对规则的参照）, url: https://github.com/aosp-mirror/platform_frameworks_base/blob/android14-release/core/java/android/nfc/NdefRecord.java}]
       candidates:
-        - {own: true, lang: go}
-        - {name: ZaparooProject/go-pn532, project: https://github.com/ZaparooProject/go-pn532, version: v0.29.0, lang: go, license: Apache-2.0, note: 用它的 pkg/ndef 包；不接分块的记录，不查 MB、ME 与 TNF 对类型的要求}
+        - {own: true, lang: go, cases: 70/70, ns: [405, 417], cpu: [628, 634], alloc: [597, 597], mem: [383728, 377944]}
+        - {name: ZaparooProject/go-pn532, project: https://github.com/ZaparooProject/go-pn532, version: v0.29.0, lang: go, license: Apache-2.0, cases: 39/70, ns: [368, 366], cpu: [549, 546], alloc: [483, 483], mem: [0, 320], note: 用它的 pkg/ndef 包；不接分块的记录，不查 MB、ME 与 TNF 对类型的要求}
         - {name: hsanjuan/go-ndef, project: https://github.com/hsanjuan/go-ndef, version: v0.0.1, lang: go, license: LGPL-3.0, why: LGPL-3.0，不能用在 Apache-2.0 的 Gear 里}
         - {name: seedhammer.com/nfc/ndef, project: https://seedhammer.com, version: v1.4.1, lang: go, license: Unlicense, why: 只是流式读出负载，不给类型与 ID，只认 UTF-8 的 Text 与 5 种 URI 缩写，其余记录跳过}
         - {name: gitlab.com/tirava/nfcc/pkg/ndefs, project: https://gitlab.com/tirava/nfcc, version: v0.0.0-20200218095633-53f4097424ec, lang: go, license: Apache-2.0, why: 只有描述记录的数据结构，没有编解码}
@@ -77,5 +77,5 @@ functions:
       note: NFC Forum 记录类型定义（RTD）里的 Text（UTF-8 与 UTF-16，语言代码）、URI（缩写前缀表）与 Smart Poster（URI、各语言的标题、动作、大小、类型、图标）的负载读写。比较时各候选读同一批带这三种记录的消息，比合不合法与读出的内容
       refs: [{title: NFC Forum RTD Technical Specifications（Text RTD 1.0、URI RTD 1.0、Smart Poster RTD 1.0）, url: https://nfc-forum.org/build/specifications}, {title: ndeflib 0.3.3（核对用例的参照）, url: https://github.com/nfcpy/ndeflib/tree/v0.3.3}]
       candidates:
-        - {own: true, lang: go}
-        - {name: ZaparooProject/go-pn532, project: https://github.com/ZaparooProject/go-pn532, version: v0.29.0, lang: go, license: Apache-2.0, note: 用它的 pkg/ndef 包的 ParseTextRecord 与 ParseURIRecord；没有 Smart Poster，UTF-16 的文本不转换}
+        - {own: true, lang: go, cases: 40/40, ns: [478, 497], cpu: [766, 800], alloc: [773, 773], mem: [383728, 377944]}
+        - {name: ZaparooProject/go-pn532, project: https://github.com/ZaparooProject/go-pn532, version: v0.29.0, lang: go, license: Apache-2.0, cases: 17/40, ns: [255, 266], cpu: [420, 438], alloc: [434, 434], mem: [0, 320], note: 用它的 pkg/ndef 包的 ParseTextRecord 与 ParseURIRecord；没有 Smart Poster，UTF-16 的文本不转换}
