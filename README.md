@@ -46,6 +46,13 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 
 - AI 元素串比自己的代码、Syntax Engine（经 cgo 调它的 C 库，源码原样放在 `bench/gs1engine/`）与三个 Go 库，比合不合法与读出的 AI 和值；数字链接 URI 只有 Syntax Engine 能比；标识代码比自己的代码、Syntax Engine 与两个只算校验位的 Go 库。
 - Syntax Engine 的常驻内存只量到 Go 的堆，C 库自己分配的不在内。
+- AI 元素串：自己写（照 Syntax Engine 1.4.1 的 C 代码移植），约 0.47 µs、295 B。Syntax Engine 约 0.51 µs，但 113 个用例里有 3 个不同（不把 `]E0`、`]E4` 的主数据读成 AI 01，`]J0` 等不带 GS1 数据的符号标识符照普通数据收下），还要 cgo；三个 Go 库都错得多：`galenzo17/gs1-go` 错 17 个，`SolaTyolo/go-gs1` 错 49 个，`adippel/gs1engine-go` 错 73 个。
+- 数字链接 URI：自己写，约 0.55 µs；Syntax Engine 约 0.60 µs，把大小写混写的 scheme（`HtTp://`）也当作 URI。没有 Go 库读写数字链接 URI。
+- 标识代码：自己写，与 AI 元素串共用每个 AI 的检查，约 0.24 µs；Syntax Engine 也全对，约 0.57 µs，慢约 2.3 倍；两个 Go 库更快（0.04–0.12 µs），但只算部分代码的校验位，34 个用例各错 14 个。
+- AI 元素串与数字链接量了两次（原始输出在 [`bench/results/2026-12-05-4b57a72/`](bench/results/2026-12-05-4b57a72/) 与 [`bench/results/2026-12-05-260a56b/`](bench/results/2026-12-05-260a56b/)；第二次另一个会话的程序约占 1.1–1.3 个核）：
+  - 提交 4b57a72：AI 元素串约 0.96 µs、524 B，数字链接约 0.72 µs，都比 Syntax Engine 慢（0.50、0.59 µs）。剖析显示多出的部分不是检查本身必需的：每个值每个分量都按名字找检查函数、字符集检查经闭包逐字符查表，数字链接每次都把路径与查询参数切成新的切片、每次都重排各主键的限定符序列。
+  - 提交 260a56b 把每个分量的检查在读词典时解析一次，字符集改为按字节查表，数字链接的切分与转义不再复制没有转义的部分：AI 元素串 0.47 µs、295 B，数字链接 0.55 µs，都与 Syntax Engine 相当或更快。行为不变：用例与 Syntax Engine 单元测试里的 566 个输入的结果都与改之前相同。
+  - 代价是常驻内存从约 309 KB 增到约 369 KB（编好的每个分量的检查），仍在 1 MiB 的目标以内。
 
 ## 版本
 
