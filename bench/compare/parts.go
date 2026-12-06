@@ -65,8 +65,8 @@ var Parts = []Part{
 	{Name: "GS1 标识代码", Check: same(answer.WantKey), Candidates: []Candidate{
 		{Name: Own, Footprint: "own-key", Prepare: own.Prepare, Run: own.Key},
 		{Name: "GS1 Barcode Syntax Engine@cgo", Footprint: "gs1engine-key", Prepare: gs1engine.PrepareKey, Run: gs1engine.Key},
-		{Name: "galenzo17/gs1-go", Prepare: galenzo.PrepareKey, Run: galenzo.Key},
-		{Name: "SolaTyolo/go-gs1", Prepare: solatyolo.PrepareKey, Run: solatyolo.Key},
+		{Name: "galenzo17/gs1-go", Footprint: "galenzo-key", Prepare: galenzo.PrepareKey, Run: galenzo.Key},
+		{Name: "SolaTyolo/go-gs1", Footprint: "solatyolo-key", Prepare: solatyolo.PrepareKey, Run: solatyolo.Key},
 	}},
 	{Name: "UDI", Check: same(answer.WantUDI), Candidates: []Candidate{
 		{Name: Own, Prepare: own.Prepare, Run: own.UDI},
