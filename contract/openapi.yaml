@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: tagdata
-  version: 0.2.0
+  version: 0.3.1
   description: |
     Reads and writes the data carried by identification tags: GS1 AI data, GS1 keys, medical device UDIs, RFID EPCs and
     NFC NDEF messages. Every operation takes a
