@@ -1,0 +1,31 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit ca4d30e; 2026-12-06T16:53:19Z
+# parts: GS1 标识代码; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/GS1_标识代码/c0-12              	  240433	        65.65 B/value	         2.618 allocs/value	       156.1 cpu-ns/value	       125.3 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  307334	        65.65 B/value	         2.618 allocs/value	       157.7 cpu-ns/value	       126.0 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  294588	        65.65 B/value	         2.618 allocs/value	       156.8 cpu-ns/value	       124.8 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  271058	        65.65 B/value	         2.618 allocs/value	       156.6 cpu-ns/value	       125.6 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  257833	        65.65 B/value	         2.618 allocs/value	       157.4 cpu-ns/value	       124.8 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   71157	        56.94 B/value	         2.088 allocs/value	       529.8 cpu-ns/value	       500.9 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   70629	        56.94 B/value	         2.088 allocs/value	       540.5 cpu-ns/value	       508.6 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   71229	        56.94 B/value	         2.088 allocs/value	       526.4 cpu-ns/value	       496.4 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   68799	        56.94 B/value	         2.088 allocs/value	       522.7 cpu-ns/value	       493.3 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   71552	        56.94 B/value	         2.088 allocs/value	       520.5 cpu-ns/value	       489.9 ns/value
+BenchmarkParts/GS1_标识代码/c2-12              	  421444	        39.09 B/value	         1.294 allocs/value	       102.7 cpu-ns/value	        84.57 ns/value
+BenchmarkParts/GS1_标识代码/c2-12              	  434820	        39.09 B/value	         1.294 allocs/value	       103.4 cpu-ns/value	        85.05 ns/value
+BenchmarkParts/GS1_标识代码/c2-12              	  402912	        39.09 B/value	         1.294 allocs/value	       102.7 cpu-ns/value	        84.63 ns/value
+BenchmarkParts/GS1_标识代码/c2-12              	  407544	        39.09 B/value	         1.294 allocs/value	       103.4 cpu-ns/value	        84.79 ns/value
+BenchmarkParts/GS1_标识代码/c2-12              	  389698	        39.09 B/value	         1.294 allocs/value	       103.8 cpu-ns/value	        84.82 ns/value
+BenchmarkParts/GS1_标识代码/c3-12              	 2040042	         9.412 B/value	         0.5882 allocs/value	        21.76 cpu-ns/value	        17.49 ns/value
+BenchmarkParts/GS1_标识代码/c3-12              	 1976986	         9.412 B/value	         0.5882 allocs/value	        21.90 cpu-ns/value	        17.58 ns/value
+BenchmarkParts/GS1_标识代码/c3-12              	 2012212	         9.412 B/value	         0.5882 allocs/value	        22.08 cpu-ns/value	        17.80 ns/value
+BenchmarkParts/GS1_标识代码/c3-12              	 2008999	         9.412 B/value	         0.5882 allocs/value	        21.83 cpu-ns/value	        17.61 ns/value
+BenchmarkParts/GS1_标识代码/c3-12              	 1980385	         9.412 B/value	         0.5882 allocs/value	        22.58 cpu-ns/value	        18.20 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	23.829s
+# other programs used 0.73 cores during the round
