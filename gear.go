@@ -32,14 +32,6 @@ type gs1Dictionary struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
-	g, _, err := New(dataDir, c)
-	if err != nil {
-		return nil, err
-	}
-	return Handler(g)
-}
-
 // New builds the Gear and its load units (launchpad docs/platform/performance.md section 2): the gs1syntax package
 // with the dictionary built from it, and the tables of the operations.
 func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
@@ -69,6 +61,14 @@ func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
 		return nil, nil, err
 	}
 	return g, units, nil
+}
+
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
+	if err != nil {
+		return nil, err
+	}
+	return Handler(g)
 }
 
 func (g *Gear) dictionary() (*ops.GS1Dictionary, error) {

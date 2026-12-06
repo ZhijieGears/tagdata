@@ -1,0 +1,180 @@
+[
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(01)09526567890126(21)4711",
+  "epcpy": "urn:epc:id:sgtin:952656789012.0.4711"
+ },
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(414)9526567890126",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(414)9526567890126(254)4711",
+  "epcpy": "urn:epc:id:sgln:952656789012..4711"
+ },
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(00)095265678901234568",
+  "epcpy": "urn:epc:id:sscc:952656789012.03456"
+ },
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(8004)952656789012345678901234567890",
+  "epcpy": "urn:epc:id:giai:952656789012.345678901234567890"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)00614141123452(21)1",
+  "epcpy": "urn:epc:id:sgtin:0614141.012345.1"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141890127(21)1",
+  "epcpy": "urn:epc:id:sgtin:9521141.089012.1"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)00000095010939(21)1",
+  "epcpy": "urn:epc:id:sgtin:0000095.001093.1"
+ },
+ {
+  "params": {
+   "company_prefix_length": 9
+  },
+  "value": "(01)09788175257665(21)1",
+  "epcpy": "urn:epc:id:sgtin:978817525.0766.1"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141123454(21)32a/b",
+  "epcpy": "urn:epc:id:sgtin:9521141.012345.32a%2Fb"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(00)195211412345678900",
+  "epcpy": "urn:epc:id:sscc:9521141.1234567890"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(253)9521141123454006847",
+  "epcpy": "urn:epc:id:gdti:9521141.12345.006847"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(401)9521141xyz47/11",
+  "epcpy": "urn:epc:id:ginc:9521141.xyz47%2F11"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(402)95211411234567892",
+  "epcpy": "urn:epc:id:gsin:9521141.123456789"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141894569(235)51qIgY)<&Jp3*j7'SDB",
+  "epcpy": "urn:epc:id:upui:9521141.089456.51qIgY)%3C%26Jp3*j7'SDB"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(417)9521141890127",
+  "epcpy": "urn:epc:id:pgln:9521141.89012"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)79521141123453(10)32a/b",
+  "epcpy": "urn:epc:class:lgtin:9521141.712345.32a%2Fb"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(8006)095211411234540404(21)32a/b",
+  "epcpy": "urn:epc:id:itip:9521141.012345.04.04.32a%2Fb"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141123454(10)L1(21)7",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(8003)09521141123454",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141123454",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)02000001123454(21)1",
+  "epcpy": "urn:epc:id:sgtin:2000001.012345.1"
+ },
+ {
+  "params": {
+   "company_prefix_length": 12
+  },
+  "value": "(8004)952656789012",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {
+   "company_prefix_length": 7
+  },
+  "value": "(01)09521141123455(21)1",
+  "epcpy": "urn:epc:id:sgtin:9521141.012345.1"
+ },
+ {
+  "params": {},
+  "value": "(01)09521141123454(21)1",
+  "epcpy": "invalid"
+ },
+ {
+  "params": {},
+  "value": "(01)00000095010939(21)1",
+  "epcpy": "invalid"
+ }
+]

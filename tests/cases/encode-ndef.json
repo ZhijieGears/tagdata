@@ -1,6 +1,9 @@
 {
  "operation": "encodeNdef",
  "note": "Messages as ndeflib 0.3.3 writes them (URI abbreviations, Smart Poster record order, short and long records), UTF-16 text written big-endian without a byte order mark (Text RTD 1.0; ndeflib writes a byte order mark and the machine's order); invalid records each break one rule.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": {
@@ -10,6 +13,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D1010855016E66632E636F6D",
@@ -31,6 +35,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D10119551E736774696E3A303631343134312E3131323334352E343030",
@@ -52,6 +57,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D1010D550067656F3A34372E332C382E35",
@@ -77,6 +83,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D101105402656E48656C6C6F2C20776F726C6421",
@@ -106,6 +113,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": true,
    "problems": [],
    "message": "D1010D548264650047007200FC00DF0065",
@@ -136,6 +144,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D90107025474310564652D434878",
@@ -184,6 +193,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D10264537091010E55026E66632D666F72756D2E6F726711010C5402656E4E464320466F72756D11010C540264654E46432D466F72756D1103016163740112090A696D6167652F706E6789504E470D0A1A0A787811010473000004D251010974746578742F68746D6C",
@@ -230,6 +240,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D1020B5370D1010755052B3431313233",
@@ -256,6 +267,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "DA0A0202746578742F706C61696E61316869",
@@ -278,6 +290,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D40F026578616D706C652E636F6D3A666F6F0102",
@@ -300,6 +313,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D3150168747470733A2F2F6578616D706C652E636F6D2F7401",
@@ -320,6 +334,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D00000",
@@ -341,6 +356,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D50001AB",
@@ -363,6 +379,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "D10201486301",
@@ -385,6 +402,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "C2180000012C6170706C69636174696F6E2F6F637465742D73747265616D000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
@@ -415,6 +433,7 @@
      }
     ]
    },
+   "source": "reference",
    "valid": true,
    "problems": [],
    "message": "9101045402656E6111010C55046578616D706C652E636F6D500000",
@@ -451,6 +470,7 @@
      {}
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "format"
@@ -478,6 +498,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "format"
@@ -495,6 +516,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "length"
@@ -512,6 +534,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "charset"
@@ -529,6 +552,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "record_type"
@@ -546,6 +570,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "tnf"
@@ -562,6 +587,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "tnf"
@@ -586,6 +612,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "tnf"
@@ -622,6 +649,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "record_type"
@@ -641,6 +669,7 @@
      }
     ]
    },
+   "source": "https://nfc-forum.org/build/specifications",
    "valid": false,
    "problems": [
     "charset"

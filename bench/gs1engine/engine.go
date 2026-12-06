@@ -20,8 +20,9 @@ type Engine struct{ ctx *C.gs1_encoder }
 
 func New() *Engine { return &Engine{ctx: C.gs1_encoder_init_ex(nil, nil)} }
 
-// The GS1 Barcode Syntax Engine 1.4.1 reads raw AI data with "^" for FNC1 (gs1encoders.h gs1_encoder_setDataStr).
-func (e *Engine) Read(v string) (bracketed, dl string, ok bool) {
+// The GS1 Barcode Syntax Engine 1.4.1 reads raw AI data with "^" for FNC1 (gs1encoders.h gs1_encoder_setDataStr);
+// the Digital Link URI starts with stem, or with https://id.gs1.org when stem is empty (gs1_encoder_getDLuri).
+func (e *Engine) Read(v, stem string) (bracketed, dl string, ok bool) {
 	cs := (*C.char)(nil)
 	var set func() C.bool
 	switch {
@@ -45,7 +46,12 @@ func (e *Engine) Read(v string) (bracketed, dl string, ok bool) {
 	if p := C.gs1_encoder_getAIdataStr(e.ctx); p != nil {
 		bracketed = C.GoString(p)
 	}
-	if p := C.gs1_encoder_getDLuri(e.ctx, nil); p != nil {
+	var cstem *C.char
+	if stem != "" {
+		cstem = C.CString(stem)
+		defer C.free(unsafe.Pointer(cstem))
+	}
+	if p := C.gs1_encoder_getDLuri(e.ctx, cstem); p != nil {
 		dl = C.GoString(p)
 	}
 	return bracketed, dl, true

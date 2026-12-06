@@ -7,8 +7,8 @@ replace github.com/ZhijieGears/tagdata => ../
 require (
 	github.com/SolaTyolo/go-gs1 v0.0.0-20260624061613-461d776e8c02
 	github.com/ZaparooProject/go-pn532 v0.29.0
-	github.com/ZhijieGears/devkit/go v0.10.3
-	github.com/ZhijieGears/gearkit/go v0.4.2
+	github.com/ZhijieGears/devkit/go v0.13.0
+	github.com/ZhijieGears/gearkit/go v0.4.5
 	github.com/ZhijieGears/tagdata v0.0.0
 	github.com/adippel/gs1engine-go v0.0.0-20250728075934-6f3a29a836d6
 	github.com/galenzo17/gs1-go v0.1.1-0.20261113204946-298cecd512e1

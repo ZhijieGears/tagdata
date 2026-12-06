@@ -1,9 +1,13 @@
 {
  "operation": "parseUdi",
  "note": "HIBCC: the examples of ANSI/HIBC 2.6-2016 (R2026) sections 2.2-4.3 and the formats of its table F1 with the primary +A123BJC5D6E71 and Mod 43 check characters computed by appendix B. ICCBBA: the examples of ST-011 v1.9.0 sections 4.3 and 7. IFA: the examples of the IFA Coding System for medical devices v2.5 (4.2.5, 4.3.2, figures 2 to 4) and of the PPN-Code Specification v3.06 (5.2). GS1: values built on the GTIN 09520123456788 in each form parseGs1 reads. Two-digit HIBCC and IFA years are 20YY. AccessGUDID's parse_udi API (v3, read 2026-12-05) gives the same DI, lot, serial and dates on the GS1 and ICCBBA cases it reads (it does not read the =+ header); on HIBCC it keeps the check character in the lot, the serial or a primary-only DI, gives MMYY as the first of the month, and does not read MMDDYY, YYMMDDHH or a Julian date followed by a lot. Dates are read on 2026-12-04.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "+A123BJC5D6E71G",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -11,6 +15,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$52001510X3C",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -20,6 +25,7 @@
   },
   {
    "value": "+A99912345/$$52001510X33",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -29,6 +35,7 @@
   },
   {
    "value": "+A99912345/$$52001510X3/16D20111212/S77DEFG457",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -40,6 +47,7 @@
   },
   {
    "value": "+A99912345/$10X3/16D20111231/14D202001313",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -50,6 +58,7 @@
   },
   {
    "value": "+A99912349/$10X3/16D20111231/14D20200131/Q500Z",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -60,6 +69,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$09053C001Z",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -69,6 +79,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$20928053C0014",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -78,6 +89,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$30509283C0015",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -87,6 +99,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$4050928223C001A",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -96,6 +109,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$5052713C001+",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -105,6 +119,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$605271223C0013",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -114,6 +129,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$73C001S",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -122,6 +138,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$+00018",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -130,6 +147,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$+09050001I",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -139,6 +157,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$+70001B",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -147,6 +166,7 @@
   },
   {
    "value": "+A123BJC5D6E71/05271S",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -155,6 +175,7 @@
   },
   {
    "value": "+A123BJC5D6E71/052713C0011",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -164,6 +185,7 @@
   },
   {
    "value": "+A123BJC5D6E71H",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "checksum"
@@ -172,6 +194,7 @@
   },
   {
    "value": "+a123BJC5D6E71G",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "charset"
@@ -180,6 +203,7 @@
   },
   {
    "value": "+$$52001510X3GD",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "missing_di"
@@ -188,6 +212,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$3051328R",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "date"
@@ -196,6 +221,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$73C001/X12I",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "format"
@@ -204,6 +230,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$+70001/S0002 ",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "duplicate_identifier"
@@ -212,6 +239,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$7AAAAAAAAAAAAAAAAAAAU",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "length"
@@ -220,6 +248,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$73C%01R",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "charset"
@@ -228,6 +257,7 @@
   },
   {
    "value": "+A123BJC5D6E71/$$405092825/",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "time"
@@ -236,6 +266,7 @@
   },
   {
    "value": "+A12B",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": false,
    "problems": [
     "length"
@@ -244,6 +275,7 @@
   },
   {
    "value": "]C0+A123BJC5D6E71G",
+   "source": "https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf",
    "valid": true,
    "problems": [],
    "agency": "hibcc",
@@ -251,6 +283,7 @@
   },
   {
    "value": "=+06000=/A9999XYZ100T0476=,000025=A99972312345600=>025032=}023032&,1000000000000XYZ123",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": true,
    "problems": [],
    "agency": "iccbba",
@@ -263,6 +296,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": true,
    "problems": [],
    "agency": "iccbba",
@@ -273,6 +307,7 @@
   },
   {
    "value": "=+04000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": true,
    "problems": [],
    "agency": "iccbba",
@@ -283,6 +318,7 @@
   },
   {
    "value": "=+05000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "format"
@@ -291,6 +327,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=,000012=>025031",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "missing_pi"
@@ -299,6 +336,7 @@
   },
   {
    "value": "=A99992312345600=,000012=>025031",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "missing_di"
@@ -307,6 +345,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000000",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "range"
@@ -315,6 +354,7 @@
   },
   {
    "value": "=/A9997XYZ100T047=A99992312345600=,000012",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "length"
@@ -323,6 +363,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025366",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "date"
@@ -331,6 +372,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000012&,1abc",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "charset"
@@ -339,6 +381,7 @@
   },
   {
    "value": "=A99992312345600=/A9997XYZ100T0479=,000012",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "format"
@@ -347,6 +390,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000012=,000013",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": false,
    "problems": [
     "duplicate_identifier"
@@ -355,6 +399,7 @@
   },
   {
    "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>124001",
+   "source": "https://www.isbt128.org/_files/ugd/1a7593_4fb5fc74848245a0b44cbb325172261e.pdf",
    "valid": true,
    "problems": [],
    "agency": "iccbba",
@@ -365,6 +410,7 @@
   },
   {
    "value": "[)>\u001e06\u001d9N111234567842\u001d1TABC12345\u001dD241231\u001e\u0004",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": true,
    "problems": [],
    "agency": "ifa",
@@ -374,6 +420,7 @@
   },
   {
    "value": "(9N)111234567842(1T)A1234(16D)20200826",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": true,
    "problems": [],
    "agency": "ifa",
@@ -383,6 +430,7 @@
   },
   {
    "value": "(9N)110375286414(D)210600",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": true,
    "problems": [],
    "agency": "ifa",
@@ -391,6 +439,7 @@
   },
   {
    "value": "[)>\u001e06\u001d9N1312345MAX18076\u001dS12345ABCDEF98765\u001d1T1A234B5\u001e\u0004",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": true,
    "problems": [],
    "agency": "ifa",
@@ -400,6 +449,7 @@
   },
   {
    "value": "[)>\u001e06\u001d9N111234567843\u001d1TABC\u001e\u0004",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": false,
    "problems": [
     "checksum"
@@ -408,6 +458,7 @@
   },
   {
    "value": "(9N)111234567953",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": false,
    "problems": [
     "checksum"
@@ -416,6 +467,7 @@
   },
   {
    "value": "[)>\u001e06\u001d1TABC\u001dD241231\u001e\u0004",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": false,
    "problems": [
     "missing_di"
@@ -424,6 +476,7 @@
   },
   {
    "value": "(9N)111234567842(D)241300",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": false,
    "problems": [
     "date"
@@ -432,6 +485,7 @@
   },
   {
    "value": "(9N)111234567842(1T)A(1T)B",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": false,
    "problems": [
     "duplicate_identifier"
@@ -440,6 +494,7 @@
   },
   {
    "value": "[)>\u001e05\u001d0109520123456788\u001d10ABC\u001e\u0004",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "agency": "gs1",
@@ -448,6 +503,7 @@
   },
   {
    "value": "[)>\u001e07\u001d9N111234567842\u001e\u0004",
+   "source": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system",
    "valid": false,
    "problems": [
     "not_udi"
@@ -455,6 +511,7 @@
   },
   {
    "value": "(9N)111234567842(8P)09520123456788(S)123",
+   "source": "https://www.ifaffm.de/mandanten/1/documents/04_ifa_coding_system/IFA-Info_Spec_UDI_Code_EN.pdf",
    "valid": true,
    "problems": [],
    "agency": "ifa",
@@ -463,6 +520,7 @@
   },
   {
    "value": "(01)09520123456788(17)251231(10)ABC(21)S1",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "agency": "gs1",
@@ -473,6 +531,7 @@
   },
   {
    "value": "]d2010952012345678817251200",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "agency": "gs1",
@@ -481,6 +540,7 @@
   },
   {
    "value": "https://id.gs1.org/01/09520123456788/10/ABC?17=251231",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "agency": "gs1",
@@ -490,6 +550,7 @@
   },
   {
    "value": "(00)106141411234567897",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": false,
    "problems": [
     "missing_di"
@@ -498,6 +559,7 @@
   },
   {
    "value": "(01)09520123456789",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": false,
    "problems": [
     "checksum"
@@ -506,6 +568,7 @@
   },
   {
    "value": "",
+   "source": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system",
    "valid": false,
    "problems": [
     "empty"
@@ -513,6 +576,7 @@
   },
   {
    "value": "hello",
+   "source": "https://www.fda.gov/medical-devices/unique-device-identification-system-udi-system",
    "valid": false,
    "problems": [
     "not_udi"

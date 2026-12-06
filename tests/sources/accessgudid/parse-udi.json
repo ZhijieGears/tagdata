@@ -1,0 +1,371 @@
+[
+ {
+  "value": "+A123BJC5D6E71G",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71G"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$52001510X3C",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "10X3C",
+   "expirationDate": "2020-01-15"
+  }
+ },
+ {
+  "value": "+A99912345/$$52001510X33",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A99912345",
+   "lotNumber": "10X33",
+   "expirationDate": "2020-01-15"
+  }
+ },
+ {
+  "value": "+A99912345/$$52001510X3/16D20111212/S77DEFG457",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A99912345",
+   "lotNumber": "10X3",
+   "serialNumber": "77DEFG457",
+   "expirationDate": "2020-01-15",
+   "manufacturingDate": "2011-12-12"
+  }
+ },
+ {
+  "value": "+A99912345/$10X3/16D20111231/14D202001313",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A99912345",
+   "lotNumber": "10X3",
+   "expirationDate": "2020-01-31",
+   "manufacturingDate": "2011-12-31"
+  }
+ },
+ {
+  "value": "+A99912349/$10X3/16D20111231/14D20200131/Q500Z",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A99912349",
+   "lotNumber": "10X3",
+   "expirationDate": "2020-01-31",
+   "manufacturingDate": "2011-12-31"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$09053C001Z",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C001Z",
+   "expirationDate": "2005-09-01"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$20928053C0014",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C0014",
+   "expirationDate": "2005-09-28"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$30509283C0015",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C0015",
+   "expirationDate": "2005-09-28"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$4050928223C001A",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C001A",
+   "expirationDate": "2005-09-28"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$5052713C001+",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "lotNumber": "3C001",
+   "expirationDate": "2005-09-28"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$605271223C0013",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C0013",
+   "expirationDate": "2005-09-28"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$73C001S",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C001S"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$+00018",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "serialNumber": "00018"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$+09050001I",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "serialNumber": "0001I",
+   "expirationDate": "2005-09-01"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$+70001B",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "serialNumber": "0001B"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/05271S",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/052713C0011",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71H",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71H"
+  }
+ },
+ {
+  "value": "+a123BJC5D6E71G",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "a123BJC5D6E71G"
+  }
+ },
+ {
+  "value": "+$$52001510X3GD",
+  "accessgudid": {
+   "issuingAgency": "HIBCC"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$3051328R",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$73C001/X12I",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "3C001"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$+70001/S0002 ",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$7AAAAAAAAAAAAAAAAAAAU",
+  "accessgudid": {
+   "issuingAgency": "HIBCC",
+   "di": "A123BJC5D6E71",
+   "lotNumber": "AAAAAAAAAAAAAAAAAAAU"
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$73C%01R",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "+A123BJC5D6E71/$$405092825/",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "+A12B",
+  "accessgudid": {}
+ },
+ {
+  "value": "]C0+A123BJC5D6E71G",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=+06000=/A9999XYZ100T0476=,000025=A99972312345600=>025032=}023032&,1000000000000XYZ123",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "serialNumber": "000012",
+   "expirationDate": "2025-01-31",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "=+04000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=+05000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=,000012=>025031",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "serialNumber": "000012",
+   "expirationDate": "2025-01-31"
+  }
+ },
+ {
+  "value": "=A99992312345600=,000012=>025031",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000000",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "serialNumber": "000000",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T047=A99992312345600=,000012",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T047",
+   "serialNumber": "000012",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025366",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000012&,1abc",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "lotNumber": "abc",
+   "serialNumber": "000012",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "=A99992312345600=/A9997XYZ100T0479=,000012",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000012=,000013",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "serialNumber": "000012",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>124001",
+  "accessgudid": {
+   "issuingAgency": "ICCBBA",
+   "di": "A9997XYZ100T0479",
+   "serialNumber": "000012",
+   "expirationDate": "2124-01-01",
+   "donationId": "A99992312345600"
+  }
+ },
+ {
+  "value": "[)>\u001e05\u001d0109520123456788\u001d10ABC\u001e\u0004",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "(01)09520123456788(17)251231(10)ABC(21)S1",
+  "accessgudid": {
+   "issuingAgency": "GS1",
+   "di": "09520123456788",
+   "lotNumber": "ABC",
+   "serialNumber": "S1",
+   "expirationDate": "2025-12-31"
+  }
+ },
+ {
+  "value": "]d2010952012345678817251200",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "https://id.gs1.org/01/09520123456788/10/ABC?17=251231",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "(00)106141411234567897",
+  "accessgudid": {
+   "error": 400
+  }
+ },
+ {
+  "value": "(01)09520123456789",
+  "accessgudid": {
+   "issuingAgency": "GS1",
+   "di": "09520123456789"
+  }
+ }
+]

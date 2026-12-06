@@ -1,9 +1,13 @@
 {
  "operation": "parseGs1",
  "note": "Inputs mostly from the unit tests of the GS1 Barcode Syntax Engine 1.4.1 (ai.c, dl.c, scandata.c, gs1encoders.c). Every case agrees with that engine on validity, bracketed AI data and the Digital Link URI, except where this Gear differs by design: ]E0 and ]E4 primary data is read as AI (01), plain data that is not a Digital Link URI is not_gs1, and a scheme in mixed case (HtTp://) is not a Digital Link URI. Dates are read on 2026-12-04.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "(00)123456789012345670",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "checksum"
@@ -16,6 +20,7 @@
   },
   {
    "value": "(00)123456789012345675",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -32,6 +37,8 @@
   },
   {
    "value": "(01)12312312312326",
+   "note": "unit gs1syntax",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -48,6 +55,7 @@
   },
   {
    "value": "(01)12312312312326(01)12312312312326(10)ABC123(99)XYZ789",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -79,6 +87,7 @@
   },
   {
    "value": "(01)12312312312326(10)ABC123(10)ABC123(99)XYZ789",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -110,6 +119,7 @@
   },
   {
    "value": "(01)12312312312326(10)ABC123(99)XYZ789(99)XYZ789",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -141,6 +151,7 @@
   },
   {
    "value": "(01)12312312312326(21)abc123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -162,6 +173,7 @@
   },
   {
    "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -193,6 +205,7 @@
   },
   {
    "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI(95)INT",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -229,6 +242,7 @@
   },
   {
    "value": "(00)A23456789012345675",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -241,6 +255,7 @@
   },
   {
    "value": "(01) 12312312312333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/gs1encoders.c",
    "valid": false,
    "problems": [
     "length"
@@ -251,6 +266,7 @@
   },
   {
    "value": "(01)123456789012312(10)12345",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "length"
@@ -261,6 +277,7 @@
   },
   {
    "value": "(10)(11)98765",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "length"
@@ -271,6 +288,7 @@
   },
   {
    "value": "(01)12312312312326(99)000001(89)XXX(95)INT",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -281,6 +299,7 @@
   },
   {
    "value": "(01)12345678901231(3333)333333(3338)030333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -291,6 +310,7 @@
   },
   {
    "value": "(1)12345",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -301,6 +321,7 @@
   },
   {
    "value": "(01)12345678901231(02)12345678901231",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "exclusive_ai"
@@ -311,6 +332,7 @@
   },
   {
    "value": "(01)12345678901231(02)12345678901231(99)ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "exclusive_ai"
@@ -321,6 +343,7 @@
   },
   {
    "value": "(01)12345678901231(255)5412345000150",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "exclusive_ai"
@@ -331,6 +354,7 @@
   },
   {
    "value": "(01)12345678901231(250)ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -341,6 +365,7 @@
   },
   {
    "value": "(01)12345678901231(3925)12599",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -351,6 +376,7 @@
   },
   {
    "value": "(02)12345678901231",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -361,6 +387,7 @@
   },
   {
    "value": "(01)95012345678903(11)131313",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "date"
@@ -373,6 +400,7 @@
   },
   {
    "value": "(1",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -382,6 +410,7 @@
   },
   {
    "value": "(10)12345(11)",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -392,6 +421,7 @@
   },
   {
    "value": "(15",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -401,6 +431,7 @@
   },
   {
    "value": "(10) ",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -413,6 +444,7 @@
   },
   {
    "value": "(253)1234567890128(8030)ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "serial_required"
@@ -423,6 +455,7 @@
   },
   {
    "value": "(3910)9870",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -435,6 +468,7 @@
   },
   {
    "value": "(400)ABC(400)AB",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "conflicting_ai"
@@ -445,6 +479,7 @@
   },
   {
    "value": "(401)123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "company_prefix"
@@ -457,6 +492,7 @@
   },
   {
    "value": "(426)987",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -469,6 +505,7 @@
   },
   {
    "value": "(4300)ABC%0g",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "format"
@@ -481,6 +518,7 @@
   },
   {
    "value": "(4307)AA",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -493,6 +531,7 @@
   },
   {
    "value": "(4309)00000000003600000001",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -505,6 +544,7 @@
   },
   {
    "value": "(4309)18000000010000000000",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -517,6 +557,7 @@
   },
   {
    "value": "(4321)2",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -529,6 +570,7 @@
   },
   {
    "value": "(4324)2012252360",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "time"
@@ -541,6 +583,7 @@
   },
   {
    "value": "(4326)201200",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "date"
@@ -553,6 +596,7 @@
   },
   {
    "value": "(4330)000000X",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -565,6 +609,7 @@
   },
   {
    "value": "(7030)987ABC",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -577,6 +622,7 @@
   },
   {
    "value": "(7040)1AB=",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -589,6 +635,7 @@
   },
   {
    "value": "(7252)5",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -601,6 +648,7 @@
   },
   {
    "value": "(7258)0/3",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -613,6 +661,7 @@
   },
   {
    "value": "(7258)111",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "format"
@@ -625,6 +674,7 @@
   },
   {
    "value": "(8001)12340000012311",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -637,6 +687,7 @@
   },
   {
    "value": "(8001)12341234512321",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -649,6 +700,7 @@
   },
   {
    "value": "(8003)112345678901281234567890123456",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -661,6 +713,7 @@
   },
   {
    "value": "(8007)AB12345678901234",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "code"
@@ -673,6 +726,7 @@
   },
   {
    "value": "(8007)FR1234",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "length"
@@ -685,6 +739,7 @@
   },
   {
    "value": "(8007)FR12345678901234",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "checksum"
@@ -697,6 +752,7 @@
   },
   {
    "value": "(8007)FR12_45678901234",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -709,6 +765,7 @@
   },
   {
    "value": "(8008)201225230060",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "time"
@@ -721,6 +778,7 @@
   },
   {
    "value": "(8010)123456_",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -733,6 +791,7 @@
   },
   {
    "value": "(8011)023456789012",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -745,6 +804,7 @@
   },
   {
    "value": "(8013)123456ABXX",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "checksum"
@@ -757,6 +817,7 @@
   },
   {
    "value": "(8013)A",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "length"
@@ -769,6 +830,7 @@
   },
   {
    "value": "(8026)123456789012310099",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "range"
@@ -781,6 +843,7 @@
   },
   {
    "value": "(8030)123=",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "charset"
@@ -793,6 +856,7 @@
   },
   {
    "value": "(8110)012345",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -805,6 +869,7 @@
   },
   {
    "value": "(8110)0123456123456",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -817,6 +882,7 @@
   },
   {
    "value": "(8110)01234561234560",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -829,6 +895,7 @@
   },
   {
    "value": "(8112)0",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -841,6 +908,7 @@
   },
   {
    "value": "(8112)00123456",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -853,6 +921,7 @@
   },
   {
    "value": "(8112)00123456123456",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "coupon"
@@ -865,6 +934,7 @@
   },
   {
    "value": "HTTP://a/00/006141411234567890",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -881,6 +951,7 @@
   },
   {
    "value": "HTTPS://a/00/006141411234567890",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -897,6 +968,7 @@
   },
   {
    "value": "HTTPS://example.com/01/12312312312333?99=TEST",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -918,6 +990,7 @@
   },
   {
    "value": "http://a/00/006141411234567890",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -934,6 +1007,7 @@
   },
   {
    "value": "https://0300.0250.01.01/01/12312312312333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -950,6 +1024,7 @@
   },
   {
    "value": "https://0xC0.0xA8.0x01.0x01/01/12312312312333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -966,6 +1041,7 @@
   },
   {
    "value": "https://192.0.2.1/01/12312312312333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -982,6 +1058,7 @@
   },
   {
    "value": "https://3232235777/01/12312312312333",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": true,
    "problems": [],
    "form": "digital_link",
@@ -998,6 +1075,7 @@
   },
   {
    "value": "HtTp://a/b/00/006141411234567890",
+   "source": "https://ref.gs1.org/standards/digital-link/uri-syntax/",
    "valid": false,
    "problems": [
     "not_gs1"
@@ -1006,6 +1084,7 @@
   },
   {
    "value": "http://",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -1015,6 +1094,7 @@
   },
   {
    "value": "http:///",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -1024,6 +1104,7 @@
   },
   {
    "value": "http://a",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "syntax"
@@ -1033,6 +1114,7 @@
   },
   {
    "value": "http://a/",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "no_primary_key"
@@ -1042,6 +1124,7 @@
   },
   {
    "value": "http://a/b",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "no_primary_key"
@@ -1051,6 +1134,7 @@
   },
   {
    "value": "http://a/b/",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "no_primary_key"
@@ -1060,6 +1144,7 @@
   },
   {
    "value": "https://a/01/02345673",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "length"
@@ -1070,6 +1155,7 @@
   },
   {
    "value": "https://a/01/12312312312333/10/",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "length"
@@ -1080,6 +1166,7 @@
   },
   {
    "value": "https://a/01/12312312312333?99=",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "length"
@@ -1090,6 +1177,7 @@
   },
   {
    "value": "https://a/01/1231231231233%003",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "charset"
@@ -1100,6 +1188,7 @@
   },
   {
    "value": "https://a/01/12312312312333/22/ABC%2d123?99=ABC&98=XYZ+987",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "charset"
@@ -1112,6 +1201,7 @@
   },
   {
    "value": "https://a/01/12312312312333/99/ABC",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "key_qualifiers"
@@ -1121,6 +1211,7 @@
   },
   {
    "value": "https://a/01/12312312312333?89=TESTING&99=ABC%2d123&88=XYZ",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/gs1encoders.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1131,6 +1222,7 @@
   },
   {
    "value": "https://a/01/12312312312333?99=ABC&999=faux",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1141,6 +1233,7 @@
   },
   {
    "value": "https://example.com/01/09520123456788?99=XYZ&89=ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1151,6 +1244,7 @@
   },
   {
    "value": "https://example.com/01/09520123456788?10=ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "belongs_in_path"
@@ -1161,6 +1255,7 @@
   },
   {
    "value": "https://id.gs1.org/01/09520123456788/10/ABC123?99=XYZ789&01=09520123456788",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/dl.c",
    "valid": false,
    "problems": [
     "duplicate_ai"
@@ -1171,6 +1266,7 @@
   },
   {
    "value": "00006141411234567890",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1187,6 +1283,7 @@
   },
   {
    "value": "0000614141123456789099ABC",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1208,6 +1305,7 @@
   },
   {
    "value": "00952012345678912345",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1224,6 +1322,7 @@
   },
   {
    "value": "0095201234567891234502095201234567883725\u001d10ABC123",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1255,6 +1354,7 @@
   },
   {
    "value": "0100000002345673",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1271,6 +1371,7 @@
   },
   {
    "value": "0100416000336108",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1287,6 +1388,7 @@
   },
   {
    "value": "0102112345678900",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1303,6 +1405,7 @@
   },
   {
    "value": "0109520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "element_string",
@@ -1319,6 +1422,7 @@
   },
   {
    "value": "00SHORT",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -1329,6 +1433,7 @@
   },
   {
    "value": "011234567890123",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -1339,6 +1444,7 @@
   },
   {
    "value": "011234567890123\u001d",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -1349,6 +1455,7 @@
   },
   {
    "value": "010952012345678899XYZ\u001d89ABC123",
+   "source": "reference",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1358,6 +1465,7 @@
   },
   {
    "value": "01123456789012312",
+   "source": "reference",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1367,6 +1475,7 @@
   },
   {
    "value": "236ABC123",
+   "source": "reference",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1376,6 +1485,7 @@
   },
   {
    "value": "0112312312312334",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -1388,6 +1498,7 @@
   },
   {
    "value": "011234567890123A",
+   "source": "reference",
    "valid": false,
    "problems": [
     "charset"
@@ -1400,6 +1511,7 @@
   },
   {
    "value": "1012345",
+   "source": "reference",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -1410,6 +1522,7 @@
   },
   {
    "value": "1012345(",
+   "source": "reference",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -1420,6 +1533,7 @@
   },
   {
    "value": "1012345(11)991225",
+   "source": "reference",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -1430,6 +1544,7 @@
   },
   {
    "value": "99ABC\u001d99XYZ",
+   "source": "reference",
    "valid": false,
    "problems": [
     "conflicting_ai"
@@ -1440,6 +1555,7 @@
   },
   {
    "value": "99ABC~",
+   "source": "reference",
    "valid": false,
    "problems": [
     "charset"
@@ -1452,6 +1568,7 @@
   },
   {
    "value": "]C1011231231231233310ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1474,6 +1591,7 @@
   },
   {
    "value": "]C10112312312312333235XYZ",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1496,6 +1614,7 @@
   },
   {
    "value": "]C199ABC",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/gs1encoders.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1512,6 +1631,7 @@
   },
   {
    "value": "]E02112345678900",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1529,6 +1649,7 @@
   },
   {
    "value": "]E402345673",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1546,6 +1667,7 @@
   },
   {
    "value": "]J0https://example.com/01/12312312312333?99=TEST",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1568,6 +1690,7 @@
   },
   {
    "value": "]J1011231231231233310ABC123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1590,6 +1713,7 @@
   },
   {
    "value": "]Q1HTTPS://example.com/01/12312312312333?99=TEST",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": true,
    "problems": [],
    "form": "scan_data",
@@ -1612,6 +1736,7 @@
   },
   {
    "value": "]C101123123123133^10ABC",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "charset"
@@ -1625,6 +1750,7 @@
   },
   {
    "value": "]C12356789012345610ABC",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/ai.c",
    "valid": false,
    "problems": [
     "missing_ai"
@@ -1636,6 +1762,7 @@
   },
   {
    "value": "]E0123456789012",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "length"
@@ -1647,6 +1774,7 @@
   },
   {
    "value": "]E012345678901234",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "length"
@@ -1658,6 +1786,7 @@
   },
   {
    "value": "]E41234567",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "length"
@@ -1669,6 +1798,7 @@
   },
   {
    "value": "]E01234ABC890123",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "charset"
@@ -1680,6 +1810,7 @@
   },
   {
    "value": "]E02112345678901",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "checksum"
@@ -1691,6 +1822,7 @@
   },
   {
    "value": "]J0TESTING",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": false,
    "problems": [
     "not_gs1"
@@ -1701,6 +1833,7 @@
   },
   {
    "value": "]Q1https://a/NOPRIMARYAI",
+   "source": "https://github.com/gs1/gs1-syntax-engine/blob/1.4.1/src/c-lib/scandata.c",
    "valid": false,
    "problems": [
     "no_primary_key"
@@ -1711,6 +1844,7 @@
   },
   {
    "value": "(01)09520123456788(17)750101(11)760101",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1739,6 +1873,7 @@
   },
   {
    "value": "(01)09520123456788(17)251200",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1761,6 +1896,7 @@
   },
   {
    "value": "(7007)251201251231(01)09520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1783,6 +1919,7 @@
   },
   {
    "value": "(01)09520123456788(10)A\\(B",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1804,6 +1941,7 @@
   },
   {
    "value": "https://example.com/shop/01/9520123456788?17=251231&linkType=gs1:pip",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -1814,6 +1952,7 @@
   },
   {
    "value": "(00)106141411234567897(420)1234(7041)BX",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1839,6 +1978,7 @@
   },
   {
    "value": "(8030)ABC(00)106141411234567897",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1860,6 +2000,7 @@
   },
   {
    "value": "(7241)99(8018)106141411234567897",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1881,6 +2022,7 @@
   },
   {
    "value": "(7241)20(8018)106141411234567897",
+   "source": "reference",
    "valid": false,
    "problems": [
     "code"
@@ -1893,6 +2035,7 @@
   },
   {
    "value": "(422)156(01)09520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1914,6 +2057,7 @@
   },
   {
    "value": "(3910)9561000(8020)A(415)9520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",
@@ -1943,6 +2087,7 @@
     "digital_link_stem": "https://example.com/shop/"
    },
    "value": "(01)09520123456788(10)ABC",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "form": "bracketed",

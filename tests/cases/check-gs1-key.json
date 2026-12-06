@@ -1,12 +1,16 @@
 {
  "operation": "checkGs1Key",
  "note": "Each key is checked as the value of its AI; every case agrees with the GS1 Barcode Syntax Engine 1.4.1 given that AI in brackets (a GTIN of 8, 12 or 13 digits padded to 14). GMN example from the GS1 General Specifications (AI 8013).",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "params": {
     "key": "gtin"
    },
    "value": "09520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "01",
@@ -17,6 +21,7 @@
     "key": "gtin"
    },
    "value": "9520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "01",
@@ -27,6 +32,7 @@
     "key": "gtin"
    },
    "value": "96385074",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "01",
@@ -37,6 +43,7 @@
     "key": "gtin"
    },
    "value": "036000291452",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "01",
@@ -47,6 +54,7 @@
     "key": "gtin"
    },
    "value": " 4006381333931 ",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "01",
@@ -57,6 +65,7 @@
     "key": "gtin"
    },
    "value": "9520123456789",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -70,6 +79,7 @@
     "key": "gtin"
    },
    "value": "952012345678",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -83,6 +93,7 @@
     "key": "gtin"
    },
    "value": "95201234567A8",
+   "source": "reference",
    "valid": false,
    "problems": [
     "charset"
@@ -96,6 +107,7 @@
     "key": "gtin"
    },
    "value": "",
+   "source": "reference",
    "valid": false,
    "problems": [
     "empty"
@@ -107,6 +119,7 @@
     "key": "gtin"
    },
    "value": "123456789012345",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -118,6 +131,7 @@
     "key": "sscc"
    },
    "value": "106141411234567897",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "00",
@@ -128,6 +142,7 @@
     "key": "sscc"
    },
    "value": "106141411234567890",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -141,6 +156,7 @@
     "key": "sscc"
    },
    "value": "10614141123456789",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -152,6 +168,7 @@
     "key": "gln"
    },
    "value": "9520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "414",
@@ -162,6 +179,7 @@
     "key": "gln"
    },
    "value": "9520123456780",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -175,6 +193,7 @@
     "key": "gln"
    },
    "value": "952012345678",
+   "source": "reference",
    "valid": false,
    "problems": [
     "length"
@@ -186,6 +205,7 @@
     "key": "grai"
    },
    "value": "09520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "8003",
@@ -196,6 +216,7 @@
     "key": "grai"
    },
    "value": "09520123456788ABC123",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "8003",
@@ -206,6 +227,7 @@
     "key": "grai"
    },
    "value": "19520123456788ABC",
+   "source": "reference",
    "valid": false,
    "problems": [
     "range"
@@ -219,6 +241,7 @@
     "key": "giai"
    },
    "value": "9520123ABC-001",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "8004",
@@ -229,6 +252,7 @@
     "key": "giai"
    },
    "value": "95X01",
+   "source": "reference",
    "valid": false,
    "problems": [
     "company_prefix"
@@ -242,6 +266,7 @@
     "key": "gsrn"
    },
    "value": "952012345678901233",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "8018",
@@ -252,6 +277,7 @@
     "key": "gsrn"
    },
    "value": "952012345678901234",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -265,6 +291,7 @@
     "key": "gdti"
    },
    "value": "9520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "253",
@@ -275,6 +302,7 @@
     "key": "gdti"
    },
    "value": "9520123456788ABC",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "253",
@@ -285,6 +313,7 @@
     "key": "ginc"
    },
    "value": "9520123ORDER-7",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "401",
@@ -295,6 +324,7 @@
     "key": "gsin"
    },
    "value": "95201234567890122",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "402",
@@ -305,6 +335,7 @@
     "key": "gsin"
    },
    "value": "95201234567890124",
+   "source": "reference",
    "valid": false,
    "problems": [
     "checksum"
@@ -318,6 +349,7 @@
     "key": "gcn"
    },
    "value": "9520123456788",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "255",
@@ -328,6 +360,7 @@
     "key": "gcn"
    },
    "value": "9520123456788123456789012",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "255",
@@ -338,6 +371,7 @@
     "key": "cpid"
    },
    "value": "9520123-PART#1",
+   "source": "reference",
    "valid": true,
    "problems": [],
    "ai": "8010",
@@ -348,6 +382,7 @@
     "key": "cpid"
    },
    "value": "9520123-part",
+   "source": "reference",
    "valid": false,
    "problems": [
     "charset"
@@ -361,6 +396,7 @@
     "key": "gmn"
    },
    "value": "1987654Ad4X4bL5ttr2310c2K",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": true,
    "problems": [],
    "ai": "8013",
@@ -371,6 +407,7 @@
     "key": "gmn"
    },
    "value": "1987654Ad4X4bL5ttr2310cXK",
+   "source": "https://www.gs1.org/standards/barcodes-epcrfid-id-keys/gs1-general-specifications",
    "valid": false,
    "problems": [
     "checksum"

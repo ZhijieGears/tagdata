@@ -1,9 +1,14 @@
 {
  "operation": "parseEpc",
  "note": "TDS 2.3 (EPC Tag Data Standard release 2.3, Oct 2025): every example of annex E.3 for the coding schemes before TDS 2.0, read from its binary encoding and its EPC Tag URI (E.3 writes the variable-length adi-var binary to whole hex digits; the result adds zero bits to whole 16-bit words as 15.1.1 fills the EPC memory bank); the pure identity URIs and GS1 element strings of the examples of sections 6.3, 6.4 and 7.2 to 7.18; the EPC Raw URIs of 12.1 and 12.2.2; the decimal raw form of 12.4 written for the SGTIN-96 example. Invalid values each break one rule of sections 5, 6.3, 7.3, 12.2.2, 12.3.1, 12.4, 14.3, 14.4 or table 14-1. Element strings and Digital Link URIs are parseGs1's. Coding schemes introduced in TDS 2.x: every example of annex E.3 read from its binary encoding (two of them, as E.3 prints them, carry the wrong header: SSCC++ with F9 and ITIP++ with F3, the headers of SSCC+ and ITIP+, read here as those schemes and also with EF and ED; the SGTIN++ and DSGTIN++ examples hold the hostname id.example.com, not the example.com E.3 writes; TagDataTranslation's docs/TDS-2.3-Errata.md lists the same), from an EPC Raw URI and with company_prefix_length; the SGTIN+ of figure 15-1 with the +AIDC data of figures 15-1 and 15-4, with its toggle bit 1 and 0 (0: the bits after the EPC are not read); the binaries encodeEpc writes from AI data using every encoding method of Table F (14.5.2 to 14.5.15); the SGTIN++ of example.com. Invalid values each break one rule of 14.5.3 to 14.5.16, 15.3 (toggle bit, Table K, Table F) or 7.3.",
+ "echo": [
+  "value"
+ ],
  "cases": [
   {
    "value": "3066C4409047E140075BCD15",
+   "note": "unit epc",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -20,6 +25,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-96:3.95060001343.05.123456789",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -36,6 +42,7 @@
   },
   {
    "value": "3666C4409047E159B2C2BF100000000000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -52,6 +59,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-198:3.95060001343.05.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -68,6 +76,7 @@
   },
   {
    "value": "311BA1B300CE0A6A83000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -84,6 +93,7 @@
   },
   {
    "value": "urn:epc:tag:sscc-96:0.952012.03456789123",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -100,6 +110,7 @@
   },
   {
    "value": "3276451FD46072000000162E",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -116,6 +127,7 @@
   },
   {
    "value": "urn:epc:tag:sgln-96:3.9521141.12345.5678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -132,6 +144,7 @@
   },
   {
    "value": "3976451FD46072CD9615F8800000000000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -148,6 +161,7 @@
   },
   {
    "value": "urn:epc:tag:sgln-195:3.9521141.12345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -164,6 +178,7 @@
   },
   {
    "value": "3376451FD40C0E400000162E",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -180,6 +195,7 @@
   },
   {
    "value": "urn:epc:tag:grai-96:3.9521141.12345.5678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -196,6 +212,7 @@
   },
   {
    "value": "3776451FD40C0E59B2C2BF1000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -212,6 +229,7 @@
   },
   {
    "value": "urn:epc:tag:grai-170:3.9521141.12345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -228,6 +246,7 @@
   },
   {
    "value": "3476451FD40000000000162E",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -244,6 +263,7 @@
   },
   {
    "value": "urn:epc:tag:giai-96:3.9521141.5678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -260,6 +280,7 @@
   },
   {
    "value": "3876451FD59B2C2BF10000000000000000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -276,6 +297,7 @@
   },
   {
    "value": "urn:epc:tag:giai-202:3.9521141.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -292,6 +314,7 @@
   },
   {
    "value": "2D76451FD4499602D2000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -308,6 +331,7 @@
   },
   {
    "value": "urn:epc:tag:gsrn-96:3.9521141.1234567890",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -324,6 +348,7 @@
   },
   {
    "value": "2E76451FD4499602D2000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -340,6 +365,7 @@
   },
   {
    "value": "urn:epc:tag:gsrnp-96:3.9521141.1234567890",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -356,6 +382,7 @@
   },
   {
    "value": "2C76451FD46072000000162E",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -372,6 +399,7 @@
   },
   {
    "value": "urn:epc:tag:gdti-96:3.9521141.12345.5678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -388,6 +416,7 @@
   },
   {
    "value": "3E76451FD7039B061438997367D0C18B266D1AB66EE0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -404,6 +433,7 @@
   },
   {
    "value": "urn:epc:tag:gdti-174:3.9521141.98765.ABCDefgh012345678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -420,6 +450,7 @@
   },
   {
    "value": "3C76451FD400C0E680003039",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -436,6 +467,7 @@
   },
   {
    "value": "urn:epc:tag:cpi-96:3.9521141.98765.12345",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -452,6 +484,7 @@
   },
   {
    "value": "3D76451FD75411DEF6B4CC00000003039000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -468,6 +501,7 @@
   },
   {
    "value": "urn:epc:tag:cpi-var:3.9521141.5PQ7%2FZ43.12345",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -484,6 +518,7 @@
   },
   {
    "value": "3F76451FD612640000019907",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -500,6 +535,7 @@
   },
   {
    "value": "urn:epc:tag:sgcn-96:3.9521141.67890.04711",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -516,6 +552,7 @@
   },
   {
    "value": "3500E86F8000A9E000000586",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -528,6 +565,7 @@
   },
   {
    "value": "urn:epc:tag:gid-96:952056.2718.1414",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -540,6 +578,7 @@
   },
   {
    "value": "2F320434147455900000162E",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -553,6 +592,7 @@
   },
   {
    "value": "urn:epc:tag:usdod-96:3.CAGEY.5678",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -566,6 +606,7 @@
   },
   {
    "value": "3B0E0CF5E76C9047759AD00373DC7602E7200",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -579,6 +620,7 @@
   },
   {
    "value": "urn:epc:tag:adi-var:3.35962.PQ7VZ4.M37GXB92",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -592,6 +634,7 @@
   },
   {
    "value": "4076451FD40C0E40820000000F54",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -608,6 +651,7 @@
   },
   {
    "value": "urn:epc:tag:itip-110:3.9521141.012345.01.02.981",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -624,6 +668,7 @@
   },
   {
    "value": "4176451FD40C0E4082DBDD8B36600000000000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -640,6 +685,7 @@
   },
   {
    "value": "urn:epc:tag:itip-212:3.9521141.012345.01.02.mw133",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -656,6 +702,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -667,6 +714,7 @@
   },
   {
    "value": "urn:epc:id:sscc:9521141.1234567890",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -678,6 +726,7 @@
   },
   {
    "value": "urn:epc:id:sgln:9521141.12345.0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -689,6 +738,7 @@
   },
   {
    "value": "urn:epc:id:sgln:9521141.12345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -700,6 +750,7 @@
   },
   {
    "value": "urn:epc:id:grai:9521141.12345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -711,6 +762,7 @@
   },
   {
    "value": "urn:epc:id:giai:9521141.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -722,6 +774,7 @@
   },
   {
    "value": "urn:epc:id:gsrn:9521141.1234567890",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -733,6 +786,7 @@
   },
   {
    "value": "urn:epc:id:gsrnp:9521141.1234567890",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -744,6 +798,7 @@
   },
   {
    "value": "urn:epc:id:gdti:9521141.12345.006847",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -755,6 +810,7 @@
   },
   {
    "value": "urn:epc:id:cpi:9521141.5PQ7%2FZ43.12345",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -766,6 +822,7 @@
   },
   {
    "value": "urn:epc:id:sgcn:9521141.67890.04711",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -777,6 +834,7 @@
   },
   {
    "value": "urn:epc:id:ginc:9521141.xyz47%2F11",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -788,6 +846,7 @@
   },
   {
    "value": "urn:epc:id:gsin:9521141.123456789",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -799,6 +858,7 @@
   },
   {
    "value": "urn:epc:id:itip:9521141.012345.04.04.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -810,6 +870,7 @@
   },
   {
    "value": "urn:epc:id:upui:9521141.089456.51qIgY)%3C%26Jp3*j7'SDB",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -821,6 +882,7 @@
   },
   {
    "value": "urn:epc:id:pgln:9521141.89012",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -832,6 +894,7 @@
   },
   {
    "value": "urn:epc:class:lgtin:9521141.712345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "class_uri",
@@ -843,6 +906,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:952656789012.0.4711",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -854,6 +918,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:00000950.01093.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -865,6 +930,7 @@
   },
   {
    "value": "urn:epc:id:usdod:2S194.12345678901",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -873,6 +939,7 @@
   },
   {
    "value": "urn:epc:id:adi:2S194..12345678901",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -881,6 +948,7 @@
   },
   {
    "value": "urn:epc:id:adi:W81X9C.3KL984PX1.2WMA52",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -889,6 +957,7 @@
   },
   {
    "value": "urn:epc:id:adi:2S194..%23A1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -897,6 +966,7 @@
   },
   {
    "value": "urn:epc:id:bic:CSQU3054383",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -905,6 +975,7 @@
   },
   {
    "value": "urn:epc:id:imovn:9176187",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -913,6 +984,7 @@
   },
   {
    "value": "urn:epc:id:gid:952056.2718.1414",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -921,6 +993,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:9521141.012345.32a%2fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -932,6 +1005,7 @@
   },
   {
    "value": "3066c4409047e140075bcd15",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -948,6 +1022,7 @@
   },
   {
    "value": "3066C4409047E140075BCD150000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -964,6 +1039,7 @@
   },
   {
    "value": "urn:epc:raw:[att=x01][umi=1][xpc=x0004]:96.x3066C4409047E140075BCD15",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "raw_uri",
@@ -980,6 +1056,7 @@
   },
   {
    "value": "urn:epc:raw:96.15000804540011311113766460693",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "raw_uri",
@@ -996,6 +1073,7 @@
   },
   {
    "value": "urn:epc:tag:[att=x01][umi=0]:sgtin-96:3.95060001343.05.123456789",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "tag_uri",
@@ -1012,6 +1090,7 @@
   },
   {
    "value": "urn:epc:raw:[att=x01][xpc=x0004]:96.x0123456890ABCDEF01234567",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "header"
@@ -1022,6 +1101,7 @@
   },
   {
    "value": "urn:epc:raw:[umi=1][xpc=x0004]:64.x31.x0123456890ABCDEF",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1032,6 +1112,7 @@
   },
   {
    "value": "urn:epc:tag:[umi=1][att=x01]:sgtin-96:3.95060001343.05.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1040,6 +1121,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-96:3.95060001343.05.0123456789",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_encodable"
@@ -1048,6 +1130,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-96:3.95060001343.05.274877906944",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_encodable"
@@ -1056,6 +1139,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-96:8.95060001343.05.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "filter"
@@ -1064,6 +1148,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-198:3.95060001343.05.32a/b",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1072,6 +1157,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin-64:3.95060001343.05.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1080,6 +1166,7 @@
   },
   {
    "value": "3766C4409047E140075BCD15",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1090,6 +1177,7 @@
   },
   {
    "value": "3076C4409047E140075BCD15",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "partition"
@@ -1100,6 +1188,7 @@
   },
   {
    "value": "3106C4409047E140075BCD15",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "format"
@@ -1110,6 +1199,7 @@
   },
   {
    "value": "E2003412012345678901",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "header"
@@ -1120,6 +1210,7 @@
   },
   {
    "value": "",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "empty"
@@ -1127,6 +1218,7 @@
   },
   {
    "value": "hello",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1134,6 +1226,7 @@
   },
   {
    "value": "urn:epc:pat:sgtin-96:3.95060001343.05.*",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1141,6 +1234,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:0000095.001093.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "company_prefix"
@@ -1149,6 +1243,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:2000001.012345.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "company_prefix"
@@ -1157,6 +1252,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:95060001343.5.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1165,6 +1261,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:95060001343.05.123456789012345678901",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1173,6 +1270,7 @@
   },
   {
    "value": "urn:epc:id:sgtin:95060001343.05.a#b",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1181,6 +1279,7 @@
   },
   {
    "value": "urn:epc:id:sscc:952012.0345678912",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1189,6 +1288,7 @@
   },
   {
    "value": "urn:epc:id:bic:CSQU3054384",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "checksum"
@@ -1197,6 +1297,7 @@
   },
   {
    "value": "urn:epc:id:imovn:9176188",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "checksum"
@@ -1205,6 +1306,7 @@
   },
   {
    "value": "urn:epc:id:adi:2S194..%23",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1213,6 +1315,7 @@
   },
   {
    "value": "urn:epc:id:adi:2S194.A%23.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1221,6 +1324,7 @@
   },
   {
    "value": "urn:epc:id:usdod:2S1O4.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "syntax"
@@ -1229,6 +1333,7 @@
   },
   {
    "value": "urn:epc:class:sgtin:9521141.012345.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1237,6 +1342,7 @@
   },
   {
    "value": "urn:epc:id:lgtin:9521141.012345.1",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
@@ -1248,6 +1354,7 @@
     "digital_link_stem": "https://example.com/"
    },
    "value": "urn:epc:id:sgtin:9521141.012345.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "pure_identity",
@@ -1259,6 +1366,7 @@
   },
   {
    "value": "F73795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1273,6 +1381,7 @@
   },
   {
    "value": "FB342CDE795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1287,6 +1396,7 @@
   },
   {
    "value": "FD3795211411234538566CB0AFC525065F1876F0D996D800",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1302,6 +1412,7 @@
   },
   {
    "value": "FC342CDE795211411234538566CB0AFC525065F1876F0D996D80",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1317,6 +1428,7 @@
   },
   {
    "value": "F90095201234567891235",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1331,6 +1443,7 @@
   },
   {
    "value": "EF009520123456789123592832F8C3B786CCB6C0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1346,6 +1459,7 @@
   },
   {
    "value": "F2395211411234548566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1360,6 +1474,7 @@
   },
   {
    "value": "E9395211411234548566CB0AFC525065F1876F0D996D8000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1375,6 +1490,7 @@
   },
   {
    "value": "F13095211411234548566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1389,6 +1505,7 @@
   },
   {
    "value": "EB3095211411234548566CB0AFC525065F1876F0D996D800",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1404,6 +1521,7 @@
   },
   {
    "value": "FA3952114132E83C2BF10",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1418,6 +1536,7 @@
   },
   {
    "value": "EE3952114132E83C2BF1494197C61DBC3665B600",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1433,6 +1552,7 @@
   },
   {
    "value": "F43952114112345678906",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1447,6 +1567,7 @@
   },
   {
    "value": "E7395211411234567890692832F8C3B786CCB6C0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1462,6 +1583,7 @@
   },
   {
    "value": "F53952114112345678906",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1476,6 +1598,7 @@
   },
   {
    "value": "E8395211411234567890692832F8C3B786CCB6C0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1491,6 +1614,7 @@
   },
   {
    "value": "F6395211411234540458B8",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1505,6 +1629,7 @@
   },
   {
    "value": "EA395211411234540458BA4A0CBE30EDE1B32DB0",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1520,6 +1645,7 @@
   },
   {
    "value": "F0395211415E87A145BAFB4D19A8C0E4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1534,6 +1660,7 @@
   },
   {
    "value": "E6395211415E87A145BAFB4D19A8C0E64A0CBE30EDE1B32DB000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1549,6 +1676,7 @@
   },
   {
    "value": "F839521141678909509338",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1563,6 +1691,7 @@
   },
   {
    "value": "EC3952114167890950933C94197C61DBC3665B60",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1578,6 +1707,7 @@
   },
   {
    "value": "F3309521141123454010266AE27FDF35",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1592,6 +1722,7 @@
   },
   {
    "value": "ED309521141123454010266AE27FDF3592832F8C3B786CCB6C00",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1607,6 +1738,7 @@
   },
   {
    "value": "F3309521141123454010266AE27FDF3592832F8C3B786CCB6C00",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1624,6 +1756,7 @@
     "company_prefix_length": 7
    },
    "value": "F73795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1642,6 +1775,7 @@
     "digital_link_stem": "https://example.com"
    },
    "value": "F73795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1659,6 +1793,7 @@
     "digital_link_stem": "https://example.com"
    },
    "value": "FD3795211411234538566CB0AFC525065F1876F0D996D800",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1674,6 +1809,7 @@
   },
   {
    "value": "urn:epc:raw:112.xF73795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "raw_uri",
@@ -1688,6 +1824,7 @@
   },
   {
    "value": "F799521432851736405181C8B965F8804F5BCD162",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1702,6 +1839,7 @@
   },
   {
    "value": "F719521432851736405181C8B965F8804F5BCD162",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1716,6 +1854,7 @@
   },
   {
    "value": "FD3795211411234538566CB0AFC5232F8C3B786CCB6C",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1731,6 +1870,7 @@
   },
   {
    "value": "F7A795211411234530173103004E23932F4907CF30218225842E00F2C212C2580080B0858E480CA037F7FE80",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1745,6 +1885,7 @@
   },
   {
    "value": "F7A7952114112345301742145030F120211228E0608A11D5E3808A5842C7A00222C2163DD800",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1759,6 +1900,7 @@
   },
   {
    "value": "F9A0952012345678912354321A1921610B1E43070C44330004E2A184826BB1F00F2832BB34322000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1773,6 +1915,7 @@
   },
   {
    "value": "F4A9521141123456789067259A1B96F392C09800",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1787,6 +1930,7 @@
   },
   {
    "value": "FAA95211410F702395211415E848309D6300",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": true,
    "problems": [],
    "form": "binary",
@@ -1801,6 +1945,7 @@
   },
   {
    "value": "F799521432851736405181C8",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "format"
@@ -1811,6 +1956,7 @@
   },
   {
    "value": "F799521432851736405181CD000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1821,6 +1967,7 @@
   },
   {
    "value": "F799521432851736405181CC00A000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1831,6 +1978,7 @@
   },
   {
    "value": "F799521432851736405181C8C80000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "unknown_ai"
@@ -1841,6 +1989,7 @@
   },
   {
    "value": "FB372CDE795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "code"
@@ -1851,6 +2000,7 @@
   },
   {
    "value": "FB342DA1795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "date"
@@ -1861,6 +2011,7 @@
   },
   {
    "value": "FB342D3F795211411234538566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "date"
@@ -1871,6 +2022,7 @@
   },
   {
    "value": "F7379521141123453C5000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "code"
@@ -1881,6 +2033,7 @@
   },
   {
    "value": "F73795211411234537500000000000000000000000000000000",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1891,6 +2044,7 @@
   },
   {
    "value": "F737952114112345A8566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "charset"
@@ -1901,6 +2055,7 @@
   },
   {
    "value": "F73795211411234548566CB0AFC4",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "checksum"
@@ -1911,6 +2066,7 @@
   },
   {
    "value": "F737952114112",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "length"
@@ -1921,6 +2077,7 @@
   },
   {
    "value": "F7302012345678903011",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "company_prefix"
@@ -1931,6 +2088,7 @@
   },
   {
    "value": "F130952114112345400",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "serial_required"
@@ -1941,6 +2099,7 @@
   },
   {
    "value": "FD3795211411234538566CB0AFC50420",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "hostname"
@@ -1951,6 +2110,7 @@
   },
   {
    "value": "FD3795211411234538566CB0AFC50518",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "hostname"
@@ -1961,6 +2121,7 @@
   },
   {
    "value": "FD3795211411234538566CB0AFC400",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "hostname"
@@ -1971,6 +2132,7 @@
   },
   {
    "value": "FA39521141B",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "charset"
@@ -1981,6 +2143,7 @@
   },
   {
    "value": "F7379521141123453A406431361",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "charset"
@@ -1991,6 +2154,7 @@
   },
   {
    "value": "urn:epc:tag:sgtin+:3.79521141123453.32a%2Fb",
+   "source": "https://ref.gs1.org/standards/tds/",
    "valid": false,
    "problems": [
     "not_epc"
