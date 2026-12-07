@@ -1,5 +1,10 @@
 {
- "reference": "AccessGUDID Parse UDI API v3 (HTTPS service of the U.S. National Library of Medicine, https://accessgudid.nlm.nih.gov/api/v3/parse_udi.json, read 2026-12-06; the fields it gives, or the HTTP status of its error)",
+ "reference": {
+  "name": "AccessGUDID Parse UDI API",
+  "version": "v3",
+  "runtime": "HTTPS service of the U.S. National Library of Medicine, read 2026-12-06",
+  "settings": "https://accessgudid.nlm.nih.gov/api/v3/parse_udi.json; the fields it gives, or the HTTP status of its error"
+ },
  "cases": "parse-udi.json",
  "not_expressed": {},
  "entries": [

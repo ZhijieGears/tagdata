@@ -91,7 +91,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 每个部分比过哪些候选、读数、用途与为什么选了自己的实现，都在 [`candidates.yaml`](candidates.yaml)；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖；每个候选一个 `bench/adapt/<候选>`），原始输出在 `bench/results/`，用 devkit 的 `gearbench` 量。跑 bench 要 C 编译器：Syntax Engine 的 C 源码原样放在 `bench/gs1engine/`，经 cgo 调用。
 
-差分参照的输出存在 [`tests/sources/`](tests/sources/)，每个参照与它比的用例文件一份，开头写参照的名字、确切版本与运行环境；`reference_test.go` 逐条与用例比：每个用例一条，条目的 `differs` 写明参照答得不同的字段与理由、`skip` 写明整条不比的理由，缺用例、重复、没写理由、写了不同却一致的，测试都报错。只有 Syntax Engine 的由 Go 程序重新生成（`bench/` 下 `go run ./vectors`，要 C 编译器；手写的 `differs` 与 `skip` 按用例保留）；别的参照要 Python 或网络服务，只存它们的输出，改了用例要按文件开头写的调用另跑一次补上新的条目。
+差分参照的输出存在 [`tests/sources/`](tests/sources/)，每个参照与它比的用例文件一份，开头的头部 `reference` 写参照的名字（`name`，与 `candidates.yaml` 里的候选名一字不差）、确切版本（`version`）、运行环境（`runtime`）与调用方式（`settings`）；`reference_test.go` 逐条与用例比：每个用例一条，条目的 `differs` 写明参照答得不同的字段与理由、`skip` 写明整条不比的理由，缺用例、重复、没写理由、写了不同却一致的，测试都报错。只有 Syntax Engine 的由 Go 程序重新生成（`bench/` 下 `go run ./vectors`，要 C 编译器；手写的 `differs` 与 `skip` 按用例保留）；别的参照要 Python 或网络服务，只存它们的输出，改了用例要按头部 `settings` 写的调用另跑一次补上新的条目。
 
 - `gs1-syntax-engine-parse-gs1.json`、`gs1-syntax-engine-check-gs1-key.json`：Syntax Engine 1.4.1（C，经 cgo）读每个用例；比合不合法，都合法时比括号写法与数字链接；标识代码放进它的 AI 读，只比合不合法。
 - `epcpy-parse-epc.json`、`epcpy-encode-epc.json`：epcpy 0.1.8（CPython 3.14.4）读 TDS 2.0 以前方案的二进制、把带括号的元素串写成 EPC；比合不合法与 Pure Identity URI。URI、“+”“++”方案与要写成二进制的用例跳过。

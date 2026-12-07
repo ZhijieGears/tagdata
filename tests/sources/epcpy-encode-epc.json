@@ -1,5 +1,10 @@
 {
- "reference": "epcpy 0.1.8 (CPython 3.14.4, uv run --with epcpy==0.1.8: hex_to_tag_encodable(value).epc_uri; <Scheme>.from_gs1_element_string(value, company_prefix_length).epc_uri)",
+ "reference": {
+  "name": "epcpy",
+  "version": "0.1.8",
+  "runtime": "CPython 3.14.4",
+  "settings": "uv run --with epcpy==0.1.8: hex_to_tag_encodable(value).epc_uri; <Scheme>.from_gs1_element_string(value, company_prefix_length).epc_uri"
+ },
  "cases": "encode-epc.json",
  "not_expressed": {},
  "entries": [

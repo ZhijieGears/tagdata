@@ -1,5 +1,10 @@
 {
- "reference": "GS1 Barcode Syntax Engine 1.4.1 (C, bench/gs1engine through cgo: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri)",
+ "reference": {
+  "name": "GS1 Barcode Syntax Engine",
+  "version": "1.4.1",
+  "runtime": "C through cgo, Go 1.27",
+  "settings": "bench/gs1engine: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri"
+ },
  "cases": "check-gs1-key.json",
  "not_expressed": {},
  "entries": [

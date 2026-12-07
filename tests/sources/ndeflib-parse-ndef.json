@@ -1,5 +1,10 @@
 {
- "reference": "ndeflib 0.3.3 (CPython 3.14.4, uv run --with ndeflib==0.3.3: ndef.message_decoder(errors=\"strict\"); ndef.message_encoder with TextRecord, UriRecord, SmartposterRecord and Record)",
+ "reference": {
+  "name": "ndeflib",
+  "version": "0.3.3",
+  "runtime": "CPython 3.14.4",
+  "settings": "uv run --with ndeflib==0.3.3: ndef.message_decoder(errors=\"strict\"); ndef.message_encoder with TextRecord, UriRecord, SmartposterRecord and Record"
+ },
  "cases": "parse-ndef.json",
  "not_expressed": {},
  "entries": [

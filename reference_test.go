@@ -17,12 +17,19 @@ import (
 // docs/platform/gears.md section 2.4, differential checks kept as tests). Reference names the implementation, its
 // exact version and the runtime it ran in; NotExpressed are case fields it cannot give, each with why. An entry's
 // Differs are the compared fields where it answers otherwise, and Skip says why an entry is not compared. Each reason
-// is written next to the field.
+// is written next to the field. The header's Name is the candidate's name in candidates.yaml.
 type referenceFile struct {
-	Reference    string            `json:"reference"`
+	Reference    referenceHeader   `json:"reference"`
 	Cases        string            `json:"cases"`
 	NotExpressed map[string]string `json:"not_expressed"`
 	Entries      []referenceEntry  `json:"entries"`
+}
+
+type referenceHeader struct {
+	Name     string `json:"name"`
+	Version  string `json:"version"`
+	Runtime  string `json:"runtime"`
+	Settings string `json:"settings"`
 }
 
 type referenceEntry struct {
@@ -46,6 +53,13 @@ var referenceFields = map[string]func(r, c map[string]any) map[string]bool{
 	"epcpy":             epcpyAgrees,
 	"ndeflib":           ndeflibAgrees,
 	"accessgudid":       accessGUDIDAgrees,
+}
+
+var referenceNames = map[string]string{
+	"gs1-syntax-engine": "GS1 Barcode Syntax Engine",
+	"epcpy":             "epcpy",
+	"ndeflib":           "ndeflib",
+	"accessgudid":       "AccessGUDID Parse UDI API",
 }
 
 var referenceCaseFiles = map[string][]string{
@@ -84,6 +98,9 @@ func TestReferenceOutputs(t *testing.T) {
 			t.Errorf("%s: no reference named %q comparing %s", path, name, r.Cases)
 			continue
 		}
+		if r.Reference.Name != referenceNames[name] {
+			t.Errorf("%s: the header names %q, not %q", path, r.Reference.Name, referenceNames[name])
+		}
 		for _, p := range referenceProblems(readCases(t, filepath.Join("tests", "cases", r.Cases)), r, fields) {
 			t.Errorf("%s: %s", filepath.Base(path), p)
 		}
@@ -96,7 +113,7 @@ func referenceProblems(f caseFile, r referenceFile, fields func(r, c map[string]
 		byKey[referenceKey(c["params"], c["value"])] = c
 	}
 	var out []string
-	if r.Reference == "" {
+	if r.Reference.Name == "" || r.Reference.Version == "" || r.Reference.Runtime == "" {
 		out = append(out, "no reference name, version and runtime")
 	}
 	for p, why := range r.NotExpressed {

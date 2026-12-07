@@ -21,7 +21,19 @@ import (
 	"github.com/ZhijieGears/tagdata/bench/gs1engine"
 )
 
-const reference = "GS1 Barcode Syntax Engine 1.4.1 (C, bench/gs1engine through cgo: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri)"
+// reference names the engine exactly as candidates.yaml does, with its version and runtime and how it is called
+// (launchpad docs/platform/gears.md section 2.4).
+var reference = header{
+	Name: "GS1 Barcode Syntax Engine", Version: "1.4.1", Runtime: "C through cgo, Go 1.27",
+	Settings: "bench/gs1engine: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri",
+}
+
+type header struct {
+	Name     string `json:"name"`
+	Version  string `json:"version"`
+	Runtime  string `json:"runtime"`
+	Settings string `json:"settings,omitempty"`
+}
 
 type gs1Case struct {
 	Params map[string]any `json:"params"`
@@ -29,7 +41,7 @@ type gs1Case struct {
 }
 
 type file struct {
-	Reference    string            `json:"reference"`
+	Reference    header            `json:"reference"`
 	Cases        string            `json:"cases"`
 	NotExpressed map[string]string `json:"not_expressed"`
 	Entries      []entry           `json:"entries"`
