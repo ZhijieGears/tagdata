@@ -1,0 +1,1088 @@
+{
+ "reference": "GS1 Barcode Syntax Engine 1.4.1 (C, bench/gs1engine through cgo: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri)",
+ "cases": "parse-gs1.json",
+ "not_expressed": {},
+ "entries": [
+  {
+   "params": null,
+   "value": "(00)123456789012345670",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(00)123456789012345675",
+   "result": {
+    "bracketed": "(00)123456789012345675",
+    "digital_link": "https://id.gs1.org/00/123456789012345675",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326",
+   "result": {
+    "bracketed": "(01)12312312312326",
+    "digital_link": "https://id.gs1.org/01/12312312312326",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(01)12312312312326(10)ABC123(99)XYZ789",
+   "result": {
+    "bracketed": "(01)12312312312326(01)12312312312326(10)ABC123(99)XYZ789",
+    "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(10)ABC123(10)ABC123(99)XYZ789",
+   "result": {
+    "bracketed": "(01)12312312312326(10)ABC123(10)ABC123(99)XYZ789",
+    "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(10)ABC123(99)XYZ789(99)XYZ789",
+   "result": {
+    "bracketed": "(01)12312312312326(10)ABC123(99)XYZ789(99)XYZ789",
+    "digital_link": "https://id.gs1.org/01/12312312312326/10/ABC123?99=XYZ789",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(21)abc123",
+   "result": {
+    "bracketed": "(01)12312312312326(21)abc123",
+    "digital_link": "https://id.gs1.org/01/12312312312326/21/abc123",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI",
+   "result": {
+    "bracketed": "(01)12312312312326(22)ABC(10)DEF(21)GHI",
+    "digital_link": "https://id.gs1.org/01/12312312312326/22/ABC/10/DEF/21/GHI",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(22)ABC(10)DEF(21)GHI(95)INT",
+   "result": {
+    "bracketed": "(01)12312312312326(22)ABC(10)DEF(21)GHI(95)INT",
+    "digital_link": "https://id.gs1.org/01/12312312312326/22/ABC/10/DEF/21/GHI?95=INT",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(00)A23456789012345675",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01) 12312312312333",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)123456789012312(10)12345",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(10)(11)98765",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12312312312326(99)000001(89)XXX(95)INT",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(3333)333333(3338)030333",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(1)12345",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(02)12345678901231",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(02)12345678901231(99)ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(255)5412345000150",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(250)ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)12345678901231(3925)12599",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(02)12345678901231",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)95012345678903(11)131313",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(1",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(10)12345(11)",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(15",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(10) ",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(253)1234567890128(8030)ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(3910)9870",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(400)ABC(400)AB",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(401)123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(426)987",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4300)ABC%0g",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4307)AA",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4309)00000000003600000001",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4309)18000000010000000000",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4321)2",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4324)2012252360",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4326)201200",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(4330)000000X",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(7030)987ABC",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(7040)1AB=",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(7252)5",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(7258)0/3",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(7258)111",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8001)12340000012311",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8001)12341234512321",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8003)112345678901281234567890123456",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8007)AB12345678901234",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8007)FR1234",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8007)FR12345678901234",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8007)FR12_45678901234",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8008)201225230060",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8010)123456_",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8011)023456789012",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8013)123456ABXX",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8013)A",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8026)123456789012310099",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8030)123=",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8110)012345",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8110)0123456123456",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8110)01234561234560",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8112)0",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8112)00123456",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(8112)00123456123456",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "HTTP://a/00/006141411234567890",
+   "result": {
+    "bracketed": "(00)006141411234567890",
+    "digital_link": "https://id.gs1.org/00/006141411234567890",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "HTTPS://a/00/006141411234567890",
+   "result": {
+    "bracketed": "(00)006141411234567890",
+    "digital_link": "https://id.gs1.org/00/006141411234567890",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "HTTPS://example.com/01/12312312312333?99=TEST",
+   "result": {
+    "bracketed": "(01)12312312312333(99)TEST",
+    "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "http://a/00/006141411234567890",
+   "result": {
+    "bracketed": "(00)006141411234567890",
+    "digital_link": "https://id.gs1.org/00/006141411234567890",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "https://0300.0250.01.01/01/12312312312333",
+   "result": {
+    "bracketed": "(01)12312312312333",
+    "digital_link": "https://id.gs1.org/01/12312312312333",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "https://0xC0.0xA8.0x01.0x01/01/12312312312333",
+   "result": {
+    "bracketed": "(01)12312312312333",
+    "digital_link": "https://id.gs1.org/01/12312312312333",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "https://192.0.2.1/01/12312312312333",
+   "result": {
+    "bracketed": "(01)12312312312333",
+    "digital_link": "https://id.gs1.org/01/12312312312333",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "https://3232235777/01/12312312312333",
+   "result": {
+    "bracketed": "(01)12312312312333",
+    "digital_link": "https://id.gs1.org/01/12312312312333",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "HtTp://a/b/00/006141411234567890",
+   "result": {
+    "valid": true
+   },
+   "differs": {
+    "valid": "the Gear takes the schemes http and https in lower case, as GS1 Digital Link URI Syntax 1.6 writes them; the engine compares the scheme without case (RFC 3986 section 3.1)"
+   }
+  },
+  {
+   "params": null,
+   "value": "http://",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "http:///",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "http://a",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "http://a/",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "http://a/b",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "http://a/b/",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/02345673",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333/10/",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333?99=",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/1231231231233%003",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333/22/ABC%2d123?99=ABC&98=XYZ+987",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333/99/ABC",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333?89=TESTING&99=ABC%2d123&88=XYZ",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://a/01/12312312312333?99=ABC&999=faux",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://example.com/01/09520123456788?99=XYZ&89=ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://example.com/01/09520123456788?10=ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "https://id.gs1.org/01/09520123456788/10/ABC123?99=XYZ789&01=09520123456788",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "00006141411234567890",
+   "result": {
+    "bracketed": "(00)006141411234567890",
+    "digital_link": "https://id.gs1.org/00/006141411234567890",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0000614141123456789099ABC",
+   "result": {
+    "bracketed": "(00)006141411234567890(99)ABC",
+    "digital_link": "https://id.gs1.org/00/006141411234567890?99=ABC",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "00952012345678912345",
+   "result": {
+    "bracketed": "(00)952012345678912345",
+    "digital_link": "https://id.gs1.org/00/952012345678912345",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0095201234567891234502095201234567883725\u001d10ABC123",
+   "result": {
+    "bracketed": "(00)952012345678912345(02)09520123456788(37)25(10)ABC123",
+    "digital_link": "https://id.gs1.org/00/952012345678912345?02=09520123456788&37=25&10=ABC123",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0100000002345673",
+   "result": {
+    "bracketed": "(01)00000002345673",
+    "digital_link": "https://id.gs1.org/01/00000002345673",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0100416000336108",
+   "result": {
+    "bracketed": "(01)00416000336108",
+    "digital_link": "https://id.gs1.org/01/00416000336108",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0102112345678900",
+   "result": {
+    "bracketed": "(01)02112345678900",
+    "digital_link": "https://id.gs1.org/01/02112345678900",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "0109520123456788",
+   "result": {
+    "bracketed": "(01)09520123456788",
+    "digital_link": "https://id.gs1.org/01/09520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "00SHORT",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "011234567890123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "011234567890123\u001d",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "010952012345678899XYZ\u001d89ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "01123456789012312",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "236ABC123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "0112312312312334",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "011234567890123A",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "1012345",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "1012345(",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "1012345(11)991225",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "99ABC\u001d99XYZ",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "99ABC~",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]C1011231231231233310ABC123",
+   "result": {
+    "bracketed": "(01)12312312312333(10)ABC123",
+    "digital_link": "https://id.gs1.org/01/12312312312333/10/ABC123",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]C10112312312312333235XYZ",
+   "result": {
+    "bracketed": "(01)12312312312333(235)XYZ",
+    "digital_link": "https://id.gs1.org/01/12312312312333/235/XYZ",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]C199ABC",
+   "result": {
+    "bracketed": "(99)ABC",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]E02112345678900",
+   "result": {
+    "valid": true
+   },
+   "differs": {
+    "bracketed": "the Gear reads EAN/UPC primary data as AI (01) with the GTIN padded to 14 digits (GS1 General Specifications section 2.1.4); the engine gives no AI data for it",
+    "digital_link": "as for bracketed: no AI data, so no Digital Link URI from the engine"
+   }
+  },
+  {
+   "params": null,
+   "value": "]E402345673",
+   "result": {
+    "valid": true
+   },
+   "differs": {
+    "bracketed": "EAN-8 primary data read as AI (01) with the GTIN padded to 14 digits (GS1 General Specifications section 2.1.4); the engine gives no AI data for it",
+    "digital_link": "as for bracketed: no AI data, so no Digital Link URI from the engine"
+   }
+  },
+  {
+   "params": null,
+   "value": "]J0https://example.com/01/12312312312333?99=TEST",
+   "result": {
+    "bracketed": "(01)12312312312333(99)TEST",
+    "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]J1011231231231233310ABC123",
+   "result": {
+    "bracketed": "(01)12312312312333(10)ABC123",
+    "digital_link": "https://id.gs1.org/01/12312312312333/10/ABC123",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]Q1HTTPS://example.com/01/12312312312333?99=TEST",
+   "result": {
+    "bracketed": "(01)12312312312333(99)TEST",
+    "digital_link": "https://id.gs1.org/01/12312312312333?99=TEST",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "]C101123123123133^10ABC",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]C12356789012345610ABC",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]E0123456789012",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]E012345678901234",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]E41234567",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]E01234ABC890123",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]E02112345678901",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "]J0TESTING",
+   "result": {
+    "valid": true
+   },
+   "differs": {
+    "valid": "plain data that is not a Digital Link URI is not GS1 data (contract: problem not_gs1); the engine accepts plain data"
+   }
+  },
+  {
+   "params": null,
+   "value": "]Q1https://a/NOPRIMARYAI",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)09520123456788(17)750101(11)760101",
+   "result": {
+    "bracketed": "(01)09520123456788(17)750101(11)760101",
+    "digital_link": "https://id.gs1.org/01/09520123456788?17=750101&11=760101",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)09520123456788(17)251200",
+   "result": {
+    "bracketed": "(01)09520123456788(17)251200",
+    "digital_link": "https://id.gs1.org/01/09520123456788?17=251200",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(7007)251201251231(01)09520123456788",
+   "result": {
+    "bracketed": "(7007)251201251231(01)09520123456788",
+    "digital_link": "https://id.gs1.org/01/09520123456788?7007=251201251231",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)09520123456788(10)A\\(B",
+   "result": {
+    "bracketed": "(01)09520123456788(10)A\\(B",
+    "digital_link": "https://id.gs1.org/01/09520123456788/10/A%28B",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "https://example.com/shop/01/9520123456788?17=251231&linkType=gs1:pip",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(00)106141411234567897(420)1234(7041)BX",
+   "result": {
+    "bracketed": "(00)106141411234567897(420)1234(7041)BX",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(8030)ABC(00)106141411234567897",
+   "result": {
+    "bracketed": "(8030)ABC(00)106141411234567897",
+    "digital_link": "https://id.gs1.org/00/106141411234567897?8030=ABC",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(7241)99(8018)106141411234567897",
+   "result": {
+    "bracketed": "(7241)99(8018)106141411234567897",
+    "digital_link": "https://id.gs1.org/8018/106141411234567897?7241=99",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(7241)20(8018)106141411234567897",
+   "result": {
+    "valid": false
+   }
+  },
+  {
+   "params": null,
+   "value": "(422)156(01)09520123456788",
+   "result": {
+    "bracketed": "(422)156(01)09520123456788",
+    "digital_link": "https://id.gs1.org/01/09520123456788?422=156",
+    "valid": true
+   }
+  },
+  {
+   "params": null,
+   "value": "(3910)9561000(8020)A(415)9520123456788",
+   "result": {
+    "bracketed": "(3910)9561000(8020)A(415)9520123456788",
+    "digital_link": "https://id.gs1.org/415/9520123456788/8020/A?3910=9561000",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "digital_link_stem": "https://example.com/shop/"
+   },
+   "value": "(01)09520123456788(10)ABC",
+   "result": {
+    "bracketed": "(01)09520123456788(10)ABC",
+    "digital_link": "https://example.com/shop/01/09520123456788/10/ABC",
+    "valid": true
+   }
+  }
+ ]
+}

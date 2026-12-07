@@ -1,0 +1,553 @@
+{
+ "reference": "AccessGUDID Parse UDI API v3 (HTTPS service of the U.S. National Library of Medicine, https://accessgudid.nlm.nih.gov/api/v3/parse_udi.json, read 2026-12-06; the fields it gives, or the HTTP status of its error)",
+ "cases": "parse-udi.json",
+ "not_expressed": {},
+ "entries": [
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71G",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71G"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$52001510X3C",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "10X3C",
+    "expirationDate": "2020-01-15"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A99912345/$$52001510X33",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A99912345",
+    "lotNumber": "10X33",
+    "expirationDate": "2020-01-15"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A99912345/$$52001510X3/16D20111212/S77DEFG457",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A99912345",
+    "lotNumber": "10X3",
+    "serialNumber": "77DEFG457",
+    "expirationDate": "2020-01-15",
+    "manufacturingDate": "2011-12-12"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A99912345/$10X3/16D20111231/14D202001313",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A99912345",
+    "lotNumber": "10X3",
+    "expirationDate": "2020-01-31",
+    "manufacturingDate": "2011-12-31"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A99912349/$10X3/16D20111231/14D20200131/Q500Z",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A99912349",
+    "lotNumber": "10X3",
+    "expirationDate": "2020-01-31",
+    "manufacturingDate": "2011-12-31"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$09053C001Z",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C001Z",
+    "expirationDate": "2005-09-01"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$20928053C0014",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C0014",
+    "expirationDate": "2005-09-28"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$30509283C0015",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C0015",
+    "expirationDate": "2005-09-28"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$4050928223C001A",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C001A",
+    "expirationDate": "2005-09-28"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$5052713C001+",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "lotNumber": "3C001",
+    "expirationDate": "2005-09-28"
+   },
+   "differs": {
+    "di": "AccessGUDID gives no DI when the secondary data's lot ends in + (ANSI/HIBC 2.6 section 2.2.1.1 makes it the check character)"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$605271223C0013",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C0013",
+    "expirationDate": "2005-09-28"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$73C001S",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C001S"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$+00018",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "serialNumber": "00018"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$+09050001I",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "serialNumber": "0001I",
+    "expirationDate": "2005-09-01"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$+70001B",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "serialNumber": "0001B"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/05271S",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71"
+   },
+   "differs": {
+    "expiry": "a secondary data field without a flag starts with a Julian date YYJJJ (ANSI/HIBC 2.6 table 2); AccessGUDID does not read it"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/052713C0011",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71"
+   },
+   "differs": {
+    "expiry": "the Julian date YYJJJ followed by a lot (ANSI/HIBC 2.6 table 2 note 2); AccessGUDID does not read it",
+    "lot": "as for expiry: AccessGUDID does not read the Julian date and the lot after it"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71H",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71H"
+   },
+   "differs": {
+    "valid": "a wrong Mod 43 check character (ANSI/HIBC 2.6 table B1); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "+a123BJC5D6E71G",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "a123BJC5D6E71G"
+   },
+   "differs": {
+    "valid": "a lower-case letter is not in the Mod 43 character set (ANSI/HIBC 2.6 table B1); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "+$$52001510X3GD",
+   "result": {
+    "issuingAgency": "HIBCC"
+   },
+   "differs": {
+    "valid": "secondary data alone carries no DI (contract: missing_di); AccessGUDID answers its agency without a DI instead of an error"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$3051328R",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$73C001/X12I",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "3C001"
+   },
+   "differs": {
+    "valid": "a second / field after the lot is not a secondary data structure of ANSI/HIBC 2.6 table 2; AccessGUDID ignores it"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$+70001/S0002 ",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$7AAAAAAAAAAAAAAAAAAAU",
+   "result": {
+    "issuingAgency": "HIBCC",
+    "di": "A123BJC5D6E71",
+    "lotNumber": "AAAAAAAAAAAAAAAAAAAU"
+   },
+   "differs": {
+    "valid": "a lot of 20 characters, above the 18 of ANSI/HIBC 2.6 table 2; AccessGUDID takes it"
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$73C%01R",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "+A123BJC5D6E71/$$405092825/",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "+A12B",
+   "result": {},
+   "differs": {
+    "valid": "too short for a labeler code, a product number and a unit of measure (ANSI/HIBC 2.6 section 2.1); AccessGUDID answers no fields instead of an error"
+   }
+  },
+  {
+   "params": null,
+   "value": "]C0+A123BJC5D6E71G",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "an AIM symbology identifier before the data (ISO/IEC 15424); AccessGUDID refuses it"
+   }
+  },
+  {
+   "params": null,
+   "value": "=+06000=/A9999XYZ100T0476=,000025=A99972312345600=>025032=}023032&,1000000000000XYZ123",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "the ISBT 128 compound message header =+ (ICCBBA ST-011 section 4.3); AccessGUDID refuses it"
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "serialNumber": "000012",
+    "expirationDate": "2025-01-31",
+    "donationId": "A99992312345600"
+   }
+  },
+  {
+   "params": null,
+   "value": "=+04000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "the ISBT 128 compound message header =+ (ICCBBA ST-011 section 4.3); AccessGUDID refuses it"
+   }
+  },
+  {
+   "params": null,
+   "value": "=+05000=/A9997XYZ100T0479=A99992312345600=,000012=>025031",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=,000012=>025031",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "serialNumber": "000012",
+    "expirationDate": "2025-01-31"
+   },
+   "differs": {
+    "valid": "no donation identification number, which ICCBBA ST-011 section 4.1 requires; AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "=A99992312345600=,000012=>025031",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000000",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "serialNumber": "000000",
+    "donationId": "A99992312345600"
+   },
+   "differs": {
+    "valid": "product divisions 000000 is not a division (ICCBBA ST-011 data structure 032); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T047=A99992312345600=,000012",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T047",
+    "serialNumber": "000012",
+    "donationId": "A99992312345600"
+   },
+   "differs": {
+    "valid": "a processor product identification code of 15 characters, not 16 (ICCBBA ST-011 data structure 034); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>025366",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012&,1abc",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "lotNumber": "abc",
+    "serialNumber": "000012",
+    "donationId": "A99992312345600"
+   },
+   "differs": {
+    "valid": "lower-case letters in the MPHO lot number (ICCBBA ST-011 data structure 035: A-Z and 0-9); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "=A99992312345600=/A9997XYZ100T0479=,000012",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=,000013",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "serialNumber": "000012",
+    "donationId": "A99992312345600"
+   },
+   "differs": {
+    "valid": "product divisions twice in one UDI (contract: duplicate_identifier); AccessGUDID keeps the first"
+   }
+  },
+  {
+   "params": null,
+   "value": "=/A9997XYZ100T0479=A99992312345600=,000012=>124001",
+   "result": {
+    "issuingAgency": "ICCBBA",
+    "di": "A9997XYZ100T0479",
+    "serialNumber": "000012",
+    "expirationDate": "2124-01-01",
+    "donationId": "A99992312345600"
+   }
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e06\u001d9N111234567842\u001d1TABC12345\u001dD241231\u001e\u0004",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(9N)111234567842(1T)A1234(16D)20200826",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(9N)110375286414(D)210600",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e06\u001d9N1312345MAX18076\u001dS12345ABCDEF98765\u001d1T1A234B5\u001e\u0004",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e06\u001d9N111234567843\u001d1TABC\u001e\u0004",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(9N)111234567953",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e06\u001d1TABC\u001dD241231\u001e\u0004",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(9N)111234567842(D)241300",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(9N)111234567842(1T)A(1T)B",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e05\u001d0109520123456788\u001d10ABC\u001e\u0004",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "GS1 data in an ISO/IEC 15434 format 05 message; AccessGUDID refuses the envelope"
+   }
+  },
+  {
+   "params": null,
+   "value": "[)>\u001e07\u001d9N111234567842\u001e\u0004",
+   "skip": "no agency's data (not_udi): AccessGUDID was asked only about the agencies it reads"
+  },
+  {
+   "params": null,
+   "value": "(9N)111234567842(8P)09520123456788(S)123",
+   "skip": "an IFA UDI: AccessGUDID reads only GS1, HIBCC and ICCBBA"
+  },
+  {
+   "params": null,
+   "value": "(01)09520123456788(17)251231(10)ABC(21)S1",
+   "result": {
+    "issuingAgency": "GS1",
+    "di": "09520123456788",
+    "lotNumber": "ABC",
+    "serialNumber": "S1",
+    "expirationDate": "2025-12-31"
+   }
+  },
+  {
+   "params": null,
+   "value": "]d2010952012345678817251200",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "an AIM symbology identifier before the data (ISO/IEC 15424); AccessGUDID refuses it"
+   }
+  },
+  {
+   "params": null,
+   "value": "https://id.gs1.org/01/09520123456788/10/ABC?17=251231",
+   "result": {
+    "error": 400
+   },
+   "differs": {
+    "valid": "a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.6); AccessGUDID refuses it"
+   }
+  },
+  {
+   "params": null,
+   "value": "(00)106141411234567897",
+   "result": {
+    "error": 400
+   }
+  },
+  {
+   "params": null,
+   "value": "(01)09520123456789",
+   "result": {
+    "issuingAgency": "GS1",
+    "di": "09520123456789"
+   },
+   "differs": {
+    "valid": "a wrong GTIN check digit (GS1 General Specifications section 7.9); AccessGUDID does not check it and answers the fields"
+   }
+  },
+  {
+   "params": null,
+   "value": "",
+   "skip": "an empty value: nothing to ask AccessGUDID"
+  },
+  {
+   "params": null,
+   "value": "hello",
+   "skip": "no agency's data (not_udi): AccessGUDID was asked only about the agencies it reads"
+  }
+ ]
+}

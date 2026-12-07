@@ -1,0 +1,363 @@
+{
+ "reference": "GS1 Barcode Syntax Engine 1.4.1 (C, bench/gs1engine through cgo: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri)",
+ "cases": "check-gs1-key.json",
+ "not_expressed": {},
+ "entries": [
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "09520123456788",
+   "result": {
+    "bracketed": "(01)09520123456788",
+    "input": "(01)09520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "9520123456788",
+   "result": {
+    "bracketed": "(01)09520123456788",
+    "input": "(01)09520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "96385074",
+   "result": {
+    "bracketed": "(01)00000096385074",
+    "input": "(01)00000096385074",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "036000291452",
+   "result": {
+    "bracketed": "(01)00036000291452",
+    "input": "(01)00036000291452",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": " 4006381333931 ",
+   "result": {
+    "bracketed": "(01)04006381333931",
+    "input": "(01)04006381333931",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "9520123456789",
+   "result": {
+    "input": "(01)09520123456789",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "952012345678",
+   "result": {
+    "input": "(01)00952012345678",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "95201234567A8",
+   "result": {
+    "input": "(01)095201234567A8",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "",
+   "skip": "an empty value: nothing to give the engine as the AI's value"
+  },
+  {
+   "params": {
+    "key": "gtin"
+   },
+   "value": "123456789012345",
+   "result": {
+    "input": "(01)123456789012345",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "106141411234567897",
+   "result": {
+    "bracketed": "(00)106141411234567897",
+    "input": "(00)106141411234567897",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "106141411234567890",
+   "result": {
+    "input": "(00)106141411234567890",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "sscc"
+   },
+   "value": "10614141123456789",
+   "result": {
+    "input": "(00)10614141123456789",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "9520123456788",
+   "result": {
+    "bracketed": "(414)9520123456788",
+    "input": "(414)9520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "9520123456780",
+   "result": {
+    "input": "(414)9520123456780",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gln"
+   },
+   "value": "952012345678",
+   "result": {
+    "input": "(414)952012345678",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "09520123456788",
+   "result": {
+    "bracketed": "(8003)09520123456788",
+    "input": "(8003)09520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "09520123456788ABC123",
+   "result": {
+    "bracketed": "(8003)09520123456788ABC123",
+    "input": "(8003)09520123456788ABC123",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "grai"
+   },
+   "value": "19520123456788ABC",
+   "result": {
+    "input": "(8003)19520123456788ABC",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "giai"
+   },
+   "value": "9520123ABC-001",
+   "result": {
+    "bracketed": "(8004)9520123ABC-001",
+    "input": "(8004)9520123ABC-001",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "giai"
+   },
+   "value": "95X01",
+   "result": {
+    "input": "(8004)95X01",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gsrn"
+   },
+   "value": "952012345678901233",
+   "result": {
+    "bracketed": "(8018)952012345678901233",
+    "input": "(8018)952012345678901233",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gsrn"
+   },
+   "value": "952012345678901234",
+   "result": {
+    "input": "(8018)952012345678901234",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gdti"
+   },
+   "value": "9520123456788",
+   "result": {
+    "bracketed": "(253)9520123456788",
+    "input": "(253)9520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gdti"
+   },
+   "value": "9520123456788ABC",
+   "result": {
+    "bracketed": "(253)9520123456788ABC",
+    "input": "(253)9520123456788ABC",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "ginc"
+   },
+   "value": "9520123ORDER-7",
+   "result": {
+    "bracketed": "(401)9520123ORDER-7",
+    "input": "(401)9520123ORDER-7",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gsin"
+   },
+   "value": "95201234567890122",
+   "result": {
+    "bracketed": "(402)95201234567890122",
+    "input": "(402)95201234567890122",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gsin"
+   },
+   "value": "95201234567890124",
+   "result": {
+    "input": "(402)95201234567890124",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gcn"
+   },
+   "value": "9520123456788",
+   "result": {
+    "bracketed": "(255)9520123456788",
+    "input": "(255)9520123456788",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gcn"
+   },
+   "value": "9520123456788123456789012",
+   "result": {
+    "bracketed": "(255)9520123456788123456789012",
+    "input": "(255)9520123456788123456789012",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "cpid"
+   },
+   "value": "9520123-PART#1",
+   "result": {
+    "bracketed": "(8010)9520123-PART#1",
+    "input": "(8010)9520123-PART#1",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "cpid"
+   },
+   "value": "9520123-part",
+   "result": {
+    "input": "(8010)9520123-part",
+    "valid": false
+   }
+  },
+  {
+   "params": {
+    "key": "gmn"
+   },
+   "value": "1987654Ad4X4bL5ttr2310c2K",
+   "result": {
+    "bracketed": "(8013)1987654Ad4X4bL5ttr2310c2K",
+    "input": "(8013)1987654Ad4X4bL5ttr2310c2K",
+    "valid": true
+   }
+  },
+  {
+   "params": {
+    "key": "gmn"
+   },
+   "value": "1987654Ad4X4bL5ttr2310cXK",
+   "result": {
+    "input": "(8013)1987654Ad4X4bL5ttr2310cXK",
+    "valid": false
+   }
+  }
+ ]
+}

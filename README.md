@@ -41,7 +41,7 @@ AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Diction
 - ICCBBA 不带复合消息头时也读；带头时查结构的个数，指定顺序的消息号（`bbb` 不为 0）不对照 ICCBBA 的 RT017 表，表在 ICCBBA 网站的会员区。DI 必须在第一个，捐献识别号与产品分部码（作序列号）必须有（ST-011 4.1 节）。年份 `cyyjjj` 的世纪位从 2000 年数起（0 是 20xx 年），与 AccessGUDID 一致。
 - IFA 查 PPN 的模 97 校验位，PRA 代码 11 的再查其中 PZN 的模 11 校验位；HPC（13）与主 UDI-DI（MA）只查总的校验位。其余数据标识符（数量、价格、URL、NTIN 等）跳过。
 - HIBCC 与 IFA 的两位年份都按 2000 至 2099 年（IFA 的规范这样写；HIBCC 没写）。
-- 用例与 AccessGUDID 的 parse_udi 的回答逐条比（`tests/sources/accessgudid/`）：GS1 与 ICCBBA 它读的都一致；HIBCC 它把校验字符留在批号、序列号里，这里照 HIBCC 的规范去掉。
+- 用例与 AccessGUDID 的 parse_udi 的回答逐条比（`tests/sources/accessgudid-parse-udi.json`）：GS1 与 ICCBBA 它读的都一致；HIBCC 它把校验字符留在批号、序列号里，这里照 HIBCC 的规范去掉；它不查校验位、字符集与长度，这些不合法的值它照样给出字段。
 
 ## EPC
 
@@ -91,9 +91,14 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 每个部分比过哪些候选、读数、用途与为什么选了自己的实现，都在 [`candidates.yaml`](candidates.yaml)；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖；每个候选一个 `bench/adapt/<候选>`），原始输出在 `bench/results/`，用 devkit 的 `gearbench` 量。跑 bench 要 C 编译器：Syntax Engine 的 C 源码原样放在 `bench/gs1engine/`，经 cgo 调用。
 
-差分参照的输出存在 [`tests/sources/`](tests/sources/)，测试逐条与用例比，不同的每一条在 `sources_test.go` 写明原因；改了用例就重新生成：Syntax Engine（`bench/` 下 `go run ./vectors`）、epcpy 0.1.8（`bench/epcpy/vectors.py`）、ndeflib 0.3.3（`bench/ndeflib/vectors.py`，两者用 `uv run` 钉住版本，命令写在脚本开头）、AccessGUDID 的 Parse UDI API（`bench/accessgudid/vectors.py`，每个用例一次请求）。
+差分参照的输出存在 [`tests/sources/`](tests/sources/)，每个参照与它比的用例文件一份，开头写参照的名字、确切版本与运行环境；`reference_test.go` 逐条与用例比：每个用例一条，条目的 `differs` 写明参照答得不同的字段与理由、`skip` 写明整条不比的理由，缺用例、重复、没写理由、写了不同却一致的，测试都报错。只有 Syntax Engine 的由 Go 程序重新生成（`bench/` 下 `go run ./vectors`，要 C 编译器；手写的 `differs` 与 `skip` 按用例保留）；别的参照要 Python 或网络服务，只存它们的输出，改了用例要按文件开头写的调用另跑一次补上新的条目。
 
-跟随的上游（每个部分都是自己的实现）：GS1 的三个部分与 UDI 的 GS1 部分照 GS1 条码语法词典（https://github.com/gs1/gs1-syntax-dictionary，AI 表是数据包 `gs1syntax`）与 GS1 Barcode Syntax Engine（https://github.com/gs1/gs1-syntax-engine）移植，词典每打一个新的日期标签就建新版的数据包，Syntax Engine 每次发布对照它的改动，换上新版本重跑 `bench/vectors` 与测试；EPC 照 GS1 的 EPC Tag Data Standard 与 Tag Data Translation 的文件（https://ref.gs1.org/standards/tds/），GS1 发布新版时对照；UDI 的 HIBCC、ICCBBA、IFA 照各自的规范（`candidates.yaml` 的 `refs`），每年对照一次有没有新版，同时重跑 `bench/accessgudid`；NDEF 照 NFC Forum 的规范，规则不明处照 ndeflib 与 Android 的 `NdefRecord`，Android 每年的大版本发布时对照这两处的改动。
+- `gs1-syntax-engine-parse-gs1.json`、`gs1-syntax-engine-check-gs1-key.json`：Syntax Engine 1.4.1（C，经 cgo）读每个用例；比合不合法，都合法时比括号写法与数字链接；标识代码放进它的 AI 读，只比合不合法。
+- `epcpy-parse-epc.json`、`epcpy-encode-epc.json`：epcpy 0.1.8（CPython 3.14.4）读 TDS 2.0 以前方案的二进制、把带括号的元素串写成 EPC；比合不合法与 Pure Identity URI。URI、“+”“++”方案与要写成二进制的用例跳过。
+- `ndeflib-parse-ndef.json`、`ndeflib-encode-ndef.json`：ndeflib 0.3.3（CPython 3.14.4）读每个不带标签容器的消息、写每个用例的记录；比合不合法，都合法时比记录或写出的字节。
+- `accessgudid-parse-udi.json`：AccessGUDID Parse UDI API v3（2026-12-06 的回答）读 GS1、HIBCC、ICCBBA 的用例；比合不合法，都合法时比 DI 与各生产标识。
+
+跟随的上游（每个部分都是自己的实现）：GS1 的三个部分与 UDI 的 GS1 部分照 GS1 条码语法词典（https://github.com/gs1/gs1-syntax-dictionary，AI 表是数据包 `gs1syntax`）与 GS1 Barcode Syntax Engine（https://github.com/gs1/gs1-syntax-engine）移植，词典每打一个新的日期标签就建新版的数据包，Syntax Engine 每次发布对照它的改动，换上新版本重跑 `bench/vectors` 与测试；EPC 照 GS1 的 EPC Tag Data Standard 与 Tag Data Translation 的文件（https://ref.gs1.org/standards/tds/），GS1 发布新版时对照；UDI 的 HIBCC、ICCBBA、IFA 照各自的规范（`candidates.yaml` 的 `refs`），每年对照一次有没有新版，同时向 AccessGUDID 补问新的用例；NDEF 照 NFC Forum 的规范，规则不明处照 ndeflib 与 Android 的 `NdefRecord`，Android 每年的大版本发布时对照这两处的改动。
 
 - 结论：每个部分都选自己的实现，复查时都判定足够强（用例全过，每个值 0.12–2.0 µs，一次 1000 个值的请求最多约 2 ms）。别的实现要么用例错得多（Go 库只做一部分格式或检查），要么要 cgo（Syntax Engine），要么是别的语言、要另起服务（epcpy、ndeflib），要么许可不能用（TagDataTranslation 是 BUSL-1.1）。
 - 波动：同一份代码两轮之间相差 1–4%；几次测量时另一个会话的程序约占 1.1–1.7 个核，读数照记，差别都远大于波动。

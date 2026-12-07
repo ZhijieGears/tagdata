@@ -1,13 +1,18 @@
 // Command vectors writes the GS1 Barcode Syntax Engine 1.4.1's answers to the parseGs1 and checkGs1Key cases into
-// ../tests/sources/gs1-syntax-engine (launchpad docs/platform/gears.md section 2.4): each case value read by the
-// engine (bench/gs1engine, through cgo), and each key given to the engine as the value of its AI in brackets, a GTIN
-// of 8, 12 or 13 digits padded to 14 as GS1 General Specifications section 3.3.2 writes it in AI (01). Run in bench/
-// with go run ./vectors after changing those cases; the root module's tests compare the cases with them.
+// ../tests/sources/gs1-syntax-engine-<case file> (launchpad docs/platform/gears.md section 2.4): each case value read
+// by the engine (bench/gs1engine, through cgo), and each key given to the engine as the value of its AI in brackets, a
+// GTIN of 8, 12 or 13 digits padded to 14 as GS1 General Specifications section 3.3.2 writes it in AI (01). The
+// differences and skips written by hand in the current files are kept by case; the root module's tests
+// (reference_test.go) compare the entries with the cases. Run in bench/ with go run ./vectors after changing those
+// cases or the engine's version.
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -16,18 +21,26 @@ import (
 	"github.com/ZhijieGears/tagdata/bench/gs1engine"
 )
 
+const reference = "GS1 Barcode Syntax Engine 1.4.1 (C, bench/gs1engine through cgo: gs1_encoder_setDataStr or setAIdataStr, then getAIdataStr and getDLuri)"
+
 type gs1Case struct {
-	Params map[string]any `json:"params,omitempty"`
+	Params map[string]any `json:"params"`
 	Value  string         `json:"value"`
 }
 
-type answer struct {
-	Params      map[string]any `json:"params,omitempty"`
-	Value       string         `json:"value"`
-	Input       string         `json:"input,omitempty"`
-	Valid       bool           `json:"valid"`
-	Bracketed   string         `json:"bracketed,omitempty"`
-	DigitalLink string         `json:"digital_link,omitempty"`
+type file struct {
+	Reference    string            `json:"reference"`
+	Cases        string            `json:"cases"`
+	NotExpressed map[string]string `json:"not_expressed"`
+	Entries      []entry           `json:"entries"`
+}
+
+type entry struct {
+	Params  map[string]any    `json:"params"`
+	Value   string            `json:"value"`
+	Result  map[string]any    `json:"result,omitempty"`
+	Differs map[string]string `json:"differs,omitempty"`
+	Skip    string            `json:"skip,omitempty"`
 }
 
 // The AI each key of checkGs1Key is the value of (GS1 General Specifications section 3, contract/openapi.yaml).
@@ -45,65 +58,94 @@ func main() {
 
 func run(tests string) error {
 	e := gs1engine.New()
-	parse, err := read(filepath.Join(tests, "cases", "parse-gs1.json"))
-	if err != nil {
-		return err
-	}
-	var out []answer
-	for _, c := range parse {
-		a := answer{Params: c.Params, Value: c.Value}
+	if err := write(tests, "parse-gs1.json", func(c gs1Case) (map[string]any, string, error) {
 		stem, _ := c.Params["digital_link_stem"].(string)
-		a.Bracketed, a.DigitalLink, a.Valid = e.Read(c.Value, stem)
-		out = append(out, a)
-	}
-	if err := write(filepath.Join(tests, "sources", "gs1-syntax-engine", "parse-gs1.json"), out); err != nil {
+		bracketed, dl, valid := e.Read(c.Value, stem)
+		return result(map[string]any{"valid": valid, "bracketed": bracketed, "digital_link": dl}), "", nil
+	}); err != nil {
 		return err
 	}
-	keys, err := read(filepath.Join(tests, "cases", "check-gs1-key.json"))
-	if err != nil {
-		return err
-	}
-	out = nil
-	for _, c := range keys {
+	return write(tests, "check-gs1-key.json", func(c gs1Case) (map[string]any, string, error) {
 		key, _ := c.Params["key"].(string)
 		ai, ok := keyAIs[key]
 		if !ok {
-			return fmt.Errorf("check-gs1-key.json %q: no AI for key %q", c.Value, key)
+			return nil, "", fmt.Errorf("check-gs1-key.json %q: no AI for key %q", c.Value, key)
 		}
 		v := strings.TrimSpace(c.Value)
+		if v == "" {
+			return nil, "an empty value: nothing to give the engine as the AI's value", nil
+		}
 		if key == "gtin" && slices.Contains([]int{8, 12, 13}, len(v)) {
 			v = strings.Repeat("0", 14-len(v)) + v
 		}
-		a := answer{Params: c.Params, Value: c.Value, Input: "(" + ai + ")" + v}
-		if v != "" {
-			a.Bracketed, _, a.Valid = e.Read(a.Input, "")
-		}
-		out = append(out, a)
-	}
-	return write(filepath.Join(tests, "sources", "gs1-syntax-engine", "check-gs1-key.json"), out)
+		input := "(" + ai + ")" + v
+		bracketed, _, valid := e.Read(input, "")
+		return result(map[string]any{"input": input, "valid": valid, "bracketed": bracketed}), "", nil
+	})
 }
 
-func read(path string) ([]gs1Case, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
+func result(r map[string]any) map[string]any {
+	for k, v := range r {
+		if v == "" {
+			delete(r, k)
+		}
 	}
-	var f struct {
+	return r
+}
+
+func key(params map[string]any, value string) string {
+	if len(params) == 0 {
+		params = nil
+	}
+	b, _ := json.Marshal([]any{params, value})
+	return string(b)
+}
+
+func write(tests, cases string, answer func(gs1Case) (map[string]any, string, error)) error {
+	b, err := os.ReadFile(filepath.Join(tests, "cases", cases))
+	if err != nil {
+		return err
+	}
+	var cf struct {
 		Cases []gs1Case `json:"cases"`
 	}
-	if err := json.Unmarshal(b, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
+	if err := json.Unmarshal(b, &cf); err != nil {
+		return fmt.Errorf("%s: %w", cases, err)
 	}
-	return f.Cases, nil
-}
-
-func write(path string, v any) error {
-	b, err := json.MarshalIndent(v, "", " ")
-	if err != nil {
+	path := filepath.Join(tests, "sources", "gs1-syntax-engine-"+cases)
+	out := file{Reference: reference, Cases: cases, NotExpressed: map[string]string{}}
+	kept := map[string]entry{}
+	if b, err := os.ReadFile(path); err == nil {
+		if err := json.Unmarshal(b, &out); err != nil {
+			return fmt.Errorf("%s: %w", path, err)
+		}
+		for _, e := range out.Entries {
+			kept[key(e.Params, e.Value)] = e
+		}
+		out.Reference, out.Entries = reference, nil
+	} else if !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	for _, c := range cf.Cases {
+		r, skip, err := answer(c)
+		if err != nil {
+			return err
+		}
+		e := entry{Params: c.Params, Value: c.Value, Result: r, Skip: skip}
+		if old, ok := kept[key(c.Params, c.Value)]; ok {
+			e.Differs = old.Differs
+			if old.Skip != "" && skip == "" {
+				e.Result, e.Skip = nil, old.Skip
+			}
+		}
+		out.Entries = append(out.Entries, e)
+	}
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", " ")
+	if err := enc.Encode(out); err != nil {
 		return err
 	}
-	return os.WriteFile(path, append(b, '\n'), 0o644)
+	return os.WriteFile(path, buf.Bytes(), 0o644)
 }
