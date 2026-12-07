@@ -29,7 +29,7 @@
 - 两位数的年份按 GS1 General Specifications 7.12 节取世纪（今天往前至多 49 年、往后至多 50 年）；检查日期是否存在时与它一样按固定的 2021 年取世纪，只影响 00 年是否闰年，2050 年以前都按 2000 年。
 - 数字链接不做便利字母（`/gtin/` 这类）与零压缩，与它一样。
 
-AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Dictionary 2026-01-27 版的 `gs1-syntax-dictionary.txt`，加上 Syntax Engine 1.4.1 的 `lint_mediatype.c`、`lint_packagetype.c` 里的媒介类型（AI 7241）与包装类型（AI 7041）代码表，以及许可证原文（都是 Apache-2.0，来源与 sha256 在 `data/gs1syntax/sources/sources.json`，原文随包带上）。词典按日期发版，新增 AI 时改配方里的版本、重取来源、先发新的数据包，再改清单指向它、发 Gear 的末位版本（launchpad `docs/platform/gears.md` 3.3 节）。没有装数据包时两个 GS1 操作报 `data_missing`（503）。
+AI 表是数据包 `gs1syntax`：`data/` 的配方取 GS1 Barcode Syntax Dictionary 2026-01-27 版的 `gs1-syntax-dictionary.txt`，加上 Syntax Engine 1.4.1 的 `lint_mediatype.c`、`lint_packagetype.c` 里的媒介类型（AI 7241）与包装类型（AI 7041）代码表，以及许可证原文（都是 Apache-2.0，来源与 sha256 在 `data/gs1syntax/sources/sources.json`，原文随包带上）。词典按日期发版，新增 AI 时改配方里的版本、重取来源、先发新的数据包，再改清单指向它、发 Gear 的末位版本（launchpad `docs/platform/gears.md` 3.3 节）。这张表不设更新周期（配方的 `Updates`），所以不报可能过期：词典的说明只写规范改了就发新的修订，没有固定的周期，2022 至 2026 年的标签一年一到四个不等；General Specifications 按年编号（Release 26.0 于 2026 年 1 月批准），但它的文件与变更通知页（https://ref.gs1.org/standards/genspecs/gscn/）都没写发布周期，词典也不随它发版。来源没写内容管到哪一天，不设 `covers`。没有装数据包时两个 GS1 操作报 `data_missing`（503）。
 
 国家代码（ISO 3166-1 的数字与两位字母代码）用 Go 库 `biter777/countries` v1.7.5；币种代码（ISO 4217 数字代码）是 `ops/currency.go` 里的常量，只带数字代码、字母代码与小数位数，不带名称，取自 SIX 作为维护机构发布的 ISO 4217 list one（`list-one.xml`，Pblshd 2026-09-17，178 个代码）。用代码做校验不是转载 ISO 的表，launchpad 只不带名称与整表。ISO 4217 改动时照新的 list one 改常量，发 Gear 的末位版本。与 Syntax Engine 自带的表不同：`biter777/countries` 还认 AN、YU、XK 与 530、891；用例不覆盖这些代码。
 
