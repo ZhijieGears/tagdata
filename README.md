@@ -108,6 +108,8 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 Go 1.27.4。发布打 `vX.Y.Z` 标签，数据包打 `data/<名字>/<版本>` 标签。契约按语义化版本：契约有破坏性改动就升主版本。
 
+从 0.3.1 升到 0.4.0：HTTP 契约与各操作的结果没有改动（`ops/` 没有改），升中位版本是因为 Gear 换到 gearkit go/v0.5.1，在进程内直接调的项目要一起把 gearkit 升到 v0.5（同一个程序里一个库只有一个版本）。它带来的变化：进程内打开时数据目录是 `.gears/data/tagdata`；`gearkit.Config` 多了经 `needs` 调用的 Gear 的目录与配置；`/healthz` 列出可能过期的数据包（`gs1syntax` 不设更新周期，不会列出）；单独运行的 `serve` 多了 `--need-data` 与 `--need-models`。
+
 ## 许可证
 
 Apache-2.0。

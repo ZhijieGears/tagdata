@@ -41,7 +41,6 @@ func referenceKey(params, value any) string {
 	return string(b)
 }
 
-// referenceFields gives, for each reference, which compared fields of a case its result agrees with.
 var referenceFields = map[string]func(r, c map[string]any) map[string]bool{
 	"gs1-syntax-engine": engineAgrees,
 	"epcpy":             epcpyAgrees,
@@ -49,7 +48,6 @@ var referenceFields = map[string]func(r, c map[string]any) map[string]bool{
 	"accessgudid":       accessGUDIDAgrees,
 }
 
-// The case files each reference is compared on; a file missing from tests/sources fails.
 var referenceCaseFiles = map[string][]string{
 	"gs1-syntax-engine": {"parse-gs1.json", "check-gs1-key.json"},
 	"epcpy":             {"parse-epc.json", "encode-epc.json"},
@@ -160,7 +158,6 @@ func str(m map[string]any, k string) string {
 	return s
 }
 
-// validAnd compares "valid", and the given fields only when the case and the reference both take the value.
 func validAnd(r, c map[string]any, same func(field string) bool, fields ...string) map[string]bool {
 	valid := r["valid"] == true
 	out := map[string]bool{"valid": valid == (c["valid"] == true)}
@@ -223,8 +220,8 @@ func ndefRecordsCompared(v any) any {
 	return out
 }
 
-// The AccessGUDID Parse UDI API v3 answers an error for a UDI it does not take, else the fields it reads under its
-// own names.
+// The AccessGUDID Parse UDI API v3 (https://accessgudid.nlm.nih.gov/resources/developers/v3/parse_udi_api) answers
+// an error for a UDI it does not take, else the fields it reads under its own names.
 var accessGUDIDField = map[string]string{
 	"di": "di", "lot": "lotNumber", "serial": "serialNumber", "expiry": "expirationDate",
 	"manufactured": "manufacturingDate", "donation": "donationId",
