@@ -1,9 +1,9 @@
 lang: go
 load:
-  all: {ns: [1297434], mem: [498176]}
+  all: {ns: [1208060], mem: [487000]}
   units:
-    - {unit: epc, ns: [158666], cpu: [217000], mem: [155640]}
-    - {unit: gs1syntax, ns: [955211], cpu: [1004000], mem: [352648]}
+    - {unit: epc, ns: [208801], cpu: [219000], mem: [144472]}
+    - {unit: gs1syntax, ns: [723307], cpu: [728000], mem: [341632]}
 functions:
   "GS1 应用标识符解析与生成：GTIN、批号、有效期；SSCC、GLN 校验":
     - part: AI 元素串
@@ -43,11 +43,11 @@ functions:
       delivery: {candidate: GS1 Barcode Syntax Engine, form: cgo, why: 别的语言里只有 Syntax Engine；经 cgo 同轮比，用例全对但每个值约 0.50 µs，慢约 4 倍；WASM 只会更慢，没有测}
       rewrite: {condition: flawed, why: "Syntax Engine 用例全对但要 cgo、慢约 4 倍；两个 Go 库只算部分代码的校验位，各错 14 个用例；自己的实现与 AI 元素串共用每个 AI 的检查，用例全过、纯 Go"}
       candidates:
-        - {own: true, lang: go, cases: 34/34, ns: [124, 125], cpu: [157, 157], alloc: [66, 66], mem: [389000], chosen: true, note: 与 AI 元素串共用每个 AI 的检查}
+        - {own: true, lang: go, cases: 34/34, ns: [156, 141], cpu: [195, 177], alloc: [66, 66], mem: [401424], chosen: true, note: 与 AI 元素串共用每个 AI 的检查}
         - {name: GS1 Barcode Syntax Engine, project: https://github.com/gs1/gs1-syntax-engine, version: 1.4.1, lang: c, license: Apache-2.0, roles: [measured, reference], fit: {extras: 写出带符号标识符的扫描数据与 HRI 文字；官方带 C#、Java、JavaScript/WASM、Swift、Android、iOS 的绑定, released: "2026-05-28", commits: 309, license_use: project, deploy: "C 库：经 cgo 进程内（Gear 与主程序的构建都要带 C 工具链），或用它官方的 WASM 构建；只依赖 libc", vulns: none}, why: 要 cgo；读数见 GS1 Barcode Syntax Engine@cgo 一行}
-        - {name: GS1 Barcode Syntax Engine, form: cgo, cases: 34/34, ns: [497, 496], cpu: [528, 526], alloc: [57, 57], mem: [24544], note: 把值放进它的 AI 读；常驻内存只量到 Go 的堆, out: slower, why: 用例也全过，但每个值慢约 4 倍（0.50 µs 对 0.12 µs）；又要 cgo（Gear 不开 cgo，交付形态要 WASM，只会更慢）}
-        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-09-22", commits: 51, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 20/34, ns: [85, 85], cpu: [104, 103], alloc: [39, 39], mem: [29536], note: 只有 GTIN、SSCC、GLN、GSIN、GSRN 的校验位, why: 34 个用例错 14 个}
-        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: none, commits: 1, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 20/34, ns: [18, 18], cpu: [22, 22], alloc: [9, 9], mem: [24008], note: 只有全数字代码的校验位（GLN、GSRN 用它的 IsNumericKey 加长度）, why: 34 个用例错 14 个}
+        - {name: GS1 Barcode Syntax Engine, form: cgo, cases: 34/34, ns: [593, 556], cpu: [630, 591], alloc: [57, 57], mem: [1396296], note: 把值放进它的 AI 读；常驻内存只量到 Go 的堆, out: slower, why: 用例也全过，但每个值慢约 4 倍（0.50 µs 对 0.12 µs）；又要 cgo（Gear 不开 cgo，交付形态要 WASM，只会更慢）}
+        - {name: galenzo17/gs1-go, project: https://github.com/galenzo17/gs1-go, version: v0.1.1-0.20261113204946-298cecd512e1, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: "2026-09-22", commits: 51, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 20/34, note: 只有 GTIN、SSCC、GLN、GSIN、GSRN 的校验位, why: 34 个用例错 14 个}
+        - {name: SolaTyolo/go-gs1, project: https://github.com/SolaTyolo/go-gs1, version: v0.0.0-20260624061613-461d776e8c02, lang: go, license: MIT, roles: [measured], fit: {extras: none, released: none, commits: 1, license_use: project, deploy: Go 库，进程内，纯 Go，没有依赖, vulns: none}, cases: 20/34, note: 只有全数字代码的校验位（GLN、GSRN 用它的 IsNumericKey 加长度）, why: 34 个用例错 14 个}
   "医疗器械 UDI 解析":
     - part: UDI
       status: 已发布

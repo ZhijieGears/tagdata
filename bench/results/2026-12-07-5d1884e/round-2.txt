@@ -1,0 +1,21 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 5d1884e; 2026-12-07T15:47:33Z
+# parts: GS1 标识代码; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/GS1_标识代码/c0-12              	  243201	        65.65 B/value	         2.618 allocs/value	       178.1 cpu-ns/value	       142.7 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  286201	        65.65 B/value	         2.618 allocs/value	       173.0 cpu-ns/value	       138.0 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  255660	        65.65 B/value	         2.618 allocs/value	       180.0 cpu-ns/value	       144.2 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  228226	        65.65 B/value	         2.618 allocs/value	       176.9 cpu-ns/value	       141.3 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  267289	        65.65 B/value	         2.618 allocs/value	       171.5 cpu-ns/value	       135.1 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   53754	        56.94 B/value	         2.088 allocs/value	       611.9 cpu-ns/value	       579.3 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   62140	        56.94 B/value	         2.088 allocs/value	       606.2 cpu-ns/value	       571.9 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   61302	        56.94 B/value	         2.088 allocs/value	       582.3 cpu-ns/value	       549.4 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   64666	        56.94 B/value	         2.088 allocs/value	       582.8 cpu-ns/value	       547.5 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   61570	        56.94 B/value	         2.088 allocs/value	       591.2 cpu-ns/value	       556.3 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	11.902s
+# other programs used 1.98 cores during the round

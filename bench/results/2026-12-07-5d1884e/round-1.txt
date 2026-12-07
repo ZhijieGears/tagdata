@@ -1,0 +1,39 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 5d1884e; 2026-12-07T15:47:20Z
+# parts: GS1 标识代码; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tagdata/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/GS1_标识代码/c0-12              	  223555	        65.65 B/value	         2.618 allocs/value	       193.0 cpu-ns/value	       153.9 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  214648	        65.65 B/value	         2.618 allocs/value	       195.0 cpu-ns/value	       156.1 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  218126	        65.65 B/value	         2.618 allocs/value	       192.1 cpu-ns/value	       153.4 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  230176	        65.65 B/value	         2.618 allocs/value	       199.8 cpu-ns/value	       159.5 ns/value
+BenchmarkParts/GS1_标识代码/c0-12              	  229732	        65.65 B/value	         2.618 allocs/value	       196.3 cpu-ns/value	       157.6 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   58134	        56.94 B/value	         2.088 allocs/value	       638.1 cpu-ns/value	       599.8 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   60567	        56.94 B/value	         2.088 allocs/value	       615.4 cpu-ns/value	       578.5 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   60260	        56.94 B/value	         2.088 allocs/value	       647.7 cpu-ns/value	       610.1 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   60070	        56.94 B/value	         2.088 allocs/value	       630.3 cpu-ns/value	       593.0 ns/value
+BenchmarkParts/GS1_标识代码/c1-12              	   57194	        56.94 B/value	         2.088 allocs/value	       629.5 cpu-ns/value	       590.7 ns/value
+PASS
+ok  	github.com/ZhijieGears/tagdata/bench/compare	11.936s
+footprint baseline heap_bytes 530200
+footprint own-key heap_bytes 931624
+footprint gs1engine-key heap_bytes 1926496
+load-all ns 1514971 cpu 1524000 heap_bytes 486840
+load-all ns 980884 cpu 992000 heap_bytes 486840
+load-all ns 1208060 cpu 1204000 heap_bytes 487000
+load-all ns 976071 cpu 982000 heap_bytes 487000
+load-all ns 1668895 cpu 1751000 heap_bytes 487000
+load-unit epc ns 172142 cpu 170000 heap_bytes 144488
+load-unit epc ns 225098 cpu 231000 heap_bytes 144472
+load-unit epc ns 229031 cpu 241000 heap_bytes 144472
+load-unit epc ns 184899 cpu 187000 heap_bytes 144472
+load-unit epc ns 208801 cpu 219000 heap_bytes 144472
+load-unit gs1syntax ns 676157 cpu 680000 heap_bytes 341632
+load-unit gs1syntax ns 711555 cpu 717000 heap_bytes 341472
+load-unit gs1syntax ns 946358 cpu 949000 heap_bytes 341792
+load-unit gs1syntax ns 996513 cpu 1007000 heap_bytes 341152
+load-unit gs1syntax ns 723307 cpu 728000 heap_bytes 341632
+# other programs used 3.02 cores during the round
