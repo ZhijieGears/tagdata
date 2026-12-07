@@ -27,7 +27,6 @@ type Candidate struct {
 	Footprint string
 	Prepare   func(c map[string]any) any
 	Run       func(in any) any
-	Same      bool
 }
 
 func (c Candidate) Input(k map[string]any) any {
@@ -48,8 +47,9 @@ func same(want func(map[string]any) string) func(got any, k map[string]any) bool
 	return func(got any, k map[string]any) bool { return got == want(k) }
 }
 
-// Only GS1 标识代码 has two candidates that pass every case, so only its candidates have footprint programs (launchpad
-// docs/platform/gears.md section 2.3: a part is timed when two or more candidates pass fit).
+// Only GS1 标识代码 has two candidates that pass every case, so only those two have footprint programs (launchpad
+// docs/platform/gears.md section 2.3: a part is timed when two or more candidates pass fit, and a candidate that
+// fails fit is not timed).
 var Parts = []Part{
 	{Name: "AI 元素串", Check: same(answer.WantAI), Candidates: []Candidate{
 		{Name: Own, Prepare: own.Prepare, Run: own.AI},
@@ -65,8 +65,8 @@ var Parts = []Part{
 	{Name: "GS1 标识代码", Check: same(answer.WantKey), Candidates: []Candidate{
 		{Name: Own, Footprint: "own-key", Prepare: own.Prepare, Run: own.Key},
 		{Name: "GS1 Barcode Syntax Engine@cgo", Footprint: "gs1engine-key", Prepare: gs1engine.PrepareKey, Run: gs1engine.Key},
-		{Name: "galenzo17/gs1-go", Footprint: "galenzo-key", Prepare: galenzo.PrepareKey, Run: galenzo.Key},
-		{Name: "SolaTyolo/go-gs1", Footprint: "solatyolo-key", Prepare: solatyolo.PrepareKey, Run: solatyolo.Key},
+		{Name: "galenzo17/gs1-go", Prepare: galenzo.PrepareKey, Run: galenzo.Key},
+		{Name: "SolaTyolo/go-gs1", Prepare: solatyolo.PrepareKey, Run: solatyolo.Key},
 	}},
 	{Name: "UDI", Check: same(answer.WantUDI), Candidates: []Candidate{
 		{Name: Own, Prepare: own.Prepare, Run: own.UDI},
@@ -107,10 +107,6 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func (p Part) OwnIndex() int {
-	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
-}
-
 func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	src, err := cases.Of(p.Name)
 	if err != nil {
@@ -119,15 +115,18 @@ func (p Part) Cases(root string) ([]map[string]any, []string, error) {
 	return src.Read(p.Name, root)
 }
 
-func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
-	out := make([]bench.Candidate, len(p.Candidates))
+func (p Part) BenchCandidates(cs []map[string]any) []bench.Candidate {
+	var out []bench.Candidate
 	for i, c := range p.Candidates {
-		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		if c.Footprint == "" {
+			continue
+		}
+		b := bench.Candidate{Index: i, Calls: make([]func(), len(cs))}
 		for j, k := range cs {
 			in := c.Input(k)
-			out[i].Calls[j] = func() { c.Run(in) }
-			out[i].Pass[j] = p.Passes(c, in, k, echo)
+			b.Calls[j] = func() { c.Run(in) }
 		}
+		out = append(out, b)
 	}
 	return out
 }

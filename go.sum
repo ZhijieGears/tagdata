@@ -1,5 +1,5 @@
-github.com/ZhijieGears/gearkit/go v0.4.5 h1:Qgbqe8qqG3KNLU0vRYYnber6nUfRzNoyzfJqjBgQsNY=
-github.com/ZhijieGears/gearkit/go v0.4.5/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/gearkit/go v0.5.1 h1:1pksVPHIcyJDcuHlYfIfPoErijFEpSlF8QnE6DLdk9o=
+github.com/ZhijieGears/gearkit/go v0.5.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/biter777/countries v1.7.5 h1:MJ+n3+rSxWQdqVJU8eBy9RqcdH6ePPn4PJHocVWUa+Q=
 github.com/biter777/countries v1.7.5/go.mod h1:1HSpZ526mYqKJcpT5Ti1kcGQ0L0SrXWIaptUWjFfv2E=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
