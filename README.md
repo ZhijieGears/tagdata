@@ -87,7 +87,7 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 ## 候选与选择
 
-服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。加载（启动时，提交 ca4d30e）：`gs1syntax` 单位约 0.96 ms、常驻约 0.35 MB，`epc` 单位约 0.16 ms、0.16 MB，全部一起约 1.3 ms、0.50 MB。
+服务的需求：launchpad 在同一进程里调，用在扫码录入、收货与成批导入上，一次请求最多 1000 个值，要求与界面的一次往返相比可以忽略。加载（启动时，提交 5d1884e，gearkit go/v0.5.1）：`gs1syntax` 单位约 0.72 ms、常驻约 0.34 MB，`epc` 单位约 0.21 ms、0.14 MB，全部一起约 1.2 ms、0.49 MB。
 
 每个部分比过哪些候选、读数、用途与为什么选了自己的实现，都在 [`candidates.yaml`](candidates.yaml)；对比程序在 [`bench/compare/`](bench/compare/)（单独的模块，候选库不进这个 Gear 的依赖；每个候选一个 `bench/adapt/<候选>`），原始输出在 `bench/results/`，用 devkit 的 `gearbench` 量。跑 bench 要 C 编译器：Syntax Engine 的 C 源码原样放在 `bench/gs1engine/`，经 cgo 调用。
 
@@ -100,8 +100,8 @@ NFC Forum 的规范要注册才能下载，这里没有原文；规则照 ndefli
 
 跟随的上游（每个部分都是自己的实现）：GS1 的三个部分与 UDI 的 GS1 部分照 GS1 条码语法词典（https://github.com/gs1/gs1-syntax-dictionary，AI 表是数据包 `gs1syntax`）与 GS1 Barcode Syntax Engine（https://github.com/gs1/gs1-syntax-engine）移植，词典每打一个新的日期标签就建新版的数据包，Syntax Engine 每次发布对照它的改动，换上新版本重跑 `bench/vectors` 与测试；EPC 照 GS1 的 EPC Tag Data Standard 与 Tag Data Translation 的文件（https://ref.gs1.org/standards/tds/），GS1 发布新版时对照；UDI 的 HIBCC、ICCBBA、IFA 照各自的规范（`candidates.yaml` 的 `refs`），每年对照一次有没有新版，同时向 AccessGUDID 补问新的用例；NDEF 照 NFC Forum 的规范，规则不明处照 ndeflib 与 Android 的 `NdefRecord`，Android 每年的大版本发布时对照这两处的改动。
 
-- 结论：每个部分都选自己的实现，复查时都判定足够强（用例全过，每个值 0.12–2.0 µs，一次 1000 个值的请求最多约 2 ms）。别的实现要么用例错得多（Go 库只做一部分格式或检查），要么要 cgo（Syntax Engine），要么是别的语言、要另起服务（epcpy、ndeflib），要么许可不能用（TagDataTranslation 是 BUSL-1.1）。
-- 波动：同一份代码两轮之间相差 1–4%；几次测量时另一个会话的程序约占 1.1–1.7 个核，读数照记，差别都远大于波动。
+- 结论：每个部分都选自己的实现，复查时都判定足够强（用例全过，每个值 0.15–2.0 µs，一次 1000 个值的请求最多约 2 ms）。别的实现要么用例错得多（Go 库只做一部分格式或检查），要么要 cgo（Syntax Engine），要么是别的语言、要另起服务（epcpy、ndeflib），要么许可不能用（TagDataTranslation 是 BUSL-1.1）。
+- 波动：同一份代码两轮之间相差 1–4%；几次测量时另一个会话的程序约占 1.1–1.7 个核（提交 5d1884e 量 GS1 标识代码时占 3.0 与 2.0 个核，两个候选都高约 15–25%，比值不变），读数照记，差别都远大于波动。
 - 什么时候该复测：改了共用的 GS1 检查（AI 元素串、标识代码、UDI、EPC 都经过它）、EPC 的位读写或 NDEF 的解析；出现读全 TDS 2.x 方案、许可又能用的实现；Syntax Engine 出新版时核对用例并重比 AI 元素串与数字链接。
 
 ## 版本
